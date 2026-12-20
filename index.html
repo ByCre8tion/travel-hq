@@ -60,6 +60,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero .gh:hover{background:rgba(255,255,255,.22)}
 .hero.sm{padding-bottom:108px}
 .lnote{display:block;width:fit-content;margin-bottom:18px;padding:7px 12px;border-radius:10px;background:rgba(10,14,22,.4);font-size:14px;color:#fff}
+.lnote .lnk{color:#fff;margin-left:6px}
 .back{display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.85);text-decoration:none;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;min-height:36px}
 .back svg{width:14px;height:14px}
 .hero .pill{background:rgba(10,14,22,.35);color:#fff}
@@ -451,7 +452,8 @@ const curTrip=()=>{const r=route();return r.name==='trip'?S.trips.find(x=>x.id==
 const opts=(arr,sel)=>arr.map(o=>{const[v,l]=Array.isArray(o)?o:[o,o];return`<option value="${esc(v)}"${v===sel?' selected':''}>${esc(l)}</option>`}).join('');
 
 /* ---------- shared pieces ---------- */
-const note=()=>S.mode==='local'?'<p class="lnote">Saving in this browser only. Open this page in Claude, signed in, to keep trips with your account.</p>':'';
+const lastBk=()=>{let t=0;try{t=+localStorage.getItem(LSK+'lastBackup')||0}catch(e){}if(!t)return'Not backed up yet.';const n=Math.floor((Date.now()-t)/864e5);return'Last backup '+(n<1?'today':n<2?'yesterday':n+' days ago')+'.'};
+const note=()=>S.mode!=='local'?'':(S.trips.length||S.bucket.length)?`<p class="lnote">Saving in this browser only. ${lastBk()}<button type="button" class="lnk" data-a="backup">Back up</button><button type="button" class="lnk" data-a="restore">Restore</button></p>`:'<p class="lnote">Saving in this browser only.</p>';
 const hero=(cls,inner,style)=>`<section class="hero ${cls}"${style?` style="${style}"`:''}>${CLOUDS}<div class="in">${note()}${inner}</div></section>`;
 const slot=(o,ar)=>{SLOTS.push(o);return`<div class="mapbox" data-slot="${SLOTS.length-1}" style="aspect-ratio:${ar||(o.kind==='us'?'975/610':'960/480')}"></div>`};
 const seg=()=>`<div class="seg" role="group" aria-label="Map view">${[['world','World'],['us','USA']].map(([k,l])=>`<button type="button" data-a="mk" data-v="${k}" aria-pressed="${UI.mk===k}">${l}</button>`).join('')}</div>`;
@@ -484,7 +486,7 @@ function vLoading(){
  return hero('c',`<h1>${msg[0]}</h1>${msg[1]?`<p class="sub">${msg[1]}</p>`:''}`)+'<div class="wrap lift"><div class="card flush glow"><div class="mapbox" style="aspect-ratio:960/480"></div></div></div>';
 }
 function vEmpty(){
- return hero('c',`<h1>Your travel life, <em>in one place.</em></h1><p class="sub">Plan trips across the US and the world, track every country and state you\u2019ve been to, and let Claude suggest where to go next.</p><div class="acts"><button class="btn" data-a="newtrip">Plan your first trip ${ARROW}</button><button class="btn gh" data-a="examples">Load example trips</button></div>`)+
+ return hero('c',`<h1>Your travel life, <em>in one place.</em></h1><p class="sub">Plan trips across the US and the world, track every country and state you\u2019ve been to, and let Claude suggest where to go next.</p><div class="acts"><button class="btn" data-a="newtrip">Plan your first trip ${ARROW}</button><button class="btn gh" data-a="examples">Load example trips</button><button class="btn gh" data-a="restore">Restore a backup</button></div>`)+
  `<div class="wrap lift"><section class="card flush glow"><div class="mh"><h2>Your map fills in <em>as you go</em></h2>${seg()}</div>${slot({kind:UI.mk,shade:{},pts:[],label:'Empty map'})}<div class="pad">${keyRow()}</div></section>
  <div class="g3">${[['Plan every trip','Day-by-day itinerary, budget by category, reservations, packing list and documents.'],['Track where you\u2019ve been','Days traveled, countries, continents and all 50 states, on a map and a calendar.'],['Find what\u2019s next','Claude reads the trips you loved and recommends places and things to do.']].map(([a,b])=>`<div class="card"><h3>${a}</h3><p class="mut">${b}</p></div>`).join('')}</div></div>`;
 }
@@ -911,6 +913,41 @@ function addItem(inp){
  else if(k==='doc')t.documents.push({id:uid(),name:v,kind:/passport/i.test(v)?'passport':'other',expires:'',where:'',ready:false});
  saveTrip(t);FOCUS=inp.id;render();
 }
+/* ---------- backup ---------- */
+function backup(){
+ if(!S.ready)return;
+ const data={app:'travel-hq',version:1,exported:new Date().toISOString(),trips:S.trips,bucket:S.bucket,meta:{profile:S.meta.profile||{},recs:S.meta.recs||null}};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));a.download=`travel-hq-backup-${TODAY()}.json`;
+ document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+ try{localStorage.setItem(LSK+'lastBackup',String(Date.now()))}catch(e){}
+ render();toast(`Downloaded a backup of ${plural(S.trips.length,'trip')}`);
+}
+function pickBackup(){
+ if(!S.ready||S.mode==='denied')return;
+ const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.hidden=true;
+ i.addEventListener('change',()=>{const f=i.files&&i.files[0];i.remove();if(f)restore(f)});document.body.appendChild(i);i.click();
+}
+async function restore(f){
+ const bad=()=>toast('That file isn\u2019t a Travel HQ backup. Choose a file made with Back up.');
+ if(f.size>25e6)return bad();
+ let d;try{d=JSON.parse(await f.text())}catch(e){return bad()}
+ if(!d||d.app!=='travel-hq'||!Array.isArray(d.trips))return bad();
+ const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),sid=v=>String(v??'').replace(/[^\w-]/g,'').slice(0,40)||uid(),strs=a=>Array.isArray(a)?a.filter(x=>typeof x==='string'):[];
+ const trips=d.trips.filter(obj).map(t=>{t={...t,id:sid(t.id)};for(const k of LISTS)t[k]=Array.isArray(t[k])?t[k].filter(obj):[];if(!obj(t.budget))t.budget={};return normTrip(t)});
+ const bucket=(Array.isArray(d.bucket)?d.bucket:[]).filter(obj).map(b=>normBucket({...b,id:sid(b.id)}));
+ const was={trips:S.trips.slice(),bucket:S.bucket.slice(),profile:S.meta.profile,recs:S.meta.recs};
+ const merge=(c,items)=>{const m=new Map(S[c].map(x=>[x.id,x]));for(const x of items)m.set(x.id,x);S[c]=[...m.values()];items.forEach(x=>put(c,x.id))};
+ merge('trips',trips);merge('bucket',bucket);
+ const bp=obj(d.meta)&&obj(d.meta.profile)?d.meta.profile:null;
+ if(bp){const cp=S.meta.profile||{},np={...bp};for(const[k,v]of Object.entries(cp))if(v!==''&&v!=null)np[k]=v;
+  const bv=obj(bp.visited)?bp.visited:{},cv=obj(cp.visited)?cp.visited:{};np.visited={cc:[...new Set([...strs(cv.cc),...strs(bv.cc)])],st:[...new Set([...strs(cv.st),...strs(bv.st)])]};
+  S.meta.profile=np;put('meta','profile')}
+ if(!S.meta.recs&&obj(d.meta)&&obj(d.meta.recs)&&Array.isArray(d.meta.recs.items)){S.meta.recs=d.meta.recs;put('meta','recs')}
+ render();
+ toast(`Restored ${plural(trips.length,'trip')} and ${plural(bucket.length,'bucket list place')}`,()=>{
+  S.trips=was.trips;S.bucket=was.bucket;S.meta.profile=was.profile;S.meta.recs=was.recs;
+  trips.forEach(t=>put('trips',t.id));bucket.forEach(b=>put('bucket',b.id));put('meta','profile');put('meta','recs');render()});
+}
 const recBy=id=>(S.meta.recs?.items||[]).find(x=>x.id===id);
 const A={
  newtrip:()=>openTrip(null),
@@ -933,6 +970,8 @@ const A={
  examples:loadExamples,
  clearex:()=>{const tr=S.trips.filter(t=>t.example),bk=S.bucket.filter(b=>b.example);S.trips=S.trips.filter(t=>!t.example);S.bucket=S.bucket.filter(b=>!b.example);tr.forEach(t=>put('trips',t.id));bk.forEach(b=>put('bucket',b.id));render();
   toast(`Removed ${plural(tr.length,'example trip')}`,()=>{S.trips.push(...tr);S.bucket.push(...bk);tr.forEach(t=>put('trips',t.id));bk.forEach(b=>put('bucket',b.id));render()})},
+ backup:()=>backup(),
+ restore:()=>pickBackup(),
  undo:()=>{const u=UNDO;UNDO=null;$('#toast').classList.remove('on');u&&u()},
  cal:el=>{const v=+el.dataset.v,now=new Date();let[y,m]=UI.cal||[now.getFullYear(),now.getMonth()];if(!v){y=now.getFullYear();m=now.getMonth()}else{m+=v;if(m<0){m=11;y--}if(m>11){m=0;y++}}UI.cal=[y,m];render()},
  caly:el=>{const now=new Date(),[y,m]=UI.cal||[now.getFullYear(),now.getMonth()];UI.cal=[y+(+el.dataset.v),m];render()},
