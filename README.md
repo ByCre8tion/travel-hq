@@ -3,7 +3,7 @@
 A personal travel tracker: trips, a world and US map, a travel calendar, countries and states visited, a bucket list, and per-trip itineraries, budgets, packing lists, clothes lists and reservations.
 
 - **Guides:** write a guide for a city, a place or activity, an event, or a whole trip, with tips and links.
-- **Photos:** stops, things to do, restaurants and bucket list places get a photo and a map location automatically. Use ↻ on a card to see another photo.
+- **Photos:** stops, things to do, restaurants and bucket list places get a photo and a map location automatically. Tap any photo (or **Cover photo** on a trip) to change it: pick from more photos, search for your own words, paste a link to an image, upload a photo from your device, or choose no photo. Photos you upload stay in this browser and are included in backups.
 - **Automatic day-by-day plan:** add activities, restaurants and a hotel, and the Itinerary tab plans them across your days: the best order for your cities, nearby places grouped on the same day, meals at meal times, and sunrise, sunset or night notes respected. Anything you add or change re-plans it. Edit a planned time to pin it, or turn Auto-plan off.
 
 Open it at **https://bycre8tion.github.io/travel-hq/**

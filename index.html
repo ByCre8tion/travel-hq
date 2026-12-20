@@ -296,6 +296,22 @@ dialog::backdrop{background:rgba(3,4,6,.72)}
 .ph{position:relative;overflow:hidden;background:radial-gradient(70% 60% at 80% 10%,rgba(255,255,255,.14),transparent 70%),linear-gradient(160deg,#1b3354,#3a5d88)}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 img.gone{visibility:hidden}
+.phb{display:block;border:0;padding:0;margin:0;cursor:pointer;color:#fff;font:inherit;text-align:left}
+.pci.phb,.bph.phb{width:100%}
+.phe{position:absolute;right:8px;bottom:8px;width:28px;height:28px;border-radius:9px;background:rgba(7,8,10,.62);display:grid;place-items:center;transition:opacity .15s}
+.sth .phe{right:2px;bottom:2px;width:18px;height:18px;border-radius:6px}.sth .phe svg{width:11px;height:11px}
+@media (hover:hover){.phb .phe{opacity:0}.phb:hover .phe,.phb:focus-visible .phe{opacity:1}}
+.phb:focus-visible,.pk:focus-visible,.phu:focus-within{outline:2px solid #fff;outline-offset:2px}
+.phq{display:flex;gap:8px;align-items:center}.phq[hidden]{display:none}.phq input{flex:1;min-width:0}
+.phg{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));grid-auto-rows:max-content;gap:8px;max-height:min(50vh,430px);overflow:auto;padding:3px;margin:-3px}
+.pk{position:relative;display:block;width:100%;aspect-ratio:4/3;min-height:0;border:0;padding:0;border-radius:12px;overflow:hidden;background:#1b2230;cursor:pointer}
+.pk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pk span{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;font:11px/1.2 var(--sans);color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.pk[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff}
+.phx{display:flex;flex-wrap:wrap;gap:8px}
+.phu{position:relative;cursor:pointer}.phu input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.phm:empty{display:none}
+#phform .hd{flex-wrap:nowrap;align-items:flex-start}#phform h2{min-width:0;overflow-wrap:anywhere}
 .phl{position:absolute;left:12px;bottom:10px;font-size:13px;color:rgba(255,255,255,.8)}
 .cr{font-size:12px;color:var(--fnt);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cr:hover{text-decoration:underline;text-underline-offset:3px}
@@ -470,7 +486,7 @@ function goLocal(){
  if(S.mode==='local')return;S.mode='local';
  S.trips=Object.values(lsGet('trips')).map(normTrip);S.bucket=Object.values(lsGet('bucket')).map(normBucket);S.guides=Object.values(lsGet('guides')).map(normGuide);
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
- const m=lsGet('meta');S.meta={profile:m.profile||{},recs:m.recs||null};S.ready=true;render();
+ const m=lsGet('meta');S.meta={profile:m.profile||{},recs:m.recs||null};S.ready=true;render();setTimeout(lpGC,8000);
 }
 function boot(){
  render();
@@ -549,7 +565,7 @@ function allPts(kind){
 }
 function tcard(t){
  const bits=[whenTxt(t),t.type,planned(t)?money(planned(t))+' budget':''].filter(Boolean).join(' · ');
- const im=phImg(t.stops.find(x=>x.img&&x.img.url),'');
+ const im=phImg(tcov(t),'');
  return`<a class="tc" href="#trip-${esc(t.id)}"><div class="cv${im?' pic':''}" style="background:${cover(t)}">${im}<span class="pill">${esc(phLabel(t))}${t.example?' · Example':''}</span><div><h3>${esc(t.name)}</h3><div class="cvm">${esc(rangeTxt(t))}</div></div></div><div class="tcb"><div>${esc(placesTxt(t))}</div><div class="fnt">${esc(bits)}</div></div></a>`;
 }
 function contRows(){
@@ -618,8 +634,8 @@ function vTrip(id){
  const TABS=[['overview','Overview',''],['itinerary','Itinerary',t.itinerary.length||''],['budget','Budget',spent(t)?money(spent(t)):''],['todo','Things to do',t.places.length||''],['guides','Guides',S.guides.filter(g=>g.trip===t.id).length||''],['reservations','Reservations',t.reservations.length||''],['packing','Packing',t.packing.length?`${pk}/${t.packing.length}`:''],['clothes','Clothes',t.clothes.filter(x=>x.status!=='have'&&!x.done).length||''],['documents','Documents',t.documents.length||''],['memories','Memories',t.memories.length||'']];
  if(!TABS.some(x=>x[0]===UI.tt))UI.tt='overview';
  const n=nights(t),meta=[rangeTxt(t),n!=null?plural(n,'night'):'',t.type,t.companions?'with '+t.companions:''].filter(Boolean).join(' · ');
- const hs=t.stops.find(x=>x.img&&x.img.url),hb=hs?phImg(hs,'').replace('<img ','<img class="hbg" '):'';
- return hero('trip'+(hb?' pic':''),`<a class="back" href="#trips">${BACK} All trips</a><div class="chips" style="margin-top:16px"><span class="pill ${p}">${esc(phLabel(t))}</span><span class="pill plain">${esc(whenTxt(t))}</span>${t.example?'<span class="pill plain">Example</span>':''}</div><h1 style="margin-top:14px">${esc(t.name)}</h1><p class="sub">${esc(meta)}<br>${esc(placesTxt(t))}</p><div class="acts"><button class="btn" data-a="edit">Edit details</button><button class="btn gh" data-a="deltrip">Delete trip</button></div>`,`background:${cover(t)}`,hb)+
+ const hs=tcov(t),hb=hs?phImg(hs,'').replace('<img ','<img class="hbg" '):'';
+ return hero('trip'+(hb?' pic':''),`<a class="back" href="#trips">${BACK} All trips</a><div class="chips" style="margin-top:16px"><span class="pill ${p}">${esc(phLabel(t))}</span><span class="pill plain">${esc(whenTxt(t))}</span>${t.example?'<span class="pill plain">Example</span>':''}</div><h1 style="margin-top:14px">${esc(t.name)}</h1><p class="sub">${esc(meta)}<br>${esc(placesTxt(t))}</p><div class="acts"><button class="btn" data-a="edit">Edit details</button><button class="btn gh" data-a="phedit" data-c="trips" data-id="${esc(t.id)}">Cover photo</button><button class="btn gh" data-a="deltrip">Delete trip</button></div>`,`background:${cover(t)}`,hb)+
  `<div class="wrap lift"><div class="tabs" role="tablist" aria-label="Trip sections">${TABS.map(([k,l,c])=>`<button type="button" role="tab" data-a="tt" data-v="${k}" aria-selected="${UI.tt===k}">${l}${c!==''?` <small>${esc(c)}</small>`:''}</button>`).join('')}</div>${TT[UI.tt](t)}</div>`;
 }
 function datesCard(t){
@@ -632,7 +648,7 @@ const TT={
   const G=[['Budget',pl?`${money(sp)} of ${money(pl)}`:sp?money(sp)+' spent':'Not set yet',pl?sp/pl:null,'budget'],['Itinerary',dd?`${Math.min(pd2,dd)} of ${plural(dd,'day')} planned`:'Add dates to plan',dd?Math.min(1,pd2/dd):null,'itinerary'],['Things to do',t.places.length?`${t.places.filter(x=>x.done).length} of ${t.places.length} done`:'Nothing saved yet',null,'todo'],['Reservations',t.reservations.length?plural(t.reservations.length,'booking'):'None yet',null,'reservations'],['Packing',t.packing.length?`${pk} of ${t.packing.length} packed`:'No list yet',t.packing.length?pk/t.packing.length:null,'packing'],['Clothes',t.clothes.length?`${t.clothes.filter(x=>x.status==='buy'&&!x.done).length} to buy · ${t.clothes.filter(x=>x.status==='get'&&!x.done).length} to get`:'Nothing yet',null,'clothes'],['Documents',t.documents.length?`${dr} of ${t.documents.length} ready`:'None yet',t.documents.length?dr/t.documents.length:null,'documents']];
   const hasPin=t.stops.some(s=>s.lat!=null);
   return`<div class="g2"><section class="card flush">${hasPin?slot({kind:allUS?'us':'world',pts:t.stops.map(s=>({lat:s.lat,lng:s.lng,c:pc,label:s.name,lab:true,tip:s.name})),route:true,fit:true,maxK:allUS?4:7,zoom:true,label:'Map of this trip'}):'<div class="mapbox" style="aspect-ratio:960/480"><p class="mnote">Add a place to see it on the map.</p></div>'}
-  <div class="pad col"><h3>Stops</h3><div>${t.stops.map((s,i)=>`<div class="stop"><span class="sn">${i+1}</span><div class="ph sth">${phImg(s,'')}</div><div><div>${esc(s.name)}</div><div class="fnt">${esc(where(s)||'No map pin')}</div></div><span class="sa"><button type="button" class="ib" data-a="stopmv" data-i="${i}" data-v="-1" aria-label="Move ${esc(s.name)} up"${i?'':' disabled'}>↑</button><button type="button" class="ib" data-a="stopmv" data-i="${i}" data-v="1" aria-label="Move ${esc(s.name)} down"${i<t.stops.length-1?'':' disabled'}>↓</button><button type="button" class="ib" data-a="stopx" data-i="${i}" aria-label="Remove ${esc(s.name)}">×</button></span></div>`).join('')}</div><div class="ps"><input id="ps-stop" data-ps="stop" placeholder="Add a stop: city, park, state or country" autocomplete="off" aria-label="Add a stop"><div class="psl" hidden></div></div></div></section>
+  <div class="pad col"><h3>Stops</h3><div>${t.stops.map((s,i)=>`<div class="stop"><span class="sn">${i+1}</span><button type="button" class="ph sth phb" data-a="phedit" ${refAttrs({c:'trips',id:t.id,l:'stops',i:s.id})} aria-label="Change photo for ${esc(s.name)}" title="Change photo">${phImg(s,'')}<span class="phe" aria-hidden="true">${PEN}</span></button><div><div>${esc(s.name)}</div><div class="fnt">${esc(where(s)||(s.lat!=null?'On the map':(s.img===undefined||(s.lk||0)<2)&&navigator.onLine!==false?'Finding it on the map\u2026':'Couldn\u2019t find it on the map'))}</div></div><span class="sa"><button type="button" class="ib" data-a="stopmv" data-i="${i}" data-v="-1" aria-label="Move ${esc(s.name)} up"${i?'':' disabled'}>↑</button><button type="button" class="ib" data-a="stopmv" data-i="${i}" data-v="1" aria-label="Move ${esc(s.name)} down"${i<t.stops.length-1?'':' disabled'}>↓</button><button type="button" class="ib" data-a="stopx" data-i="${i}" aria-label="Remove ${esc(s.name)}">×</button></span></div>`).join('')}</div><div class="ps"><input id="ps-stop" data-ps="stop" placeholder="Add a stop: city, park, state or country" autocomplete="off" aria-label="Add a stop"><div class="psl" hidden></div></div></div></section>
   <div class="col"><section class="card"><h2>At a <em>glance</em></h2><div>${G.map(([l,v,f,tab])=>`<button type="button" class="gl" data-a="tt" data-v="${tab}"><span>${l}</span><span class="mut">${esc(v)}</span>${f!=null?`<span class="tr${tab==='budget'&&f>1?' pe':''}"><i style="width:${Math.min(100,f*100)}%"></i></span>`:''}</button>`).join('')}</div></section>
   <section class="card"><h2>Notes</h2><textarea id="t-notes" data-f="notes" placeholder="Ideas, links, who\u2019s driving, anything" aria-label="Trip notes">${esc(t.notes||'')}</textarea></section></div></div>`;
  },
@@ -697,7 +713,7 @@ function pcard(t,p){
  const when=p.kind==='hotel'?(st?`Home base in ${esc(st.name)}`:''):sch&&D.includes(sch.date)?`<button type="button" class="lnk" data-a="tt" data-v="itinerary">Planned for day ${D.indexOf(sch.date)+1}${sch.time&&toMin(sch.time)!=null?' at '+esc(tfmt(toMin(sch.time))):''}</button>`:sk?`Left out of the plan. <button type="button" class="lnk" data-a="unskip" data-i="${p.id}">Put it back</button>`:uf?'Didn\u2019t fit in the plan':'';
  const ctl=p.kind==='hotel'||!D.length?'':`<div class="pplan"><select class="inl" data-l="places" data-i="${p.id}" data-k="dur" data-r aria-label="Time needed for ${esc(p.name)}">${opts([['','~'+fmtDur(durOf({...p,dur:0}))],...DUR.map(([v,l])=>[String(v),l])],String(p.dur||''))}</select><select class="inl" data-l="places" data-i="${p.id}" data-k="fday" data-r aria-label="Day for ${esc(p.name)}">${opts([['','Any day'],...D.map((d,i)=>[d,'Day '+(i+1)+(isD(d)?' \u00b7 '+fmt(d,{weekday:'short'}):'')])],p.fday||'')}</select><input type="time" class="inl" data-l="places" data-i="${p.id}" data-k="ftime" data-r value="${esc(p.ftime||'')}" aria-label="Set a time for ${esc(p.name)}" title="Set a time"></div>`;
  const wh=[p.where,st&&dk!=null?(dk>=1?dist(dk)+' from '+st.name:p.where?'':'In '+st.name):''].filter(Boolean).join(' \u00b7 ')||(p.lat!=null?'On the map':p.img===undefined?'Looking it up\u2026':'No map pin yet');
- return`<article class="pcd${p.done?' isdone':''}"><div class="ph pci">${phImg(p,p.name)}${p.img===undefined?'<span class="phl">Finding a photo\u2026</span>':''}</div><div class="pcb"><div class="pct"><input type="checkbox" data-l="places" data-i="${p.id}" data-k="done" ${p.done?'checked':''} aria-label="Done"><input class="inl pnm m${p.done?' done':''}" data-l="places" data-i="${p.id}" data-k="name" value="${esc(p.name)}" aria-label="Name"></div><div class="fnt pwh">${esc(wh)}</div><input class="inl pno" data-l="places" data-i="${p.id}" data-k="note" value="${esc(p.note||'')}" placeholder="Note: best time, what to order, a link" aria-label="Note for ${esc(p.name)}">${ctl}${when?`<div class="pwn">${when}</div>`:''}<div class="pcf">${credit(p)||'<span></span>'}<span class="sa"><button type="button" class="ib" data-a="newguide" data-s="place" data-pid="${p.id}" aria-label="Guide for ${esc(p.name)}" title="Guide"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 3.2c1.8-.6 3.6-.4 5.5.8v9c-1.9-1.2-3.7-1.4-5.5-.8zM13.5 3.2c-1.8-.6-3.6-.4-5.5.8v9c1.9-1.2 3.7-1.4 5.5-.8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></button><button type="button" class="ib" data-a="photo" ${refAttrs(r)} aria-label="Another photo of ${esc(p.name)}" title="Another photo">\u21bb</button><button type="button" class="ib" data-a="rm" data-l="places" data-i="${p.id}" aria-label="Remove ${esc(p.name)}">\u00d7</button></span></div></div></article>`;
+ return`<article class="pcd${p.done?' isdone':''}"><button type="button" class="ph pci phb" data-a="phedit" ${refAttrs(r)} aria-label="Change photo for ${esc(p.name)}" title="Change photo">${phImg(p,p.name)}${p.img===undefined?'<span class="phl">Finding a photo\u2026</span>':''}<span class="phe" aria-hidden="true">${PEN}</span></button><div class="pcb"><div class="pct"><input type="checkbox" data-l="places" data-i="${p.id}" data-k="done" ${p.done?'checked':''} aria-label="Done"><input class="inl pnm m${p.done?' done':''}" data-l="places" data-i="${p.id}" data-k="name" value="${esc(p.name)}" aria-label="Name"></div><div class="fnt pwh">${esc(wh)}</div><input class="inl pno" data-l="places" data-i="${p.id}" data-k="note" value="${esc(p.note||'')}" placeholder="Note: best time, what to order, a link" aria-label="Note for ${esc(p.name)}">${ctl}${when?`<div class="pwn">${when}</div>`:''}<div class="pcf">${credit(p)||'<span></span>'}<span class="sa"><button type="button" class="ib" data-a="newguide" data-s="place" data-pid="${p.id}" aria-label="Guide for ${esc(p.name)}" title="Guide"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 3.2c1.8-.6 3.6-.4 5.5.8v9c-1.9-1.2-3.7-1.4-5.5-.8zM13.5 3.2c-1.8-.6-3.6-.4-5.5.8v9c1.9-1.2 3.7-1.4 5.5-.8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></button><button type="button" class="ib" data-a="rm" data-l="places" data-i="${p.id}" aria-label="Remove ${esc(p.name)}">\u00d7</button></span></div></div></article>`;
 }
 const KI={transport:'\u2192',food:'\u2022',stay:'\u2302',activity:'\u2022',photo:'\u25ce',note:'\u270e'};
 function planRow(t,x){
@@ -742,7 +758,7 @@ function vPlaces(){
 }
 const chipFor=p=>`<span class="chip">${esc(p.name)}${where(p)?` <span class="fnt" style="margin-left:6px">${esc(where(p))}</span>`:''}<button type="button" data-a="bunpick" aria-label="Clear place">×</button></span>`;
 function bcard(b){
- return`<article class="card bk flush"><div class="ph bph">${phImg(b,b.name)}</div><div class="pad"><div class="hd"><select class="inl" style="width:auto;min-width:9em" data-bk="priority" data-bi="${esc(b.id)}" data-r aria-label="Priority">${opts(PRIS,b.priority)}</select><span class="fnt">${b.src==='ai'?'From Claude':''}${b.example?'Example':''}</span></div><div><h3>${esc(b.name)}</h3><div class="mut" style="margin-top:6px">${esc(where(b))}</div></div>${b.why?`<p>${esc(b.why)}</p>`:''}<div class="chips"><button type="button" class="btn sm" data-a="b2t" data-i="${esc(b.id)}">Plan trip</button><button type="button" class="btn gh sm" data-a="bdn" data-i="${esc(b.id)}">${b.done?'Not done':'Done'}</button><button type="button" class="ib" data-a="brm" data-i="${esc(b.id)}" aria-label="Remove ${esc(b.name)}">×</button><button type="button" class="ib" data-a="photo" ${refAttrs({c:'bucket',id:b.id})} aria-label="Another photo of ${esc(b.name)}" title="Another photo">\u21bb</button>${credit(b)}</div></div></article>`;
+ return`<article class="card bk flush"><button type="button" class="ph bph phb" data-a="phedit" ${refAttrs({c:'bucket',id:b.id})} aria-label="Change photo for ${esc(b.name)}" title="Change photo">${phImg(b,b.name)}<span class="phe" aria-hidden="true">${PEN}</span></button><div class="pad"><div class="hd"><select class="inl" style="width:auto;min-width:9em" data-bk="priority" data-bi="${esc(b.id)}" data-r aria-label="Priority">${opts(PRIS,b.priority)}</select><span class="fnt">${b.src==='ai'?'From Claude':''}${b.example?'Example':''}</span></div><div><h3>${esc(b.name)}</h3><div class="mut" style="margin-top:6px">${esc(where(b))}</div></div>${b.why?`<p>${esc(b.why)}</p>`:''}<div class="chips"><button type="button" class="btn sm" data-a="b2t" data-i="${esc(b.id)}">Plan trip</button><button type="button" class="btn gh sm" data-a="bdn" data-i="${esc(b.id)}">${b.done?'Not done':'Done'}</button><button type="button" class="ib" data-a="brm" data-i="${esc(b.id)}" aria-label="Remove ${esc(b.name)}">×</button>${credit(b)}</div></div></article>`;
 }
 function vBucket(){
  const L=S.bucket.filter(b=>!!b.done===!!UI.bdone).sort((a,b)=>PRI.indexOf(a.priority)-PRI.indexOf(b.priority)),open=S.bucket.filter(b=>!b.done).length,done=S.bucket.length-open;
@@ -798,7 +814,7 @@ function vGuide(id){
  const g=S.guides.find(x=>x.id===id);
  if(!g)return hero('',`<h1>Guide not <em>found</em></h1><p class="sub">It may have been deleted.</p><div class="acts"><a class="btn" href="#guides">All guides</a></div>`)+'<div class="wrap"></div>';
  const t=g.trip&&S.trips.find(x=>x.id===g.trip),hb=g.img&&g.img.url?phImg(g,'').replace('<img ','<img class="hbg" '):'',nb=nearby(g),R={c:'guides',id:g.id};
- return hero('guide'+(hb?' pic':''),`<a class="back" href="#guides">${BACK} All guides</a><div class="chips" style="margin-top:16px"><span class="pill plain">${esc(GSL[g.scope])}</span>${g.where?`<span class="pill plain">${esc(g.where)}</span>`:''}${t?`<a class="pill plain" href="#trip-${esc(t.id)}">${esc(t.name)}</a>`:''}</div><input class="h1in" id="g-title" data-g="title" value="${esc(g.title)}" aria-label="Guide title"><div class="acts"><button type="button" class="btn gh" data-a="photo" ${refAttrs(R)}>Another photo</button><button type="button" class="btn gh" data-a="delguide">Delete guide</button></div>`,'background:linear-gradient(160deg,#20508f,#86b6e6)',hb)+
+ return hero('guide'+(hb?' pic':''),`<a class="back" href="#guides">${BACK} All guides</a><div class="chips" style="margin-top:16px"><span class="pill plain">${esc(GSL[g.scope])}</span>${g.where?`<span class="pill plain">${esc(g.where)}</span>`:''}${t?`<a class="pill plain" href="#trip-${esc(t.id)}">${esc(t.name)}</a>`:''}</div><input class="h1in" id="g-title" data-g="title" value="${esc(g.title)}" aria-label="Guide title"><div class="acts"><button type="button" class="btn gh" data-a="phedit" ${refAttrs(R)}>Change photo</button><button type="button" class="btn gh" data-a="delguide">Delete guide</button></div>`,'background:linear-gradient(160deg,#20508f,#86b6e6)',hb)+
  `<div class="wrap lift"><div class="g2"><section class="card"><h2>The <em>guide</em></h2><textarea id="g-body" class="gbody" data-g="body" placeholder="Write it like you\u2019d tell a friend: the neighborhoods, how to get around, what to order, what to skip, what to book ahead." aria-label="Guide">${esc(g.body)}</textarea>${credit(g)}</section>
  <div class="col"><section class="card"><h2>Tips</h2><div>${g.tips.map(x=>`<div class="row nc" style="--cols:minmax(0,1fr) 40px"><input class="m inl" data-gl="tips" data-i="${x.id}" data-k="text" value="${esc(x.text)}" aria-label="Tip"><button type="button" class="ib x" data-a="grm" data-l="tips" data-i="${x.id}" aria-label="Remove tip">\u00d7</button></div>`).join('')||'<p class="fnt">Short things to remember, like what time to go.</p>'}</div><div class="addr"><input id="add-tip" data-add="tip" placeholder="Add a tip" aria-label="Add a tip"><button type="button" class="btn gh sm" data-a="add" data-for="add-tip">Add</button></div></section>
  <section class="card"><h2>Links</h2><div>${g.links.map(x=>{const u=safeUrl(x.url);return`<div class="row nc" style="--cols:minmax(0,1fr) minmax(0,1.3fr) 40px 40px"><input class="m inl" data-gl="links" data-i="${x.id}" data-k="label" value="${esc(x.label)}" placeholder="Label" aria-label="Link label"><div class="ef"><input class="e inl" data-gl="links" data-i="${x.id}" data-k="url" value="${esc(x.url)}" placeholder="https://" aria-label="Link address"></div>${u?`<a class="ib" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(x.label||'link')}">\u2197</a>`:'<span></span>'}<button type="button" class="ib x" data-a="grm" data-l="links" data-i="${x.id}" aria-label="Remove link">\u00d7</button></div>`}).join('')||'<p class="fnt">Menus, tickets, maps, videos.</p>'}</div><div class="addr"><input id="add-link" data-add="link" placeholder="Paste a link" aria-label="Add a link"><button type="button" class="btn gh sm" data-a="add" data-for="add-link">Add</button></div></section>
@@ -818,7 +834,7 @@ function render(){
  VIEW.innerHTML=!S.ready?vLoading():({home:vHome,trips:vTrips,map:vMap,calendar:vCal,places:vPlaces,bucket:vBucket,guides:vGuides,guide:vGuide,discover:vDisc,trip:vTrip})[r.name](r.id);
  $$('[data-slot]',VIEW).forEach(el=>drawMap(el,SLOTS[+el.dataset.slot]));
  if(FOCUS){const f=document.getElementById(FOCUS);FOCUS=null;if(f)f.focus()}
- autoPhotos();
+ autoPhotos();lpFill();
 }
 function soon(){
  const a=document.activeElement;
@@ -889,9 +905,9 @@ function search(q){
 const psSub=p=>p.kind==='web'?(p.sub||'Map result'):p.kind==='state'?'US state':p.kind==='country'?(CT[CBY[p.cc]?.ct]||'Country'):where(p);
 let psT=0;
 function psInput(el){
- const q=el.value.trim(),box=el.nextElementSibling,res=search(q);PS[el.id]=res;
+ const q=el.value.trim(),box=el.nextElementSibling,res=search(q);PS[el.id]=res;el._ent=0;
  if(q.length<2){box.hidden=true;clearTimeout(psT);return}
- const draw=busy=>{box.innerHTML=PS[el.id].map((p,i)=>`<button type="button" data-a="pick" data-for="${el.id}" data-i="${i}"><b>${esc(p.name)}</b><span>${esc(psSub(p))}</span></button>`).join('')+(busy?'<div class="psw">Searching the map\u2026</div>':'')+(AI?`<button type="button" data-a="geo" data-for="${el.id}"><b>Find \u201c${esc(q)}\u201d with Claude</b><span>Looks up where it is</span></button>`:'')+`<button type="button" data-a="pickraw" data-for="${el.id}"><b>Add \u201c${esc(q)}\u201d</b><span>Without a map pin</span></button>`;box.hidden=false};
+ const draw=busy=>{box.innerHTML=PS[el.id].map((p,i)=>`<button type="button" data-a="pick" data-for="${el.id}" data-i="${i}"><b>${esc(p.name)}</b><span>${esc(psSub(p))}</span></button>`).join('')+(busy?'<div class="psw">Searching the map\u2026</div>':'')+(AI?`<button type="button" data-a="geo" data-for="${el.id}"><b>Find \u201c${esc(q)}\u201d with Claude</b><span>Looks up where it is</span></button>`:'')+`<button type="button" data-a="pickraw" data-for="${el.id}"><b>Add \u201c${esc(q)}\u201d</b><span>We\u2019ll look up where it is</span></button>`;box.hidden=false;if(!busy&&el._ent){el._ent=0;setTimeout(()=>box.querySelector('button')?.click())}};
  const online=q.length>=3&&navigator.onLine!==false;draw(online);clearTimeout(psT);if(!online)return;
  psT=setTimeout(()=>{photon(q).then(r=>{if(el.value.trim()!==q)return;const seen=new Set(res.map(p=>fold(p.name)+p.cc));PS[el.id]=[...res,...r.filter(p=>!seen.has(fold(p.name)+p.cc)&&seen.add(fold(p.name)+p.cc)).slice(0,5).map(p=>({...p,kind:'web'}))];draw(false)}).catch(()=>{if(el.value.trim()===q)draw(false)})},350);
 }
@@ -924,13 +940,19 @@ const STOPW=new Set(['the','and','of','at','in','on','to','an','de','la','le','e
 const words=s=>fold(s).replace(/['\u2018\u2019\u02bb\u02bc`]/g,'').split(/[^a-z0-9]+/).filter(w=>w.length>1&&!STOPW.has(w));
 const toks=s=>words(s).map(w=>w.length>3?w.replace(/s$/,''):w);
 const NOTPHOTO=/(^|[\/_\-(])(map|maps|locator|location|logo|flag|seal|coat_of_arms|diagram|icon|signature|chart|plan|layout|route)([\/_\-.),]|$)|\.svg|\.png\.|\.svg\.png/i;
+const PERSON=/\b(born|died|singer|songwriter|actor|actress|rapper|footballer|cricketer|basketball player|baseball player|football player|tennis player|politician|musician|rock band|pop band|boy band|girl band|musical group|album|song|single by|\d{4} (\w+ )?film|film by|novel|television series|tv series|television program|episode|video game|software|fictional|surname|given name|family name|record label|youtuber|personality|dancer|wrestler|writer|poet|painter|businessman|businesswoman|journalist|composer|film director|record producer|athlete|boxer)\b/i;
+const AREA=/^(city|town|village|hamlet|locality|suburb|island|islet|state|country|county|region|province|district|municipality|archipelago|administrative|borough|neighbourhood|quarter|oasis)$/;
+const PEN='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10.6 2.8l2.6 2.6-7.4 7.4-3.3.7.7-3.3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+const topCC=a=>{const n={};let b='';for(const x of a)if(x.cc){n[x.cc]=(n[x.cc]||0)+1;if(!b||n[x.cc]>n[b])b=x.cc}return b};
+const midOf=a=>a.length?{lat:a.reduce((v,p)=>v+p.lat,0)/a.length,lng:a.reduce((v,p)=>v+p.lng,0)/a.length}:null;
+const tcov=t=>t.img&&t.img.by==='you'?(t.img.url?t:null):t.stops.find(x=>x.img&&x.img.url)||null;
 const safeUrl=u=>/^https?:\/\/[^\s"'<>]+$/i.test(String(u||'').trim())?String(u).trim():'';
 async function wiki(q){
  const r=await jget('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&generator=search&gsrlimit=6&prop=pageimages|coordinates|description|info&inprop=url&piprop=thumbnail&pithumbsize=1000&gsrsearch='+encodeURIComponent(q));
  return Object.values(r&&r.query&&r.query.pages||{}).sort((a,b)=>a.index-b.index).filter(p=>!/disambiguation|same term|^list of/i.test((p.description||'')+' '+p.title)).map(p=>{const c=p.coordinates&&p.coordinates[0],u=p.thumbnail&&p.thumbnail.source||'';return{title:p.title,desc:p.description||'',url:NOTPHOTO.test(decodeURIComponent(u.split('?')[0].split('/').pop()))?'':u,lat:c?c.lat:null,lng:c?c.lon:null,link:p.fullurl||'https://en.wikipedia.org/wiki/'+encodeURIComponent(p.title.replace(/ /g,'_')),credit:'Wikipedia'}});
 }
-async function cq(q){
- const r=await jget('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=960&iiextmetadatafilter=Artist|LicenseShortName&gsrsearch='+encodeURIComponent(q+' filetype:bitmap'));
+async function cq(q,n=10){
+ const r=await jget('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit='+n+'&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=960&iiextmetadatafilter=Artist|LicenseShortName&gsrsearch='+encodeURIComponent(q+' filetype:bitmap'));
  return Object.values(r&&r.query&&r.query.pages||{}).sort((a,b)=>a.index-b.index).map(p=>{const i=p.imageinfo&&p.imageinfo[0]||{},m=i.extmetadata||{},who=String(m.Artist&&m.Artist.value||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
   return{title:p.title.replace(/^File:/,'').replace(/\.[a-z]+$/i,''),url:i.thumburl||'',link:i.descriptionurl||'',w:i.width,h:i.height,credit:[who.slice(0,50),m.LicenseShortName&&m.LicenseShortName.value].filter(Boolean).join(' \u00b7 ')||'Wikimedia Commons'}}).filter(p=>p.url&&(!p.w||p.w>=400)&&(!p.h||p.w/p.h>.6)&&!/internet archive book/i.test(p.credit)&&!NOTPHOTO.test(p.title));
 }
@@ -949,62 +971,88 @@ async function photon(q,near){
 }
 const PH={};
 async function photoCands(q,x){
- const key=fold(q)+'|'+fold(x.city||'')+'|'+(x.kind==='stop'?1:0)+'|'+(x.stops||[]).length;if(PH[key])return PH[key];
+ const ref=x.near||(!(x.stops||[]).length&&x.bias)||null,key=[fold(q),fold(x.city||''),x.kind==='stop'?1:0,(x.stops||[]).length,ref?Math.round(ref.lat*4)+','+Math.round(ref.lng*4):''].join('|');if(PH[key])return PH[key];
  const nm=x.name||q,ct=new Set(toks(x.city||'')),qt=toks(nm).filter(w=>!ct.has(w)),qq=x.city&&!fold(q).includes(fold(x.city))?q+' '+x.city:q,kw=words(nm).join(' ')||nm;
  const pW=wiki(qq).catch(()=>null);
  const w=await pW,needC=x.kind!=='stop'||!(w||[]).some(p=>p.url);
  const co=needC?await commons(kw,x.city,x.kind==='restaurant'||x.kind==='hotel').catch(()=>null):{r:[],full:1},o=co&&co.r;
  if(w==null&&co==null)throw new Error('offline');
- const share=(a,b)=>{if(!a.length)return 0;const B=new Set(b);return a.filter(t=>B.has(t)).length/a.length},lim=x.kind==='stop'?150:90,base=qt.length?qt:toks(nm);
- const dTo=p=>p.lat==null?null:x.near?km(p,x.near):(x.stops||[]).length?Math.min(...x.stops.map(s=>km(p,s))):null;
- const W=(w||[]).filter(p=>!/^\d{4}\b|crash|disaster|attack|bombing|massacre|shooting|earthquake|fire\b/i.test(p.title)).map(p=>{const tt=toks(p.title),sh=share(base,tt.concat(toks(p.desc)));return{...p,sh,fit:share(tt,base),strong:!!base.length&&tt.includes(base[0])&&sh>=.6,d:dTo(p)}}).filter(p=>(p.d==null||p.d<=lim)&&(p.strong||p.sh>0||x.kind==='stop'));
+ const share=(a,b)=>{if(!a.length)return 0;const B=new Set(b);return a.filter(t=>B.has(t)).length/a.length},lim=x.near||!ref?(x.kind==='stop'?150:90):2500,base=qt.length?qt:toks(nm),isA=x.kind==='stop';
+ const dTo=p=>p.lat==null?null:ref?km(p,ref):(x.stops||[]).length?Math.min(...x.stops.map(s=>km(p,s))):null;
+ const W=(w||[]).filter(p=>!/^\d{4}\b|crash|disaster|attack|bombing|massacre|shooting|earthquake|fire\b/i.test(p.title)&&!PERSON.test(p.desc)&&!(isA&&/\b(species|genus|subspecies)\b/i.test(p.desc))).map(p=>{const tt=toks(p.title),sh=share(base,tt.concat(toks(p.desc)));return{...p,sh,fit:share(tt,base),strong:!!base.length&&tt.includes(base[0])&&sh>=.6,d:dTo(p)}}).filter(p=>(p.d==null?!(isA&&ref):p.d<=lim)&&(p.strong||p.sh>0||isA));
  const O=(o||[]).map((p,i)=>({...p,sc:(co&&co.full?2:0)+share(base,toks(p.title))-i*.01}));
- const all=[...W.filter(p=>p.url).map(p=>({...p,sc:p.strong?3+p.fit:x.kind==='stop'?1.5+p.sh:p.sh*1.5})),...O].sort((a,b)=>b.sc-a.sc);
- const seen=new Set(),list=all.filter(p=>{if(seen.has(p.url))return false;seen.add(p.url);return true}).slice(0,10).map(p=>({url:p.url,big:p.big||'',link:p.link,credit:p.credit}));
- const wl=[...W.filter(p=>p.strong),...W.filter(p=>!p.strong)].find(p=>p.lat!=null&&(x.near?p.d!=null:true));
+ const all=[...W.filter(p=>p.url).map(p=>({...p,sc:(p.strong?3+p.fit:isA?1.5+p.sh:p.sh*1.5)-(isA&&p.lat==null?2:0)})),...O].sort((a,b)=>b.sc-a.sc);
+ const seen=new Set(),list=all.filter(p=>{if(seen.has(p.url))return false;seen.add(p.url);return true}).slice(0,10).map(p=>({url:p.url,big:p.big||'',link:p.link,credit:p.credit,v:2}));
+ const wl=[...W.filter(p=>p.strong),...W.filter(p=>!p.strong)].find(p=>p.lat!=null&&(ref?p.d!=null:true));
  return PH[key]={list,wloc:wl?{lat:wl.lat,lng:wl.lng}:null};
 }
 async function locate(q,stops){
  if(!stops.length){const p=(await photon(q))[0];return p?{lat:p.lat,lng:p.lng,cc:p.cc,st:p.st,where:p.sub}:null}
- const best=r=>{let b=null;for(const p of r)for(const s of stops){const d=km(p,s);if(d!=null&&d<=90&&(!b||d<b.d))b={p,s,d}}return b};
- let b=best(await photon(q,stops[0]));
- for(let i=0;!b&&i<Math.min(stops.length,4);i++)b=best(await photon(q+' '+stops[i].name,stops[i]));
+ const qt=toks(q),ov=p=>{const n=new Set(toks(p.name));return qt.length?qt.filter(x=>n.has(x)).length/qt.length:0};
+ const best=r=>{let b=null;for(const p of r){const o=ov(p);if(!o)continue;for(const s of stops){const d=km(p,s);if(d!=null&&d<=90){const sc=o-d/900;if(!b||sc>b.sc)b={p,s,d,sc}}}}return b},more=(b,b2)=>b2&&(!b||b2.sc>b.sc)?b2:b,ok=b=>b&&b.sc>=.5;
+ let b=best(await photon(q));
+ if(!ok(b))b=more(b,best(await photon(q,stops[0])));
+ for(let i=0;!ok(b)&&i<Math.min(stops.length,4);i++)b=more(b,best(await photon(q+' '+stops[i].name,stops[i])));
  return b?{lat:b.p.lat,lng:b.p.lng,sid:b.s.id,city:b.s.name,where:b.p.sub}:null;
+}
+async function locArea(c){
+ const score=(p,i)=>(c.cc&&p.cc===c.cc?3:0)+(AREA.test(p.type)?1:0)-(c.bias&&km(p,c.bias)>3000?3:0)-i*.01;
+ const best=r=>r.map((p,i)=>({p,s:score(p,i)})).sort((a,b)=>b.s-a.s)[0];
+ let b=best(await photon(c.q));
+ if((!b||(c.cc&&b.p.cc!==c.cc)||!AREA.test(b.p.type))&&c.bias){const b2=best(await photon(c.q,c.bias));if(b2&&(!b||b2.s>b.s))b=b2}
+ if((!b||(c.cc&&b.p.cc!==c.cc))&&c.name&&fold(c.q)!==fold(c.name)){const b2=best(await photon(c.name));if(b2&&(!b||b2.s>b.s))b=b2}
+ return b?{lat:b.p.lat,lng:b.p.lng,cc:b.p.cc,st:b.p.st,where:b.p.sub}:null;
+}
+async function ccAt(p){
+ if(!window.d3||!window.topojson||p.lat==null)return null;
+ try{const G=await geo(),pt=[p.lng,p.lat],f=G.wf.find(f=>f.cc&&d3.geoContains(f,pt));
+  if(f)return{cc:f.cc,st:f.cc==='US'?(G.uf.find(u=>d3.geoContains(u,pt))||{}).st||'':''};
+  let b=null;for(const f of G.wf){if(!f.cc)continue;const walk=a=>{if(typeof a[0]==='number'){const d=km({lat:a[1],lng:a[0]},p);if(!b||d<b.d)b={d,cc:f.cc}}else a.forEach(walk)};walk(f.geometry.coordinates)}
+  return b&&b.d<160?{cc:b.cc,st:''}:null}catch(e){return null}
 }
 const refKey=r=>[r.c,r.id,r.l||'',r.i||''].join(':');
 function getRef(r){const o=S[r.c]&&S[r.c].find(x=>x.id===r.id);if(!o||!r.l)return o;return(o[r.l]||[]).find(x=>x.id===r.i)}
 function saveRef(r){if(r.c==='trips'){const t=S.trips.find(x=>x.id===r.id);if(t)saveTrip(t)}else{const o=getRef(r);if(o){o.updated=Date.now();put(r.c,r.id)}}}
 const pinned=t=>t?t.stops.filter(s=>s.lat!=null):[];
 function ctxOf(r,o){
- if(r.c==='trips'&&r.l==='stops')return{name:o.name,q:[o.name,o.cc==='US'?SBY[o.st]?.name:CBY[o.cc]?.name].filter(Boolean).filter((v,i,a)=>i===0||!fold(a[0]).includes(fold(v))).join(' '),kind:'stop',stops:[],near:o.lat!=null?o:null,city:''};
+ const nq=(n,x)=>[n,x].filter(Boolean).filter((v,i,a)=>i===0||!fold(a[0]).includes(fold(v))).join(' ');
+ if(r.c==='trips'&&r.l==='stops'){const t=S.trips.find(x=>x.id===r.id),oth=(t?t.stops:[]).filter(x=>x.id!==o.id&&x.lat!=null),hc=o.cc||topCC(oth);return{name:o.name,q:nq(o.name,hc==='US'?(o.cc?SBY[o.st]?.name:''):CBY[hc]?.name),kind:'stop',stops:[],near:o.lat!=null?o:null,bias:o.lat!=null?o:midOf(oth),cc:hc,city:''}}
+ if(r.c==='trips'&&!r.l){const st=o.stops.find(x=>x.lat!=null)||o.stops[0];return{name:st?st.name:o.name,q:st?nq(st.name,st.cc==='US'?SBY[st.st]?.name:CBY[st.cc]?.name):o.name,kind:'stop',stops:[],near:st&&st.lat!=null?st:null,city:''}}
  if(r.c==='trips'){const t=S.trips.find(x=>x.id===r.id),ps=pinned(t),st=o.sid&&ps.find(s=>s.id===o.sid)||(ps.length===1?ps[0]:null);return{q:o.name||o.title||'',kind:o.kind,stops:ps,near:o.lat!=null?o:st,city:st?st.name:''}}
- if(r.c==='bucket')return{name:o.name,q:[o.name,where(o)].filter(Boolean).join(' '),kind:'stop',stops:[],near:o.lat!=null?o:null,city:''};
+ if(r.c==='bucket')return{name:o.name,q:[o.name,where(o)].filter(Boolean).join(' '),kind:'stop',stops:[],near:o.lat!=null?o:null,bias:o.lat!=null?o:null,cc:o.cc||'',city:''};
  const t=o.trip&&S.trips.find(x=>x.id===o.trip),ps=pinned(t),q=o.scope==='trip'&&t?(t.stops[0]?.name||t.name):(o.place||o.city||o.title);
  return{q,kind:o.scope==='city'||o.scope==='trip'?'stop':'place',stops:o.lat!=null?[]:ps,near:o.lat!=null?o:ps[0]||null,city:o.scope==='place'||o.scope==='event'?(o.city||ps[0]?.name||''):''};
 }
-const PQ=[],PDONE=new Set();let PRUN=0,prT=0;
+const PQ=[],PDONE=new Set(),PBUSY=new Set();let PRUN=0,prT=0;
 const photoRender=()=>{clearTimeout(prT);prT=setTimeout(soon,300)};
-function want(r,mode){const k=refKey(r)+(mode||'');if(PDONE.has(k))return;PDONE.add(k);PQ.push(()=>enrich(r,mode));pump()}
+function want(r,mode){const k=refKey(r)+(mode||'');if(PDONE.has(k))return;PDONE.add(k);PBUSY.add(k);PQ.push(()=>enrich(r,mode).finally(()=>{PBUSY.delete(k);photoRender()}));pump()}
 function pump(){while(PRUN<2&&PQ.length){const fn=PQ.shift();PRUN++;Promise.resolve().then(fn).catch(()=>{}).finally(()=>{PRUN--;pump()})}}
 async function enrich(r,mode){
- let o=getRef(r);if(!o||(o.img!==undefined&&!mode))return;
- if(navigator.onLine===false){PDONE.delete(refKey(r)+(mode||''));return}
+ let o=getRef(r);const m0=mode||'',fail=()=>PDONE.delete(refKey(r)+m0);if(!o)return;
+ if(mode&&mode.startsWith('loc'))mode='loc';
+ if(!mode&&o.img!==undefined)return;
+ if(navigator.onLine===false){fail();return}
  const c=ctxOf(r,o);if(!c.q||c.q.length<2)return;
- let loc=null;const needLoc=o.lat==null&&r.l!=='itinerary';if(mode&&mode.startsWith('loc'))mode='loc';
- if(needLoc)loc=await locate(c.q,c.stops).catch(()=>null);
- let pc=null;if(mode!=='loc'){try{pc=await photoCands(c.q,{name:c.name,near:loc||c.near,kind:c.kind,city:loc&&loc.city||c.city,stops:c.stops})}catch(e){PDONE.delete(refKey(r)+(mode||''));return}}
+ const area=r.l==='stops'||r.c==='bucket',needLoc=o.lat==null&&r.l!=='itinerary',old=o.img===undefined||o.img===null||(o.img.by!=='you'&&!o.img.v);
+ let loc=null,netErr=false;
+ if(needLoc)loc=await(area?locArea(c):locate(c.q,c.stops)).catch(()=>{netErr=true;return null});
+ const doPh=!mode?o.img===undefined:mode==='photo'||((mode==='fix'||mode==='loc')&&old);
+ let pc=null;
+ if(doPh||(needLoc&&!loc&&mode!=='loc')){try{pc=await photoCands(c.q,{name:c.name,near:loc||c.near,bias:c.bias,kind:c.kind,city:loc&&loc.city||c.city,stops:c.stops})}catch(e){fail();return}}
  o=getRef(r);if(!o)return;
  if(needLoc&&o.lat==null){
   let L=loc;if(!L&&pc&&pc.wloc){const ns=c.stops.map(s=>[s,km(pc.wloc,s)]).filter(a=>a[1]!=null&&a[1]<=90).sort((a,b)=>a[1]-b[1])[0];if(!c.stops.length||ns)L={...pc.wloc,sid:ns?ns[0].id:'',city:ns?ns[0].name:''}}
-  if(L){o.lat=L.lat;o.lng=L.lng;if(r.l!=='stops')o.where=str(L.where||'',90);if(L.sid)o.sid=L.sid;if(r.l==='stops'||r.c==='bucket'){if(!o.cc&&L.cc)o.cc=L.cc;if(!o.st&&L.st)o.st=L.st}}
-  if(r.l==='places')o.lk=c.stops.length;
+  if(L){o.lat=L.lat;o.lng=L.lng;if(r.l!=='stops')o.where=str(L.where||'',90);if(L.sid)o.sid=L.sid;if(area){if(!o.cc&&L.cc)o.cc=L.cc;if(!o.st&&L.st)o.st=L.st}}
+  if(!netErr){if(r.l==='places')o.lk=c.stops.length;if(r.l==='stops')o.lk=2}
  }
- if(pc&&(o.img===undefined||mode==='photo')){o.img=pc.list[0]||null;o.imgI=0}
+ if(area&&o.lat!=null&&!o.cc){const z=await ccAt(o);o=getRef(r);if(!o)return;if(z&&!o.cc){o.cc=z.cc;if(!o.st&&z.st)o.st=z.st}}
+ if(r.l==='stops'&&mode==='fix'&&!netErr)o.lk=2;
+ if(pc&&doPh&&(o.img===undefined||o.img===null||o.img.by!=='you')){o.img=pc.list[0]||null;o.imgI=0}
  saveRef(r);photoRender();
 }
 async function nextPhoto(r){
  const o=getRef(r);if(!o)return;const c=ctxOf(r,o);let pc;
- try{pc=await photoCands(c.q,{name:c.name,near:c.near,kind:c.kind,city:c.city,stops:c.stops})}catch(e){toast('Couldn\u2019t reach the photo search. Check your connection.');return}
+ try{pc=await photoCands(c.q,{name:c.name,near:c.near,bias:c.bias,kind:c.kind,city:c.city,stops:c.stops})}catch(e){toast('Couldn\u2019t reach the photo search. Check your connection.');return}
  const L=pc.list,cur=getRef(r);if(!cur)return;
  if(!L.length||(L.length===1&&cur.img&&cur.img.url===L[0].url)){toast('No other photos found for this one');return}
  const i=((cur.imgI||0)+(cur.img?1:0))%L.length;cur.img=L[i];cur.imgI=i;saveRef(r);render();
@@ -1013,14 +1061,70 @@ function autoPhotos(){
  if(!S.ready||S.mode==='denied'||S.mode==='error')return;
  const rt=route(),T=[],R=(t,l,x)=>({c:'trips',id:t.id,l,i:x.id});
  if(rt.name==='home'||rt.name==='trips')S.trips.forEach(t=>{t.stops.slice(0,1).forEach(s=>T.push(R(t,'stops',s)))});
- if(rt.name==='trip'){const t=curTrip();if(t){t.stops.forEach(s=>T.push(R(t,'stops',s)));const wait=t.stops.some(s=>s.lat==null&&s.img===undefined),np=pinned(t).length;if(!wait)t.places.forEach(p=>{T.push(R(t,'places',p));if(p.img!==undefined&&p.lat==null&&(p.lk||0)<np)want(R(t,'places',p),'loc'+np)});t.itinerary.forEach(x=>{if(x.look)T.push(R(t,'itinerary',x))});S.guides.filter(g=>g.trip===t.id).forEach(g=>T.push({c:'guides',id:g.id}))}}
+ if(rt.name==='trip'){const t=curTrip();if(t){t.stops.forEach(s=>{const q=R(t,'stops',s);T.push(q);if(s.img!==undefined&&(s.lk||0)<2&&(s.lat==null||!s.cc))want(q,'fix')});const wait=t.stops.some(s=>s.lat==null&&s.img===undefined||PBUSY.has(refKey(R(t,'stops',s))+'fix')),np=pinned(t).length;if(!wait)t.places.forEach(p=>{T.push(R(t,'places',p));if(p.img!==undefined&&p.lat==null&&(p.lk||0)<np)want(R(t,'places',p),'loc'+np)});t.itinerary.forEach(x=>{if(x.look)T.push(R(t,'itinerary',x))});S.guides.filter(g=>g.trip===t.id).forEach(g=>T.push({c:'guides',id:g.id}))}}
  if(rt.name==='bucket')S.bucket.forEach(b=>T.push({c:'bucket',id:b.id}));
  if(rt.name==='guides'||rt.name==='guide')S.guides.forEach(g=>T.push({c:'guides',id:g.id}));
  for(const r of T){const o=getRef(r);if(o&&o.img===undefined)want(r)}
 }
-document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.closest('.ph,.hero,.cv'))t.classList.add('gone')},true);
-const phImg=(o,alt,big)=>o&&o.img&&o.img.url?`<img src="${esc(safeUrl(big&&o.img.big?o.img.big:o.img.url))}" alt="${esc(alt||'')}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:'';
-const credit=o=>o&&o.img&&o.img.url?`<a class="cr" href="${esc(safeUrl(o.img.link)||'#')}" target="_blank" rel="noopener noreferrer">Photo: ${esc(o.img.credit||'source')}</a>`:'';
+document.addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG')return;const k=t.closest('.pk');if(k){k.hidden=true;return}if(t.closest('.ph,.hero,.cv'))t.classList.add('gone')},true);
+let IDBP=null;const LPU={};
+const idb=()=>IDBP||(IDBP=new Promise((res,rej)=>{const q=indexedDB.open('travelhq-photos',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);q.onblocked=()=>rej(new Error('blocked'))}).catch(e=>{IDBP=null;throw e}));
+const idbDo=(m,fn)=>idb().then(db=>new Promise((res,rej)=>{const tx=db.transaction('p',m),q=fn(tx.objectStore('p'));tx.oncomplete=()=>res(q&&q.result);tx.onerror=tx.onabort=()=>rej(tx.error)}));
+const lpGet=id=>idbDo('readonly',st=>st.get(id)),lpPut=(id,blob)=>idbDo('readwrite',st=>st.put({blob,t:Date.now()},id));
+async function lpURL(id){if(LPU[id])return LPU[id];const v=await lpGet(id).catch(()=>null);return v&&v.blob?(LPU[id]=URL.createObjectURL(v.blob)):null}
+const lpFill=()=>$$('img[data-lp]:not([src])').forEach(im=>lpURL(im.dataset.lp).then(u=>{if(u)im.src=u;else im.classList.add('gone')}));
+function lpRefs(){const u=new Set(),f=o=>{const x=o&&o.img&&o.img.url;if(typeof x==='string'&&x.startsWith('local:'))u.add(x.slice(6))};for(const t of S.trips){f(t);for(const k of['stops','places','itinerary'])(t[k]||[]).forEach(f)}S.bucket.forEach(f);S.guides.forEach(f);return u}
+async function lpGC(){try{if(!window.indexedDB)return;const used=lpRefs(),keys=await idbDo('readonly',st=>st.getAllKeys());for(const k of keys||[])if(!used.has(k)){const v=await lpGet(k);if(!v||Date.now()-(v.t||0)>2*864e5)await idbDo('readwrite',st=>st.delete(k))}}catch(e){}}
+const blobData=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(f.result);f.onerror=()=>rej(f.error);f.readAsDataURL(b)});
+const phImg=(o,alt,big)=>{if(!o||!o.img||!o.img.url)return'';const u=String(o.img.url);if(u.startsWith('local:')){const id=u.slice(6).replace(/[^\w-]/g,'');return`<img${LPU[id]?` src="${LPU[id]}"`:''} data-lp="${id}" alt="${esc(alt||'')}" decoding="async">`}return`<img src="${esc(safeUrl(big&&o.img.big?o.img.big:u))}" alt="${esc(alt||'')}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`};
+const credit=o=>{if(!o||!o.img||!o.img.url)return'';if(String(o.img.url).startsWith('local:'))return'<span class="cr">Your photo</span>';const l=safeUrl(o.img.link);return l?`<a class="cr" href="${esc(l)}" target="_blank" rel="noopener noreferrer">Photo: ${esc(o.img.credit||'source')}</a>`:`<span class="cr">Photo: ${esc(o.img.credit||'link')}</span>`};
+
+/* ---------- photo picker ---------- */
+let PKR=[],PKREF=null,PKT=0;
+const pkName=(r,o)=>r.c==='guides'?o.title:o.name||o.title||'';
+const pkMsg=t=>{const m=$('#ph-msg');if(m)m.textContent=t||''};
+function openPicker(r){
+ if(!S.ready||S.mode==='denied')return;const o=getRef(r);if(!o)return;const c=ctxOf(r,o);PKREF=r;PKR=[];
+ const d=$('#dlg');d.setAttribute('aria-label','Change photo');
+ d.innerHTML=`<form id="phform" class="dlg"><div class="hd"><h2>Photo for <em>${esc(pkName(r,o))}</em></h2><button type="button" class="ib" data-a="close" aria-label="Close">\u00d7</button></div>
+ <div class="phq"><input id="ph-q" value="${esc(c.q||'')}" aria-label="Search for photos" placeholder="Search for photos" autocomplete="off"><button type="submit" class="btn sm">Search</button></div>
+ <div id="ph-grid" class="phg" aria-live="polite"></div>
+ <p id="ph-msg" class="fnt phm" role="status"></p>
+ <div class="phx"><label class="btn gh sm phu">Upload your own<input type="file" id="ph-file" accept="image/*"></label><button type="button" class="btn gh sm" data-a="phlink">Paste a link</button>${o.img&&o.img.url?'<button type="button" class="btn gh sm" data-a="phnone">No photo</button>':''}</div>
+ <div id="ph-lk" class="phq" hidden><input id="ph-url" inputmode="url" placeholder="https://\u2026 link to an image" aria-label="Image link"><button type="button" class="btn sm" data-a="phurl">Use link</button></div></form>`;
+ d.showModal();pkSearch(c.q||'',c);
+}
+async function pkSearch(q,c){
+ const g=$('#ph-grid');if(!g||!q)return;const tk=++PKT;pkMsg('');g.innerHTML='<p class="fnt">Searching for photos\u2026</p>';
+ const auto=c&&q===c.q?photoCands(c.q,{name:c.name,near:c.near,bias:c.bias,kind:c.kind,city:c.city,stops:c.stops}).then(x=>x.list).catch(()=>[]):Promise.resolve([]);
+ const[a,w,o]=await Promise.all([auto,wiki(q).catch(()=>null),cq(q,20).catch(()=>null)]);
+ if(tk!==PKT||!$('#dlg').open)return;
+ if(w==null&&o==null&&!a.length){g.innerHTML='<p class="fnt">Couldn\u2019t reach the photo search. Check your connection.</p>';return}
+ const cur=getRef(PKREF),cu=cur&&cur.img&&cur.img.url,seen=new Set();
+ PKR=[...(cu&&!cu.startsWith('local:')?[cur.img]:[]),...a,...(w||[]).filter(p=>p.url),...(o||[])].filter(p=>p.url&&!seen.has(p.url)&&seen.add(p.url)).slice(0,30);
+ g.innerHTML=PKR.length?PKR.map((p,i)=>`<button type="button" class="pk" data-a="phpick" data-i="${i}" aria-pressed="${p.url===cu}" aria-label="Use photo ${i+1}${p.title?': '+esc(p.title):''}"><img src="${esc(safeUrl(p.url))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>${esc(p.credit||'')}</span></button>`).join(''):'<p class="fnt">No photos found. Try other words, like the place and the city.</p>';
+}
+function setPhoto(img){
+ const r=PKREF,o=r&&getRef(r);if(!o)return;const was=o.img,wi=o.imgI;o.img=img;o.imgI=0;saveRef(r);
+ if($('#dlg').open)$('#dlg').close();render();
+ toast(img.url?'Photo changed':'Photo removed',()=>{const x=getRef(r);if(!x)return;x.img=was;x.imgI=wi;saveRef(r);render()});
+}
+async function upPhoto(f){
+ if(!f)return;if(!window.indexedDB){pkMsg('This browser can\u2019t keep uploaded photos. Paste a link instead.');return}
+ pkMsg('Adding your photo\u2026');let bmp;
+ try{bmp=await createImageBitmap(f)}catch(e){pkMsg('That photo couldn\u2019t be opened here. Try a JPG or PNG.');return}
+ const k=Math.min(1,1600/Math.max(bmp.width,bmp.height)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(bmp.width*k));cv.height=Math.max(1,Math.round(bmp.height*k));cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);bmp.close&&bmp.close();
+ const blob=await new Promise(res=>cv.toBlob(res,'image/jpeg',.85));if(!blob){pkMsg('That photo couldn\u2019t be opened here. Try a JPG or PNG.');return}
+ const id='p'+uid();try{await lpPut(id,blob)}catch(e){pkMsg('This browser didn\u2019t let the page save the photo. Paste a link instead.');return}
+ LPU[id]=URL.createObjectURL(blob);setPhoto({url:'local:'+id,big:'',link:'',credit:'Your photo',by:'you'});
+}
+function useLink(){
+ const v=($('#ph-url')?.value||'').trim();if(!v)return;const u=safeUrl(/^https?:\/\//i.test(v)?v:'https://'+v);
+ if(!u){pkMsg('Paste a link that starts with https://');return}
+ pkMsg('Checking the link\u2026');const im=new Image();im.referrerPolicy='no-referrer';
+ im.onload=()=>{let h='';try{h=new URL(u).hostname.replace(/^www\./,'')}catch(e){}setPhoto({url:u,big:'',link:u,credit:h||'link',by:'you'})};
+ im.onerror=()=>pkMsg('That link didn\u2019t open as an image. Copy the image address, not the page address.');im.src=u;
+}
 const refAttrs=r=>`data-c="${r.c}" data-id="${esc(r.id)}"${r.l?` data-l2="${r.l}" data-i2="${esc(r.i)}"`:''}`;
 const refOf=el=>({c:el.dataset.c,id:el.dataset.id,l:el.dataset.l2||'',i:el.dataset.i2||''});
 
@@ -1345,9 +1449,10 @@ function addItem(inp){
  saveTrip(t);FOCUS=inp.id;render();
 }
 /* ---------- backup ---------- */
-function backup(){
+async function backup(){
  if(!S.ready)return;
- const data={app:'travel-hq',version:1,exported:new Date().toISOString(),trips:S.trips,bucket:S.bucket,guides:S.guides,meta:{profile:S.meta.profile||{},recs:S.meta.recs||null}};
+ const photos={};for(const id of lpRefs()){try{const v=await lpGet(id);if(v&&v.blob)photos[id]=await blobData(v.blob)}catch(e){}}
+ const data={app:'travel-hq',version:1,exported:new Date().toISOString(),trips:S.trips,bucket:S.bucket,guides:S.guides,meta:{profile:S.meta.profile||{},recs:S.meta.recs||null},photos};
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));a.download=`travel-hq-backup-${TODAY()}.json`;
  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
  try{localStorage.setItem(LSK+'lastBackup',String(Date.now()))}catch(e){}
@@ -1367,6 +1472,7 @@ async function restore(f){
  const trips=d.trips.filter(obj).map(t=>{t={...t,id:sid(t.id)};for(const k of LISTS)t[k]=Array.isArray(t[k])?t[k].filter(obj):[];if(!obj(t.budget))t.budget={};return normTrip(t)});
  const bucket=(Array.isArray(d.bucket)?d.bucket:[]).filter(obj).map(b=>normBucket({...b,id:sid(b.id)}));
  const guides=(Array.isArray(d.guides)?d.guides:[]).filter(obj).map(g=>{g={...g,id:sid(g.id)};for(const k of['tips','links'])g[k]=Array.isArray(g[k])?g[k].filter(obj):[];return normGuide(g)});
+ if(obj(d.photos)&&window.indexedDB)for(const[id,du]of Object.entries(d.photos)){if(!/^[\w-]{2,60}$/.test(id)||typeof du!=='string'||!/^data:image\/(jpeg|png|webp|gif);base64,/.test(du)||du.length>12e6)continue;try{await lpPut(id,await(await fetch(du)).blob())}catch(e){}}
  const was={trips:S.trips.slice(),bucket:S.bucket.slice(),guides:S.guides.slice(),profile:S.meta.profile,recs:S.meta.recs};
  const merge=(c,items)=>{const m=new Map(S[c].map(x=>[x.id,x]));for(const x of items)m.set(x.id,x);S[c]=[...m.values()];items.forEach(x=>put(c,x.id))};
  merge('trips',trips);merge('bucket',bucket);merge('guides',guides);
@@ -1408,6 +1514,11 @@ const A={
   toast(`Removed ${plural(tr.length,'example trip')}`,()=>{S.trips.push(...tr);S.bucket.push(...bk);tr.forEach(t=>put('trips',t.id));bk.forEach(b=>put('bucket',b.id));render()})},
  backup:()=>backup(),
  photo:el=>nextPhoto(refOf(el)),
+ phedit:el=>openPicker(refOf(el)),
+ phpick:el=>{const p=PKR[+el.dataset.i];if(p)setPhoto({url:p.url,big:p.big||'',link:p.link||'',credit:p.credit||'',by:'you'})},
+ phnone:()=>setPhoto({url:'',by:'you'}),
+ phlink:()=>{const b=$('#ph-lk');if(b){b.hidden=false;$('#ph-url').focus()}},
+ phurl:()=>useLink(),
  newguide:el=>{const t=curTrip();if(!t)return;const k=el.dataset.s;
   if(k==='trip'){const f=S.guides.find(g=>g.trip===t.id&&g.scope==='trip');if(f){location.hash='guide-'+f.id;return}const s0=pinned(t)[0];makeGuide({title:t.name+' guide',scope:'trip',trip:t.id,lat:s0?s0.lat:null,lng:s0?s0.lng:null,where:placesTxt(t),img:s0&&s0.img||undefined});return}
   if(k==='city'){const x=t.stops.find(z=>z.id===el.dataset.sid);if(!x)return;const f=S.guides.find(g=>g.trip===t.id&&g.sid===x.id);if(f){location.hash='guide-'+f.id;return}makeGuide({title:x.name,scope:'city',trip:t.id,sid:x.id,city:x.name,cc:x.cc,st:x.st,lat:x.lat,lng:x.lng,where:where(x),img:x.img||undefined});return}
@@ -1477,6 +1588,7 @@ document.addEventListener('input',e=>{
  if(el.matches('[data-l],[data-f],[data-bud],[data-bk],[data-d],[data-p],[data-g],[data-gl]'))bind(el);
 });
 document.addEventListener('change',e=>{const el=e.target;if(!el.matches)return;
+ if(el.id==='ph-file'){const f=el.files&&el.files[0];el.value='';upPhoto(f);return}
  if(el.matches('[data-l="places"][data-k="name"],[data-l="itinerary"][data-k="title"]')){const t=curTrip(),it=t&&t[el.dataset.l].find(x=>x.id===el.dataset.i);if(it&&it.img!==undefined){delete it.img;delete it.imgI;if(el.dataset.l==='places'){it.lat=null;it.lng=null;it.where='';it.sid=''}PDONE.delete(refKey({c:'trips',id:t.id,l:el.dataset.l,i:it.id}));saveTrip(t);soon()}}
  if(el.matches('[data-r],input[type=checkbox]'))soon()});
 document.addEventListener('focusout',()=>{if(needRender)setTimeout(()=>{if(!needRender)return;const a=document.activeElement;if($('#dlg').open||(a&&VIEW.contains(a)&&a.matches('textarea,input:not([type=checkbox])')))return;render()},0)});
@@ -1484,13 +1596,13 @@ document.addEventListener('keydown',e=>{
  const el=e.target;if(!el.dataset)return;
  if(e.key==='Enter'&&el.dataset.add!=null){e.preventDefault();addItem(el);return}
  if(el.dataset.ps!=null){const box=el.nextElementSibling;
-  if(e.key==='Enter'){e.preventDefault();const f=box&&!box.hidden&&box.querySelector('button');if(f)f.click()}
+  if(e.key==='Enter'){e.preventDefault();if(!box||box.hidden)return;const q=fold(el.value.trim()),ex=(PS[el.id]||[]).findIndex(p=>fold(p.name)===q);if(ex<0&&box.querySelector('.psw')){el._ent=1;return}const f=ex>=0?box.querySelectorAll('[data-a="pick"]')[ex]:box.querySelector('button');if(f)f.click()}
   else if(e.key==='Escape'&&!box.hidden){e.preventDefault();box.hidden=true}
   else if(e.key==='ArrowDown'){e.preventDefault();box.querySelector('button')?.focus()}return}
  if(el.closest&&el.closest('.psl')&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();const b=e.key==='ArrowDown'?el.nextElementSibling:el.previousElementSibling;(b||el.closest('.ps').querySelector('input')).focus()}
 });
-document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='tform')saveDraft()});
-$('#dlg').addEventListener('close',()=>{if(needRender)render()});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='tform')saveDraft();else if(e.target.id==='phform'){if(document.activeElement&&document.activeElement.id==='ph-url')useLink();else pkSearch(($('#ph-q')?.value||'').trim())}});
+$('#dlg').addEventListener('close',()=>{$('#dlg').setAttribute('aria-label','Trip details');PKT++;if(needRender)render()});
 addEventListener('hashchange',()=>{closePS();render();scrollTo(0,0)});
 addEventListener('claude:export',e=>e.detail&&e.detail.setRows&&e.detail.setRows('#view',S.trips.slice().sort(tripSort).map(t=>({Trip:t.name,Dates:rangeTxt(t),Places:placesTxt(t),Status:phLabel(t),Type:t.type||'',Days:tdays(t)||'',Budget:money(planned(t)),Spent:money(spent(t)),Rating:t.rating||''}))));
 
