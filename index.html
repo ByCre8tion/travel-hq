@@ -559,6 +559,8 @@ dialog.wide{width:min(860px,calc(100% - 24px))}
 .scho legend{font-weight:500;padding:0;margin-bottom:6px;color:var(--ink)}
 .ck{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;color:var(--ink)}
 .ck input{flex:none;margin-top:1px}
+.pplan.pmd2{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.pcx{border-color:transparent}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -960,8 +962,9 @@ async function clPreview(tid,id){
 }
 function pcard(t,p){
  const r={c:'trips',id:t.id,l:'places',i:p.id},st=p.sid&&t.stops.find(s=>s.id===p.sid),dk=st&&km(p,st),D=planDays(t),sch=t.itinerary.find(x=>x.pid===p.id),sk=(t.planSkip||[]).includes(p.id),uf=t.autoplan!==false&&(t.plan?.unfit||[]).includes(p.id);
- const when=p.kind==='hotel'?(st?`Home base in ${esc(st.name)}`:''):sch&&D.includes(sch.date)?`<button type="button" class="lnk" data-a="tt" data-v="itinerary">Planned for ${esc(dayLbl(t,D.indexOf(sch.date)).toLowerCase())}${slotOf(sch)&&ML[slotOf(sch)]?' '+ML[slotOf(sch)].toLowerCase():''}${sch.time&&toMin(sch.time)!=null?' at '+esc(tfmt(toMin(sch.time))):''}</button>`:sk?`Left out of the plan. <button type="button" class="lnk" data-a="unskip" data-i="${p.id}">Put it back</button>`:uf&&p.kind!=='restaurant'?'Didn\u2019t fit in the plan':p.kind==='restaurant'?mIdea(t,p):'';
- const ctl=p.kind==='hotel'||!D.length?'':`<div class="pplan"><select class="inl" data-l="places" data-i="${p.id}" data-k="dur" data-r aria-label="Time needed for ${esc(p.name)}">${opts([['','~'+fmtDur(durOf({...p,dur:0}))],...DUR.map(([v,l])=>[String(v),l])],String(p.dur||''))}</select><select class="inl" data-l="places" data-i="${p.id}" data-k="fday" data-r aria-label="Day for ${esc(p.name)}">${opts([['','Any day'],...D.map((d,i)=>[d,dayLbl(t,i)+(isD(d)?' \u00b7 '+fmt(d,{weekday:'short'}):'')])],p.fday||'')}</select><input type="time" class="inl" data-l="places" data-i="${p.id}" data-k="ftime" data-r value="${esc(p.ftime||'')}" aria-label="Set a time for ${esc(p.name)}" title="Set a time"></div>`;
+ const mdi=t.itinerary.filter(x=>x.pid===p.id&&D.includes(x.date)).map(x=>D.indexOf(x.date)).sort((a,b)=>a-b);
+ const when=p.kind==='hotel'?(st?`Home base in ${esc(st.name)}`:''):mdi.length>1?`<button type="button" class="lnk" data-a="tt" data-v="itinerary">Planned for ${esc(dRange(t,mdi).toLowerCase())}</button>`:sch&&D.includes(sch.date)?`<button type="button" class="lnk" data-a="tt" data-v="itinerary">Planned for ${esc(dayLbl(t,D.indexOf(sch.date)).toLowerCase())}${slotOf(sch)&&ML[slotOf(sch)]?' '+ML[slotOf(sch)].toLowerCase():''}${sch.time&&toMin(sch.time)!=null?' at '+esc(tfmt(toMin(sch.time))):''}</button>`:sk?`Left out of the plan. <button type="button" class="lnk" data-a="unskip" data-i="${p.id}">Put it back</button>`:uf&&p.kind!=='restaurant'?'Didn\u2019t fit in the plan':p.kind==='restaurant'?mIdea(t,p):'';
+ const md=ndays(p)>1&&p.kind!=='restaurant',ctl=p.kind==='hotel'||!D.length?'':`<div class="pplan${md?' pmd2':''}"><select class="inl" data-l="places" data-i="${p.id}" data-k="dur" data-r aria-label="Time needed for ${esc(p.name)}">${opts([['','~'+fmtDur(durOf({...p,dur:0}))],...DUR.map(([v,l])=>[String(v),l]),...(p.kind==='restaurant'?[]:MDAYS)],md?'d'+ndays(p):String(p.dur||''))}</select><select class="inl" data-l="places" data-i="${p.id}" data-k="fday" data-r aria-label="${md?'First day':'Day'} for ${esc(p.name)}">${opts([['',md?'Starts any day':'Any day'],...D.map((d,i)=>[d,(md?'Starts ':'')+dayLbl(t,i)+(isD(d)&&!md?' \u00b7 '+fmt(d,{weekday:'short'}):'')])],p.fday||'')}</select>${md?'':`<input type="time" class="inl" data-l="places" data-i="${p.id}" data-k="ftime" data-r value="${esc(p.ftime||'')}" aria-label="Set a time for ${esc(p.name)}" title="Set a time">`}</div>`;
  const cst=`<div class="pcost"><label class="pcm"><span aria-hidden="true">${esc(curSym())}</span><input type="number" inputmode="decimal" min="0" step="1" class="inl" data-l="places" data-i="${p.id}" data-k="cost" data-r value="${esc(p.cost??'')}" placeholder="${p.kind==='hotel'?'Cost of the stay':'Cost'}" aria-label="Cost of ${esc(p.name)}"></label><select class="inl" data-l="places" data-i="${p.id}" data-k="bcat" data-r aria-label="Budget category for ${esc(p.name)}">${opts(CATS,p.bcat||KCAT[p.kind]||'other')}</select></div>`;
  const so=t.stops.length>1?stopOf(t,p):null,mv=t.stops.length>1?`<div class="pst"><select class="inl" data-l="places" data-i="${p.id}" data-k="sid" data-r aria-label="Stop for ${esc(p.name)}">${so?'':'<option value="" selected>Pick a stop</option>'}${opts(t.stops.map(x=>[x.id,'In '+x.name]),so?so.id:'')}</select></div>`:'';
  const wh=[p.where,st&&dk!=null?(dk>=1?dist(dk)+' from '+st.name:p.where?'':'In '+st.name):''].filter(Boolean).join(' \u00b7 ')||(p.lat!=null?'On the map':p.img===undefined?'Looking it up\u2026':'No map pin yet');
@@ -975,7 +978,7 @@ function planRow(t,x){
  const dir=leg&&x.to&&!modesOf(x).includes('flight')&&!/^(?:your|my|our|back|home)\b/i.test(x.to)?`<a class="ib lk" href="https://www.google.com/maps/dir/?api=1&amp;destination=${esc(encodeURIComponent(x.to+(x.sid?', '+stopName(t,x.sid):'')))}" target="_blank" rel="noopener noreferrer" aria-label="Directions to ${esc(x.to)} (opens a new tab)" title="Directions">${MAPI}</a>`:'';
  const tags=(x.kind==='food'&&sl?`<span class="tgp">${ML[sl]}</span>`:'')+(sug?'<span class="tgp sg">Suggested</span>':'')+(x.kind==='note'?'<span class="tgp">Note</span>':''),lk=p?linkBtns(t,p):dir;
  const lh=leg?`<div class="lgh"><select class="inl lgm" data-l="itinerary" data-i="${x.id}" data-k="mode" data-r aria-label="How you get there">${opts(modeOpts(x.mode||'drive'),x.mode||'drive')}</select><label class="lgd"><input type="number" inputmode="numeric" min="0" step="5" class="inl" data-l="itinerary" data-i="${x.id}" data-k="mins" data-r value="${esc(x.mins??'')}" placeholder="0" aria-label="Minutes of travel"><span aria-hidden="true">min</span></label>${x.dtxt?`<span class="fnt">${esc(x.dtxt)}</span>`:''}</div>`:'';
- return`<div class="pr${leg?' leg':''}${x.done?' isdone':''}">${tm}${pic}<div class="prm">${lh}<input class="inl prn${x.done?' done':''}" data-l="itinerary" data-i="${x.id}" data-k="title" value="${esc(x.title)}" aria-label="${leg?'Travel':'Plan'}"><input class="inl prs" data-l="itinerary" data-i="${x.id}" data-k="note" value="${esc(x.note||'')}" placeholder="Add a note" aria-label="Note for ${esc(x.title)}">${tags||lk?`<div class="prk">${tags}${lk}</div>`:''}</div><span class="prx"><label class="prc"><span aria-hidden="true">${esc(curSym())}</span><input type="number" inputmode="decimal" min="0" step="1" class="inl" data-l="${cr.l}" data-i="${cr.i}" data-k="cost" data-r value="${esc(cr.v??'')}" placeholder="Cost" aria-label="Cost of ${esc(x.title)}"></label><input type="checkbox" data-l="itinerary" data-i="${x.id}" data-k="done" ${x.done?'checked':''} aria-label="Done: ${esc(x.title)}"><button type="button" class="ib" data-a="rm" data-l="itinerary" data-i="${x.id}" aria-label="Remove ${esc(x.title)}">\u00d7</button></span></div>`;
+ return`<div class="pr${leg?' leg':''}${x.done?' isdone':''}">${tm}${pic}<div class="prm">${lh}<input class="inl prn${x.done?' done':''}" data-l="itinerary" data-i="${x.id}" data-k="title" value="${esc(x.title)}" aria-label="${leg?'Travel':'Plan'}"><input class="inl prs" data-l="itinerary" data-i="${x.id}" data-k="note" value="${esc(x.note||'')}" placeholder="Add a note" aria-label="Note for ${esc(x.title)}">${tags||lk?`<div class="prk">${tags}${lk}</div>`:''}</div><span class="prx">${x.part&&p?'<span class="prc pcx" aria-hidden="true"></span>':`<label class="prc"><span aria-hidden="true">${esc(curSym())}</span><input type="number" inputmode="decimal" min="0" step="1" class="inl" data-l="${cr.l}" data-i="${cr.i}" data-k="cost" data-r value="${esc(cr.v??'')}" placeholder="Cost" aria-label="Cost of ${esc(x.title)}"></label>`}<input type="checkbox" data-l="itinerary" data-i="${x.id}" data-k="done" ${x.done?'checked':''} aria-label="Done: ${esc(x.title)}"><button type="button" class="ib" data-a="rm" data-l="itinerary" data-i="${x.id}" aria-label="Remove ${esc(x.title)}">\u00d7</button></span></div>`;
 }
 const mIdea=(t,p)=>{const MP=mpFor(t);for(const dy of MP.days)for(const[s,L]of Object.entries(dy.rec))if(L[0]&&L[0].p===p)return`<button type="button" class="lnk" data-a="tt" data-v="itinerary">Idea for ${esc(dayLbl(t,dy.i).toLowerCase())} ${ML[s].toLowerCase()}</button>`;return MP.usedP.has(p.id)?'':'Extra option, not placed yet'};
 const resRow=r=>`<div class="pr rv"><span class="prt">${esc(r.time||'')}</span><div class="ph prp"><span class="pri">${r.kind==='flight'?'\u2708':r.kind==='stay'?'\u2302':'\u2713'}</span></div><div class="prm"><b>${esc(r.title||(RK.find(k=>k[0]===r.kind)||[,'Reservation'])[1])}</b><span class="fnt">Reservation${r.provider?' \u00b7 '+esc(r.provider):''}</span></div><span class="prx fnt">${+r.cost>0?money(+r.cost):''}</span></div>`;
@@ -1555,6 +1558,7 @@ function saveDraft(){
 }
 
 /* ---------- planner ---------- */
+const ndays=p=>Math.max(1,Math.min(30,Math.round(+(p&&p.days)||1))),MDAYS=[2,3,4,5,6,7,8,9,10,14].map(n=>['d'+n,n+' days']);
 const DUR=[[30,'30 min'],[60,'1 hr'],[90,'1\u00bd hr'],[120,'2 hr'],[180,'3 hr'],[240,'Half day'],[420,'Full day']];
 const fmtDur=m=>m>=420?'full day':m>=240?'half day':m<60?m+' min':(m/60)+' hr';
 const HINT={rise:/sunrise|dawn/,morn:/morning|early|before (6|7|8|9|10)|first thing|opening time|beat the crowd/,set:/sunset|golden hour|dusk/,night:/\bnight|nightlife|after dark|\bbar\b|\bclub|honky|concert|\bshow\b|jazz|live music|stargaz|light show|sound and light/,bfast:/breakfast|brunch|coffee|\bcafe|bakery|biscuit|pastr|donut|bagel/,lunch:/\blunch\b/,dinner:/\bdinner|supper|tasting menu/};
@@ -1578,15 +1582,15 @@ const toMin=s=>{const m=/^(\d{1,2}):(\d{2})/.exec(s||'');return m?+m[1]*60+ +m[2
 const isD=d=>/^\d{4}-\d\d-\d\d$/.test(d||'');
 const ND=new Map();
 function needDays(t){
- const sig=JSON.stringify([t.stops.map(s=>[s.id,s.name,s.lat,s.lng]),t.places.map(p=>[p.id,p.kind,p.name,p.note,p.lat,p.lng,p.sid,p.dur,p.where,p.meals]),t.planSkip||[],t.planOrder||'']),c0=ND.get(t.id);if(c0&&c0.sig===sig)return c0.v;
- const ps=pinned(t),C=(ps.length?ps:[{id:'_',name:t.stops[0]?.name||'',lat:null,lng:null}]).map(s=>({id:s.id,name:s.name,lat:s.lat,lng:s.lng,min:0,ev:0,rl:0,rb:0,n:0,tr:0}));
+ const sig=JSON.stringify([t.stops.map(s=>[s.id,s.name,s.lat,s.lng]),t.places.map(p=>[p.id,p.kind,p.name,p.note,p.lat,p.lng,p.sid,p.dur,p.where,p.meals,p.days]),t.planSkip||[],t.planOrder||'']),c0=ND.get(t.id);if(c0&&c0.sig===sig)return c0.v;
+ const ps=pinned(t),C=(ps.length?ps:[{id:'_',name:t.stops[0]?.name||'',lat:null,lng:null}]).map(s=>({id:s.id,name:s.name,lat:s.lat,lng:s.lng,min:0,ev:0,rl:0,rb:0,n:0,tr:0,md:0}));
  const byId=Object.fromEntries(C.map(c=>[c.id,c])),skip=new Set(t.planSkip||[]);let loose=0;
  const cityOf=p=>{if(C.length===1)return C[0];if(p.sid&&byId[p.sid])return byId[p.sid];if(p.lat!=null){let b=null,bd=1e9;for(const c of C){const d=km(p,c);if(d!=null&&d<bd){bd=d;b=c}}if(b)return b}const x=txtOf(p)+' '+fold(p.where||'');return C.find(c=>x.includes(fold(c.name)))||null};
- for(const p of t.places){if(skip.has(p.id)||p.kind==='hotel')continue;const c=cityOf(p),x=txtOf(p);if(!c){if(p.kind!=='restaurant')loose+=durOf(p)+25;continue}c.n++;
+ for(const p of t.places){if(skip.has(p.id)||p.kind==='hotel')continue;const c=cityOf(p),x=txtOf(p),mn=p.kind!=='restaurant'?ndays(p):1;if(!c){if(p.kind!=='restaurant')loose+=mn>1?mn*480:durOf(p)+25;continue}c.n++;if(mn>1){c.md+=mn;continue}
   if(p.kind==='restaurant'){const m=mealsOf(p);if(!m.some(k=>k!=='n'))c.ev++;else if(!m.some(k=>k==='l'||k==='d'))c.rb++;else c.rl++}else if(HINT.set.test(x)||HINT.night.test(x))c.ev++;else c.min+=durOf(p)+25}
  const P=C.filter(c=>c.lat!=null),order=P.length>2&&t.planOrder!=='listed'?bestOrder(P):P;
  for(let i=1;i<order.length;i++){const d=km(order[i-1],order[i]);if(d!=null)order[i].tr=d>550?(3+d/750)*60:(d/75+.25)*60}
- const rows=C.map(c=>({id:c.id,name:c.name,n:c.n,days:Math.max(1,Math.ceil((c.min+(c.tr>=150?c.tr:0))/480-.1),Math.ceil(c.ev/2),Math.ceil(c.rl/3),Math.ceil(c.rb/2))}));
+ const rows=C.map(c=>({id:c.id,name:c.name,n:c.n,days:c.md+Math.max(c.md?0:1,Math.ceil((c.min+(c.tr>=150?c.tr:0))/480-.1),Math.ceil(c.ev/2),Math.ceil(c.rl/3),Math.ceil(c.rb/2))}));
  const v={rows,total:Math.min(30,rows.reduce((a,r)=>a+r.days,0)+Math.max(0,Math.ceil(loose/480-.1)))};
  ND.set(t.id,{sig,v});return v;
 }
@@ -1619,6 +1623,7 @@ function buildPlan(t){
   if(skip.has(p.id))continue;const c=cityOf(p);
   if(p.kind==='hotel'){if(c&&!c.hotel)c.hotel=p;continue}
   if(covered(p))continue;
+  if(p.kind!=='restaurant'&&ndays(p)>1){if(c)(c.multi||(c.multi=[])).push(p);else unfit.push(p.id);continue}
   const it={p,dur:durOf(p),x:txtOf(p),fday:D.includes(p.fday)?p.fday:'',ftime:toMin(p.ftime)};if(p.kind==='restaurant'){it.m=mealsOf(p);if(!it.m.some(k=>k!=='n')){it.x+=' night';it.bar=1}}
   if(!c){loose.push(it);continue}
   if(p.kind==='restaurant'&&!it.bar)c.rest.push(it);else c.acts.push(it);
@@ -1652,8 +1657,14 @@ function buildPlan(t){
   if(r.kind==='train'||r.kind==='car')a=tm-30;
   dy.blocks.push({a,b});if(r.kind==='dining')dy.meals[tm<11*60?'b':tm<15*60?'l':'d']=1;if(r.kind==='flight'||r.kind==='train')dy.moved=1}
  for(const x of fixedMan){const i=D.indexOf(x.date);if(i<0)continue;const dy=days[i];if(x.allday){dy.blocks.push({a:0,b:24*60});dy.full=1;continue}const tm=toMin(x.time);if(x.kind==='transport'&&tm==null&&i===D.length-1&&D.length>1&&modesOf(x).includes('flight')){dy.full=1;dy.moved=1;continue}if(x.hold){dy.blocks.push({a:tm??0,b:24*60});if(tm==null)dy.full=1}if(x.kind==='transport')dy.moved=1;if(tm==null)continue;const du=+x.mins||+x.dur||(x.pid?durOf(t.places.find(p=>p.id===x.pid)||{}):(IDUR[x.kind]??60));dy.blocks.push({a:tm,b:tm+(du||30)});if(x.kind==='food')dy.meals[slotOf(x)||'x']=1}
- /* travel between cities */
+ /* things that take several whole days */
  const items=[];
+ for(const c of order)for(const p of c.multi||[]){const n=ndays(p),last=i=>{const L=days[i].cities;return L[L.length-1]===c},inC=i=>days[i].cities.includes(c),arr=i=>i>0&&!days[i-1].cities.includes(c);
+  const ok=(i,f)=>i>=0&&i+n<=N&&days.slice(i,i+n).every(dy=>!dy.full&&f(dy.i));let st=-1;const fi=D.indexOf(p.fday);
+  if(fi>=0&&ok(fi,()=>true))st=fi;else for(const[f,na]of[[last,1],[last,0],[inC,0]]){for(let i=0;i<N;i++)if(ok(i,f)&&!(na&&arr(i))){st=i;break}if(st>=0)break}
+  if(st<0){unfit.push(p.id);continue}
+  for(let k=0;k<n;k++){const dy=days[st+k];dy.full=1;dy.md=1;dy.blocks.push({a:0,b:24*60});items.push({date:dy.d,time:'',allday:true,title:`${p.name} (day ${k+1} of ${n})`,kind:'activity',note:'',pid:p.id,...(k?{part:k}:{})})}}
+ /* travel between cities */
  for(let i=1;i<N;i++){const a=days[i-1].cities[days[i-1].cities.length-1],b=days[i].cities[0];if(!a||!b||a===b||days[i].moved||days[i].full)continue;const d=km(a,b);if(d==null)continue;
   const fly=d>550,mins=fly?Math.round((3+d/750)*60/15)*15:Math.round((d/75+.25)*60/15)*15;
   days[i].blocks.push({a:9*60,b:9*60+mins});days[i].start=9*60+mins+45;
@@ -1716,11 +1727,11 @@ function buildPlan(t){
 }
 function applyPlan(t){
  const r=buildPlan(t);if(!r)return;
- const old=new Map(t.itinerary.filter(x=>x.auto&&!x.pin).map(x=>[x.pid,x]));
- t.itinerary=t.itinerary.filter(x=>!x.auto||x.pin).concat(r.items.map(x=>{const o=old.get(x.pid);return{id:o?o.id:uid(),...x,done:!!(o&&o.done),...(o&&o.cost!=null?{cost:o.cost}:{}),auto:true}}));
+ const pk=x=>x.pid+'#'+(x.part||0),old=new Map(t.itinerary.filter(x=>x.auto&&!x.pin).map(x=>[pk(x),x]));
+ t.itinerary=t.itinerary.filter(x=>!x.auto||x.pin).concat(r.items.map(x=>{const o=old.get(pk(x));return{id:o?o.id:uid(),...x,done:!!(o&&o.done),...(o&&o.cost!=null?{cost:o.cost}:{}),auto:true}}));
  t.plan={at:Date.now(),unfit:r.unfit,order:r.order,saved:Math.round(r.saved),reordered:r.reordered};
 }
-const planSig=t=>JSON.stringify([planDays(t),t.planOrder||'',t.planSkip||[],t.stops.map(s=>[s.id,s.lat,s.lng]),t.places.map(p=>[p.id,p.kind,p.name,p.note,p.lat,p.lng,p.sid,p.dur,p.fday,p.ftime,p.meals]),t.itinerary.filter(x=>!x.auto||x.pin).map(x=>[x.id,x.date,x.time,x.title,x.kind,x.pid,x.allday,x.hold,x.mins,x.dur,x.sid,x.meal]),t.reservations.map(r=>[r.kind,r.date,r.time]),t.dstops||null]);
+const planSig=t=>JSON.stringify([planDays(t),t.planOrder||'',t.planSkip||[],t.stops.map(s=>[s.id,s.lat,s.lng]),t.places.map(p=>[p.id,p.kind,p.name,p.note,p.lat,p.lng,p.sid,p.dur,p.fday,p.ftime,p.meals,p.days]),t.itinerary.filter(x=>!x.auto||x.pin).map(x=>[x.id,x.date,x.time,x.title,x.kind,x.pid,x.allday,x.hold,x.mins,x.dur,x.sid,x.meal]),t.reservations.map(r=>[r.kind,r.date,r.time]),t.dstops||null]);
 const PT={};
 function maybePlan(t,now){
  if(t.autoplan===false||phase(t)==='past'||!planDays(t).length)return;
@@ -1932,7 +1943,7 @@ function parseSched(txt){
  for(const B of blocks){
   for(let n=B.a;n<=B.z;n++){const D=dayOf(n);D.heads.push({t:B.title,top:1});if(!D.title)D.title=clean(B.title)}
   if(B.a===B.z){B.lines.forEach(l=>dayOf(B.a).items.push(...pLine(l,true)));if(!B.lines.length&&!B.subs.length&&B.title)dayOf(B.a).items.push(...pLine(B.lead+' '+B.title,false).map(x=>x.kind==='note'?{...x,kind:'activity'}:x))}
-  else if(B.lines.length){if(B.lines.some(l=>pTime(l.replace(/^[^\p{L}\p{N}]+/u,'')).time))B.lines.forEach(l=>dayOf(B.a).items.push(...pLine(l,true)));else{const nm=clean(B.title).replace(/\s*\([^)]*\)/g,'').trim()||'Planned',note=B.lines.map(clean).join(' ');for(let n=B.a;n<=B.z;n++)dayOf(n).items.push({kind:'block',time:'',tl:'',title:nm,k:n-B.a,of:B.z-B.a+1,note,place:{name:nm,kind:'activity',dur:420,note}})}}
+  else if(B.lines.length){if(B.lines.some(l=>pTime(l.replace(/^[^\p{L}\p{N}]+/u,'')).time))B.lines.forEach(l=>dayOf(B.a).items.push(...pLine(l,true)));else{const nm=clean(B.title).replace(/\s*\([^)]*\)/g,'').trim()||'Planned',note=B.lines.map(clean).join(' ');for(let n=B.a;n<=B.z;n++)dayOf(n).items.push({kind:'block',time:'',tl:'',title:nm,k:n-B.a,of:B.z-B.a+1,note,place:{name:nm,kind:'activity',dur:420,note,days:B.z-B.a+1}})}}
   for(const X of B.subs){const D=dayOf(X.a);if(X.title){D.title=clean(X.title);D.heads.push({t:X.title,top:0})}X.lines.forEach(l=>D.items.push(...pLine(l,true)))}
  }
  return{days,blocks:blocks.length};
@@ -1949,10 +1960,10 @@ function schResolve(t,P){
   const f=inText(s);if(f)return[f];if(!top)return[];const m=NM.test(s)?s:(/\b(?:in|to|from|at)\s+([A-Z\u00C0-\u024F][\p{L}'\u2019.\-]*(?:\s+(?:el|al|de|la|[A-Z\u00C0-\u024F][\p{L}'\u2019.\-]*))*)\s*$/u.exec(s)||[])[1];const c=m&&mkS(m);return c?[c]:[]};
  const PL=t.places.slice(),newPlaces=[],upd=new Map();
  const grp=k=>k==='restaurant'?'r':k==='hotel'?'h':'a';
- const findP=(nm,k)=>{const a=toks(nm);if(!a.length)return null;let best=null,bd=9;for(const p of PL){if(grp(p.kind)!==grp(k))continue;if(fold(p.name)===fold(nm))return p;const b=toks(p.name);if(!b.length)continue;const sub=a.every(w=>b.includes(w))||b.every(w=>a.includes(w)),d=Math.abs(a.length-b.length);if(sub&&d<=1&&d<bd){bd=d;best=p}}return best};
+ const findP=(nm,k)=>{const a=toks(nm);if(!a.length)return null;let best=null,bd=9;for(const p of PL){if(grp(p.kind)!==grp(k))continue;if(fold(p.name)===fold(nm))return p;const b=toks(p.name);if(!b.length)continue;const sub=a.every(w=>b.includes(w))||b.every(w=>a.includes(w)),d=Math.abs(a.length-b.length),lim=Math.min(a.length,b.length)>=2?2:1;if(sub&&d<=lim&&d<bd){bd=d;best=p}}return best};
  const useP=(spec,sid,meal)=>{let p=findP(spec.name,spec.kind);
-  if(p){if(newPlaces.includes(p)){if(meal&&!p.meals.includes(meal))p.meals.push(meal)}else{const u=upd.get(p.id)||{p};if(sid)u.sid=sid;if(meal)u.meals=[...new Set([...(u.meals||[]),meal])];if(spec.dur)u.dur=spec.dur;upd.set(p.id,u)}return p}
-  p={id:uid(),kind:spec.kind,name:str(spec.name,90),note:str(spec.note||'',300),done:false,...(sid?{sid}:{}),...(spec.kind==='restaurant'?{meals:spec.meals?spec.meals.slice():[]}:{}),...(spec.dur?{dur:spec.dur}:{})};PL.push(p);newPlaces.push(p);return p};
+  if(p){if(newPlaces.includes(p)){if(meal&&!p.meals.includes(meal))p.meals.push(meal)}else{const u=upd.get(p.id)||{p};if(sid)u.sid=sid;if(meal)u.meals=[...new Set([...(u.meals||[]),meal])];if(spec.dur)u.dur=spec.dur;if(spec.days>1)u.days=spec.days;upd.set(p.id,u)}return p}
+  p={id:uid(),kind:spec.kind,name:str(spec.name,90),note:str(spec.note||'',300),done:false,...(sid?{sid}:{}),...(spec.kind==='restaurant'?{meals:spec.meals?spec.meals.slice():[]}:{}),...(spec.dur?{dur:spec.dur}:{}),...(spec.days>1?{days:spec.days}:{})};PL.push(p);newPlaces.push(p);return p};
  const items=[],dtitle={},dstops={},view=[];let prev=null,legs=0;
  for(let i=0;i<n;i++){const D=P.days.get(base+i)||{title:'',heads:[],items:[]};let L=[];
   for(const h of D.heads)for(const s of titleStops(h.t,h.top))if(!L.includes(s))L.push(s);
@@ -1963,7 +1974,7 @@ function schResolve(t,P){
   for(const x of D.items){const sid=cur?cur.id:'';
    if(x.kind==='transport'){legs++;const{spawn,...r}=x;items.push({i,...r,...(sid?{sid}:{})});vi.push(x);const to=x.to&&findS(x.to);if(to&&L.includes(to))cur=to;
     if(spawn&&!findS(spawn)&&x.time){const p=useP({name:ucf(spawn),kind:'activity'},cur?cur.id:sid),tm=Math.ceil((toMin(x.time)+(+x.mins||30))/5)*5;items.push({i,time:hm(Math.min(tm,23*60+55)),tl:'',kind:'activity',title:p.name,note:'',pid:p.id,...(cur?{sid:cur.id}:{})});vi.push({kind:'activity',time:hm(tm),title:p.name})}continue}
-   if(x.kind==='block'){const p=useP(x.place,sid);items.push({i,time:'',tl:'',kind:'activity',allday:true,title:x.of>1?`${x.title} (day ${x.k+1} of ${x.of})`:x.title,note:x.k?'':str(x.note,300),pid:p.id,...(sid?{sid}:{})});vi.push({kind:'activity',allday:true,title:x.title+(x.of>1?` (day ${x.k+1} of ${x.of})`:'')});continue}
+   if(x.kind==='block'){const p=useP(x.place,sid);items.push({i,time:'',tl:'',kind:'activity',allday:true,title:x.of>1?`${x.title} (day ${x.k+1} of ${x.of})`:x.title,note:x.k?'':str(x.note,300),pid:p.id,...(x.k?{part:x.k}:{}),...(sid?{sid}:{})});vi.push({kind:'activity',allday:true,title:x.title+(x.of>1?` (day ${x.k+1} of ${x.of})`:'')});continue}
    let pid='';if(x.place){const p=useP(x.place,sid,x.meal);pid=p.id;for(const a of x.alts||[])useP({name:a,kind:'restaurant',meals:[x.meal]},sid,x.meal)}
    const{place,alts,...r}=x;items.push({i,...r,...(pid?{pid}:{}),...(sid?{sid}:{})});vi.push(x);
   }
@@ -2015,7 +2026,7 @@ function schApply(t,R,o){
  for(const u of R.upd){const p=u.p;if(!t.places.includes(p))continue;
   if(u.sid&&p.sid!==u.sid){const x=t.stops.find(z=>z.id===u.sid),d=x?km(p,x):null;p.sid=u.sid;if(d!=null&&d>150){p.lat=null;p.lng=null;p.where='';p.lk=0;if(!(p.img&&p.img.by==='you'))delete p.img;PDONE.delete(refKey({c:'trips',id:t.id,l:'places',i:p.id}))}}
   if(u.meals&&p.kind==='restaurant'){const m=new Set(Array.isArray(p.meals)&&p.meals.length?p.meals:[]);u.meals.forEach(k=>m.add(k));p.meals=[...m]}
-  if(u.dur&&!p.dur)p.dur=u.dur}
+  if(u.dur&&!p.dur)p.dur=u.dur;if(u.days&&p.kind!=='restaurant')p.days=u.days}
  if(t.start){if(o.len)t.end=addD(t.start,R.n-1)}else t.planDays=R.n;
  const D=planDays(t);
  t.itinerary=o.rep?[]:t.itinerary.filter(x=>!x.auto);
@@ -2313,7 +2324,7 @@ function bind(el){
  if(d.g!=null||d.gl!=null){const g=curGuide();if(!g)return;if(d.g!=null)g[d.g]=v;else{const it=g[d.gl].find(x=>x.id===d.i);if(!it)return;it[d.k]=v}g.updated=Date.now();put('guides',g.id);return}
  const t=curTrip();if(!t)return;
  if(d.dt!=null){const o={...(t.dtitle||{})},x=str(v,80).trim();if(x)o[d.dt]=x;else delete o[d.dt];t.dtitle=o;saveTrip(t);return}
- if(d.l!=null){const it=t[d.l].find(x=>x.id===d.i);if(!it)return;it[d.k]=v;if(d.l==='itinerary'&&it.auto&&!['done','note','cost','bcat'].includes(d.k))it.pin=true;if(el.type==='checkbox'){const m=el.parentElement.querySelector('.m');if(m)m.classList.toggle('done',v&&d.k!=='ready')}saveTrip(t)}
+ if(d.l!=null){const it=t[d.l].find(x=>x.id===d.i);if(!it)return;if(d.l==='places'&&d.k==='dur'){const m=/^d(\d+)$/.exec(String(v||''));if(m){it.days=+m[1];it.dur=''}else{delete it.days;it.dur=v}saveTrip(t);return}it[d.k]=v;if(d.l==='itinerary'&&it.auto&&!['done','note','cost','bcat'].includes(d.k))it.pin=true;if(el.type==='checkbox'){const m=el.parentElement.querySelector('.m');if(m)m.classList.toggle('done',v&&d.k!=='ready')}saveTrip(t)}
  else if(d.f!=null){t[d.f]=v;if(d.f==='start'&&v){const cv=x=>/^d\d+$/.test(x||'')?addD(v,+x.slice(1)-1):x;t.itinerary.forEach(x=>x.date=cv(x.date));t.places.forEach(p=>{if(p.fday)p.fday=cv(p.fday)})}if(d.f==='start'&&v&&(!t.end||t.end<v))t.end=v;if(d.f==='end'&&v&&t.start&&v<t.start)t.start=v;saveTrip(t)}
  else if(d.bud!=null){t.budget[d.bud]=v||0;saveTrip(t)}
 }
