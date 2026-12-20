@@ -1,17 +1,27 @@
 # Travel HQ
 
-A personal travel tracker: trips, a world and US map, a travel calendar, countries and states visited, a bucket list, and per-trip itineraries, budgets, packing lists, clothes lists and reservations.
+A personal travel tracker: trips, a world and US map, a travel calendar, countries and states visited, and per-trip itineraries, budgets, packing lists, clothes lists and reservations.
 
-- **Guides:** write a guide for a city, a place or activity, an event, or a whole trip, with tips and links.
-- **Photos:** stops, things to do, restaurants and bucket list places get a photo and a map location automatically. Tap any photo (or **Cover photo** on a trip) to change it: pick from more photos, search for your own words, paste a link to an image, upload a photo from your device, or choose no photo. Photos you upload stay in this browser and are included in backups.
+- **Things to do by stop:** on a trip with several stops, activities, restaurants and places to stay are grouped under each city, each with its own add box.
+- **Days needed:** the Itinerary tab works out about how many days each city needs from what you add there, plus travel between them. Leave the dates empty and it plans around that estimate, or type your own number of days.
+- **Budget that fills itself in:** add a cost to a hotel, restaurant, activity, plan or reservation and it is added to the right budget category (stay, food, activities, transport, shopping, cash on hand). Type your own number in a category to override it.
+- **Friends and shared costs:** add friends, tag them on trips (their name pops up as you type), and see the trips you've taken together. On a trip's Budget tab, log who paid for each expense and who it's split between. **Settle up** works out who owes who, and you can mark payments as paid or copy a summary to send to the group.
+- **Receipt scanning:** **Scan a receipt** takes a photo (or picks one) and fills in the amount, place and date. The text is read in your browser and the photo stays on your device.
+- **Guides:** write a guide for a city, a place or activity, an event, or a whole trip, with tips and links. Add who made it, with a profile photo and their Instagram, TikTok, YouTube or website, which open with one tap.
+- **Clothes:** paste a shop link and the item's photo, name and price fill in. Tap the photo to open the shop.
+- **Photos:** stops, things to do, restaurants and hotels get a photo and a map location automatically, matched to the place's real location. Tap any photo to change it: pick from more photos, search for your own words, paste a link to an image, upload a photo from your device, or choose no photo. **Change banner** changes the photo at the top of any page. Photos you upload stay in this browser and are included in backups.
 - **Automatic day-by-day plan:** add activities, restaurants and a hotel, and the Itinerary tab plans them across your days: the best order for your cities, nearby places grouped on the same day, meals at meal times, and sunrise, sunset or night notes respected. Anything you add or change re-plans it. Edit a planned time to pin it, or turn Auto-plan off.
 
 Open it at **https://bycre8tion.github.io/travel-hq/**
 
-Trips you add here are saved in your browser (localStorage) as you type, and stay after you close or refresh the page. They are not uploaded anywhere and do not sync between browsers or devices.
+Trips, friends and expenses you add here are saved in your browser (localStorage) as you type, and stay after you close or refresh the page. They are not uploaded anywhere and do not sync between browsers or devices, so friends can't see a trip's expenses from their own phones yet.
 
-To find photos and locations, the app sends the names of the places, plans and guides you add, with the trip's rough area (not your notes), to Wikipedia, Wikimedia Commons and Photon (an OpenStreetMap search by Komoot). Photo credits are shown under each photo.
+What the app sends to other services:
 
-Use **Back up** (in the banner at the top) to download a copy of your trips, and **Restore** to load that file in another browser or after clearing browser data. Restoring adds trips from the file and keeps the ones already there.
+- To find photos and locations, it sends the names of the places, plans and guides you add, with the trip's rough area (not your notes), to Wikipedia, Wikimedia Commons and Photon (an OpenStreetMap search by Komoot). Photo credits are shown under each photo.
+- When you paste a shop link on the Clothes tab, it sends that link to r.jina.ai (by Jina AI) to read the item's photo, name and price.
+- The first time you scan a receipt, it downloads the Tesseract.js text reader from jsDelivr. The receipt photo itself is not sent anywhere.
+
+Use **Back up** (in the banner at the top) to download a copy of your trips, guides and friends, and **Restore** to load that file in another browser or after clearing browser data. Restoring adds what's in the file and keeps what's already there.
 
 Map data: [world-atlas](https://github.com/topojson/world-atlas) and [us-atlas](https://github.com/topojson/us-atlas) (Natural Earth and US Census Bureau).
