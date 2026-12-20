@@ -1857,7 +1857,7 @@ function eatCell(t,dy,s){
 }
 function eatCard(t,MP){
  const R=MP.R,planned=MP.days.reduce((a,dy)=>a+['b','l','d'].reduce((b,s)=>b+(dy.sl[s]?1:0),0),0);if(!R.length&&!planned)return'';
- const cols=MP.hasB?['b','l','d']:['l','d'],extra=R.filter(p=>!MP.usedP.has(p.id)&&!MP.rec.has(p.id)),open=UI.eat!==false;
+ const cols=MP.hasB?['b','l','d']:['l','d'],extra=R.filter(p=>!MP.usedP.has(p.id)&&!MP.rec.has(p.id)),open=UI.eat===true;
  return`<details class="card eat" id="eat"${open?' open':''}><summary><span class="eth"><h2>Where to <em>eat</em></h2><span class="mut">${plural(R.length,'restaurant')} saved \u00b7 ${plural(planned,'meal')} planned</span></span><span class="chev" aria-hidden="true"></span></summary>
  <table class="stack eatt"><thead><tr><th scope="col">Day</th>${cols.map(s=>`<th scope="col">${ML[s]}</th>`).join('')}</tr></thead><tbody>${MP.days.map(dy=>`<tr><th scope="row" data-l="Day"><button type="button" class="lnk" data-a="jump" data-v="day-${dy.i}">${esc(dayLbl(t,dy.i))}</button><small>${esc(dy.st.map(id=>stopName(t,id)).join(' \u2192 '))}</small></th>${cols.map(s=>`<td data-l="${ML[s]}">${eatCell(t,dy,s)}</td>`).join('')}</tr>`).join('')}</tbody></table>
  ${extra.length?`<p class="fnt">More saved options: ${extra.map(p=>`${esc(p.name)} (${mealsOf(p).map(k=>ML[k].toLowerCase()).join(', ')}${stopOf(t,p)?', '+esc(stopOf(t,p).name):''})`).join(' \u00b7 ')}.</p>`:''}
