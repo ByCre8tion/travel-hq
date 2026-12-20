@@ -10,6 +10,11 @@ A personal travel tracker: trips, a world and US map, a travel calendar, countri
 - **Guides:** write a guide for a city, a place or activity, an event, or a whole trip, with tips and links. Add who made it, with a profile photo and their Instagram, TikTok, YouTube or website, which open with one tap.
 - **Clothes:** paste a shop link and the item's photo, name and price fill in. Tap the photo to open the shop.
 - **Photos:** stops, things to do, restaurants and hotels get a photo and a map location automatically, matched to the place's real location. Tap any photo to change it: pick from more photos, search for your own words, paste a link to an image, upload a photo from your device, or choose no photo. **Change banner** changes the photo at the top of any page. Photos you upload stay in this browser and are included in backups.
+- **Paste a schedule:** on the Itinerary tab, **Paste a schedule** turns a day-by-day plan ("Day 1: …", "Days 5 to 7: …", with times on the lines under each day) into the trip's itinerary. Drives, flights and boat rides become travel steps between stops, restaurants and activities are added to Things to do in the right city, and you see a preview before anything changes.
+- **Getting from place to place:** every drive, flight, boat or train shows how you're travelling and for how long, and **Your route** shows each stop and the leg between them.
+- **Restaurants by meal:** tag each restaurant Breakfast, Lunch, Dinner or Drinks. **Where to eat** shows what's planned for every meal and suggests the closest saved restaurant for any open one, based on where you are that day.
+- **Links everywhere:** add a website or Instagram to anything in Things to do, and its link, Instagram and map buttons show on the card and in the itinerary.
+- **Budget by stop:** on a trip with several stops, the Budget tab shows what's planned and spent in each city, plus travel between them and the whole trip.
 - **Automatic day-by-day plan:** add activities, restaurants and a hotel, and the Itinerary tab plans them across your days: the best order for your cities, nearby places grouped on the same day, meals at meal times, and sunrise, sunset or night notes respected. Anything you add or change re-plans it. Edit a planned time to pin it, or turn Auto-plan off.
 
 Open it at **https://bycre8tion.github.io/travel-hq/**
@@ -20,6 +25,7 @@ What the app sends to other services:
 
 - To find photos and locations, it sends the names of the places, plans and guides you add, with the trip's rough area (not your notes), to Wikipedia, Wikimedia Commons and Photon (an OpenStreetMap search by Komoot). Photo credits are shown under each photo.
 - When you paste a shop link on the Clothes tab, it sends that link to r.jina.ai (by Jina AI) to read the item's photo, name and price.
+- Map buttons open Google Maps with the place's name and city, only when you click one. Website and Instagram buttons open the link you saved.
 - The first time you scan a receipt, it downloads the Tesseract.js text reader from jsDelivr. The receipt photo itself is not sent anywhere.
 
 Use **Back up** (in the banner at the top) to download a copy of your trips, guides and friends, and **Restore** to load that file in another browser or after clearing browser data. Restoring adds what's in the file and keeps what's already there.
