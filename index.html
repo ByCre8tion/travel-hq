@@ -129,6 +129,7 @@ input::placeholder,textarea::placeholder{color:#7a7d87}
 .addr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .addr input{flex:1 1 220px;width:auto}
 .addr select{flex:0 1 170px;width:auto}
+.addr .tpk{flex:0 1 13em;min-width:0}
 fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
 legend{font-size:14px;color:var(--mut);padding:0;margin-bottom:8px}
 .err{color:var(--peach);font-size:14px}
@@ -880,7 +881,7 @@ const TT={
   ${!sch&&auto&&ord.length>2?`<div class="addr"><select id="t-pord" data-f="planOrder" data-r aria-label="City order" style="flex:0 1 15em">${opts([['','Best route between cities'],['listed','The order I listed']],t.planOrder||'')}</select>${P.reordered&&t.planOrder!=='listed'?'<button type="button" class="btn gh sm" data-a="stopsort">Reorder my stops to match</button>':''}${P.saved>=30&&t.planOrder!=='listed'?`<span class="fnt">Saves about ${dist(P.saved)} of travel</span>`:''}</div>`:''}
   ${auto&&unfit.length?`<p class="warn">Didn\u2019t fit: ${unfit.map(p=>esc(p.name)).join(', ')}. Add a day, shorten the time needed, or pick a day for them in Things to do.</p>`:''}${errP('itin')}</section>
   ${routeCard(t,D,ds)}${eatCard(t,MP)}
-  ${D.map((d,i)=>dayCard(t,D,ds,MP,i)).join('')}
+  ${D.map((d,i)=>dayCard(t,D,ds,MP,i)).join('')}<datalist id="dl-th">${t.places.filter(p=>p.kind!=='hotel').map(p=>`<option value="${esc(p.name)}"></option>`).join('')}</datalist>
   ${off.length?`<section class="card"><h3>Outside the trip dates</h3><p class="fnt">Change the date to move these into a day.</p><div>${off.map(x=>itRow(x,true)).join('')}</div></section>`:''}`;
  },
  budget(t){
@@ -2004,6 +2005,32 @@ function schResolve(t,P){
  return{n,base,newStops,order:order.map(id=>ST.find(s=>s.id===id)).filter(Boolean),unused:t.stops.filter(s=>!order.includes(s.id)),newPlaces,upd:[...upd.values()],items,dtitle,dstops,view,legs,rest:rest.size};
 }
 let SCH=null;
+const KORD={activity:0,event:1,photo:2,restaurant:3};
+function thingPick(t,D,i,L){
+ const d=D[i],P=t.places.filter(p=>p.kind!=='hotel'&&!t.itinerary.some(x=>x.date===d&&x.pid===p.id));if(!P.length)return'';
+ const on=p=>{const a=[...new Set(t.itinerary.filter(x=>x.pid===p.id).map(x=>D.indexOf(x.date)).filter(n=>n>=0))].sort((a,b)=>a-b);return a.length?' \u00b7 '+(a.length>1&&ndays(p)>1?dRange(t,a):a.map(n=>dayLbl(t,n)).join(', ')).toLowerCase():''};
+ const nm=p=>p.name+(p.kind!=='activity'?' ('+KSG[p.kind]+')':'')+(p.kind!=='restaurant'&&ndays(p)>1?' \u00b7 '+ndays(p)+' days':'')+on(p);
+ const G=new Map(),C=t.stops||[];for(const p of P){const st=stopOf(t,p),k=st?st.id:'';if(!G.has(k))G.set(k,[]);G.get(k).push(p)}
+ const ks=[...G.keys()].sort((a,b)=>{const x=L.includes(a)?0:a?1:2,y=L.includes(b)?0:b?1:2;return x-y||C.findIndex(c=>c.id===a)-C.findIndex(c=>c.id===b)});
+ const og=k=>{const st=k&&C.find(c=>c.id===k),A=G.get(k).sort((a,b)=>(KORD[a.kind]??9)-(KORD[b.kind]??9)||a.name.localeCompare(b.name));return`<optgroup label="${esc(st?(L.includes(k)?'In ':'')+st.name:'No stop picked')}">${A.map(p=>`<option value="${p.id}">${esc(nm(p))}</option>`).join('')}</optgroup>`};
+ return`<select class="tpk" data-tp="${d}" aria-label="Add something from Things to do to ${esc(dayLbl(t,i).toLowerCase())}"><option value="">From Things to do\u2026</option>${ks.map(og).join('')}</select>`;
+}
+function addThing(t,d,p){
+ const D=planDays(t),i=D.indexOf(d),dl=i>=0?dayLbl(t,i):'that day',st=stopOf(t,p),snap=JSON.stringify({it:t.itinerary,fd:p.fday||''}),undo=()=>{const o=JSON.parse(snap);t.itinerary=o.it;if(o.fd)p.fday=o.fd;else delete p.fday;saveTrip(t);maybePlan(t,1);render()};
+ if(p.kind!=='restaurant'&&ndays(p)>1){
+  const n=ndays(p),o=JSON.parse(snap).it;t.itinerary=t.itinerary.filter(x=>!(x.pid===p.id&&x.allday));p.fday=d;
+  if(t.autoplan===false){for(let k=0;k<n&&i+k<D.length;k++)t.itinerary.push({id:uid(),date:D[i+k],time:'',allday:true,title:p.name,kind:'activity',note:'',pid:p.id,...(st?{sid:st.id}:{}),...(k?{part:k}:{}),done:false})}
+  else{clearTimeout(PT[t.id]);delete PT[t.id];applyPlan(t);for(const x of t.itinerary)if(x.pid===p.id&&x.allday&&x.auto)x.pin=true;t.planSig=planSig(t)}
+  const a=t.itinerary.filter(x=>x.pid===p.id&&x.allday).map(x=>D.indexOf(x.date)).sort((a,b)=>a-b);
+  if(!a.length){t.itinerary=o;if(snap.includes('"fd":""'))delete p.fday;else p.fday=JSON.parse(snap).fd;saveTrip(t);render();toast(`${p.name} doesn\u2019t fit from ${dl}. Pick another day or shorten it`);return}
+  saveTrip(t);render();toast(a[0]===i?`${p.name} is now on ${dRange(t,a).toLowerCase()}`:`${p.name} didn\u2019t fit from ${dl}, so it\u2019s on ${dRange(t,a).toLowerCase()}`,undo);return}
+ const was=t.itinerary.some(x=>x.pid===p.id&&x.auto&&!x.pin&&x.date!==d),du=durOf(p)||(p.kind==='restaurant'?75:90);let x,full=false;
+ if(p.kind==='restaurant'){const M=Array.isArray(p.meals)&&p.meals.length?p.meals:['l','d'],has=m=>t.itinerary.some(z=>z.date===d&&z.kind==='food'&&slotOf(z)===m),m=M.find(m=>!has(m))||(Array.isArray(p.meals)&&p.meals.length?'':['l','d','b'].find(m=>!has(m)))||M[0],m0=MT[m]||720;let tm=freeAt(t,d,m0,du);if(tm-m0>120){tm=m0;full=true}
+  x={id:uid(),date:d,time:hm(tm),title:p.name,kind:'food',meal:m,note:'',pid:p.id}}
+ else{let tm=p.ftime?toMin(p.ftime):freeAt(t,d,9*60,du);if(!p.ftime&&tm+du>22*60){tm=null;full=true}x={id:uid(),date:d,time:tm==null?'':hm(tm),title:p.name,kind:p.kind==='photo'?'photo':'activity',note:'',pid:p.id}}
+ if(st)x.sid=st.id;x.done=false;t.itinerary.push(x);FOCUS='';saveTrip(t);render();
+ toast(`${was?'Moved':'Added'} ${p.name} to ${dl}${x.meal&&ML[x.meal]?' for '+ML[x.meal].toLowerCase():''}${full?'. The day looks full, so check the time':''}`,undo);
+}
 function quickAdd(t,d,v){
  const D=planDays(t),i=D.indexOf(d),ds=i>=0?dayStops(t)[i]||[]:[],sid=ds[ds.length-1]||'',P=pLine(v,false);
  if(!P.length){t.itinerary.push({id:uid(),date:d,time:'',title:str(v,140),kind:'activity',note:'',done:false});return}
@@ -2065,7 +2092,7 @@ const plkRow=(t,p)=>{const open=UI.plk===p.id,has=p.web||p.ig;return`<div class=
 function dayCard(t,D,ds,MP,i){
  const d=D[i],L=ds[i]||[],last=L[L.length-1],h=last&&t.places.find(p=>p.kind==='hotel'&&(stopOf(t,p)||{}).id===last),ttl=(t.dtitle||{})[i]||'',dl=dayLbl(t,i);
  let lt='00:00';const rows=[...t.itinerary.filter(x=>x.date===d).map((x,j)=>{const k=x.allday?'00:00':x.time||lt;if(x.time&&!x.allday)lt=x.time;return[k,j,planRow(t,x)]}),...t.reservations.filter(r=>r.date===d).map((r,j)=>[r.time||'99',1e4+j,resRow(r)])].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]).map(x=>x[2]).join('');
- return`<section class="card day" id="day-${i}" aria-labelledby="dh-${i}"><div class="dh"><div class="dhl"><h3 id="dh-${i}">${esc(dl)}</h3>${isD(d)?`<span class="dhd">${esc(fmt(d,{weekday:'short',month:'short',day:'numeric'}))}</span>`:''}</div><div class="dhr">${L.length?`<span class="dsp">${dsp(t,L)}</span>`:''}${h?`<span class="fnt">Staying at ${esc(h.name)}</span>`:''}</div><input class="inl dtt" data-dt="${i}" value="${esc(ttl)}" placeholder="Name this day" aria-label="Name for ${esc(dl.toLowerCase())}"></div><div class="dtl">${rows||'<p class="fnt">Nothing planned yet.</p>'}</div>${mealStrip(t,MP.days[i])}<div class="addr"><input id="add-itin-${d}" data-add="itin" data-date="${d}" placeholder="Add a plan, like 7:00 PM Dinner at Sofra" aria-label="Add a plan for ${esc(dl.toLowerCase())}"><button type="button" class="btn gh sm" data-a="add" data-for="add-itin-${d}">Add</button></div></section>`;
+ return`<section class="card day" id="day-${i}" aria-labelledby="dh-${i}"><div class="dh"><div class="dhl"><h3 id="dh-${i}">${esc(dl)}</h3>${isD(d)?`<span class="dhd">${esc(fmt(d,{weekday:'short',month:'short',day:'numeric'}))}</span>`:''}</div><div class="dhr">${L.length?`<span class="dsp">${dsp(t,L)}</span>`:''}${h?`<span class="fnt">Staying at ${esc(h.name)}</span>`:''}</div><input class="inl dtt" data-dt="${i}" value="${esc(ttl)}" placeholder="Name this day" aria-label="Name for ${esc(dl.toLowerCase())}"></div><div class="dtl">${rows||'<p class="fnt">Nothing planned yet.</p>'}</div>${mealStrip(t,MP.days[i])}<div class="addr"><input id="add-itin-${d}" data-add="itin" data-date="${d}"${t.places.some(p=>p.kind!=='hotel')?' list="dl-th"':''} placeholder="Add a plan or thing to do" aria-label="Add a plan for ${esc(dl.toLowerCase())}"><button type="button" class="btn gh sm" data-a="add" data-for="add-itin-${d}">Add</button>${thingPick(t,D,i,L)}</div></section>`;
 }
 
 /* ---------- AI ---------- */
@@ -2194,7 +2221,7 @@ function addItem(inp){
  if(k==='tip'||k==='link'){const g=curGuide();if(!g)return;if(k==='tip')g.tips.push({id:uid(),text:str(v,300)});else{const u=/^https?:\/\//i.test(v)?v:'https://'+v;let host='';try{host=new URL(u).hostname.replace(/^www\./,'')}catch(e){}g.links.push({id:uid(),label:host,url:str(u,500)})}g.updated=Date.now();put('guides',g.id);FOCUS=inp.id;render();return}
  if(k==='friend'){const n=str(v,60);if(S.friends.some(f=>fold(f.name)===fold(n))){toast(`${n} is already on your list`);return}const f=normFriend({id:uid(),name:n,created:Date.now()});S.friends.push(f);put('friends',f.id);FOCUS=inp.id;render();return}
  const t=curTrip();if(!t)return;
- if(k==='itin')quickAdd(t,inp.dataset.date,v);
+ if(k==='itin'){const p=t.places.find(z=>z.kind!=='hotel'&&fold(z.name).trim()===fold(v));if(p){inp.value='';addThing(t,inp.dataset.date,p);FOCUS=inp.id;render();return}quickAdd(t,inp.dataset.date,v)}
  else if(k==='place'){const ks=inp.dataset.ksel&&document.getElementById(inp.dataset.ksel),kind=inp.dataset.kind||(ks&&ks.value)||'activity';if(ks)UI.tk=kind;t.places.push({id:uid(),kind,name:v,note:'',done:false,...(inp.dataset.sid?{sid:inp.dataset.sid}:{})})}
  else if(k==='clothes'){const nm=$('#add-cl').value.trim(),lk=normUrl($('#cl-url').value);if(!nm&&!lk){$('#add-cl').focus();return}if($('#cl-url').value.trim()&&!lk){toast('Paste a link that starts with https://');return}const pr=parseFloat($('#cl-pr').value),x={id:uid(),item:str(nm,90),url:lk,cat:$('#cl-cat').value,status:$('#cl-st').value,price:isFinite(pr)?pr:null,done:false};t.clothes.push(x);if(lk)setTimeout(()=>clPreview(t.id,x.id));FOCUS='add-cl'}
  else if(k==='pack')t.packing.push({id:uid(),item:v,cat:$('#pk-cat').value,done:false});
@@ -2369,6 +2396,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{const el=e.target;if(!el.matches)return;
  if(el.id==='ph-file'){const f=el.files&&el.files[0];el.value='';upPhoto(f);return}
+ if(el.dataset.tp){const t=curTrip(),p=t&&el.value&&t.places.find(z=>z.id===el.value);if(p){const d=el.dataset.tp;addThing(t,d,p);const n=document.querySelector(`[data-tp="${d}"]`);if(n)n.focus()}return}
  if(el.id==='ex-rc'){const f=el.files&&el.files[0];el.value='';scanReceipt(f);return}
  if(el.dataset.exs){const t=curTrip(),e=t&&t.expenses.find(x=>x.id===el.dataset.exs);if(e){if(el.value==='all')e.split=members(t);else if(el.value==='mine')delete e.split;saveTrip(t);soon()}return}
  if(el.matches('[data-l="places"][data-k="name"],[data-l="itinerary"][data-k="title"]')){const t=curTrip(),it=t&&t[el.dataset.l].find(x=>x.id===el.dataset.i);if(it){const mine=!!(it.img&&it.img.by==='you'),rk=refKey({c:'trips',id:t.id,l:el.dataset.l,i:it.id});if(!mine&&it.img!==undefined){delete it.img;delete it.imgI}if(el.dataset.l==='places'){it.lat=null;it.lng=null;it.where='';it.lk=0}for(const k of[...PDONE])if(k.startsWith(rk)&&/^(loc\d*|photo|fix)?$/.test(k.slice(rk.length)))PDONE.delete(k);saveTrip(t);soon()}}
