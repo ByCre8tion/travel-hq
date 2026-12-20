@@ -10,7 +10,7 @@ Open it at **https://bycre8tion.github.io/travel-hq/**
 
 Trips you add here are saved in your browser (localStorage) as you type, and stay after you close or refresh the page. They are not uploaded anywhere and do not sync between browsers or devices.
 
-To find photos and locations, the app sends the names of places you add (not your notes) to Wikipedia, Wikimedia Commons and Photon (an OpenStreetMap search by Komoot). Photo credits are shown under each photo.
+To find photos and locations, the app sends the names of the places, plans and guides you add, with the trip's rough area (not your notes), to Wikipedia, Wikimedia Commons and Photon (an OpenStreetMap search by Komoot). Photo credits are shown under each photo.
 
 Use **Back up** (in the banner at the top) to download a copy of your trips, and **Restore** to load that file in another browser or after clearing browser data. Restoring adds trips from the file and keeps the ones already there.
 
