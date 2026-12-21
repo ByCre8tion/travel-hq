@@ -997,6 +997,12 @@ a.gwp:hover i{transform:scale(1.25)}
 .gwp:focus-visible{outline:none}
 .gwp:focus-visible i{box-shadow:0 0 0 3px var(--sky)}
 @media (prefers-reduced-motion:reduce){.gwp i{transition:none}}
+
+/* Book in Uber on drive legs */
+.lgc .lgu{flex:none;position:relative;display:inline-flex;align-items:center;height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--line2);color:var(--ink);font:500 13px/1 var(--sans);text-decoration:none;white-space:nowrap}
+.lgc .lgu::after{content:'';position:absolute;inset:-7px -2px}
+.lgc .lgu:hover{background:rgba(255,255,255,.06)}
+.lgc .lgu:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1430,7 +1436,7 @@ function planRow(t,x){
  const mdp=x.allday&&p&&p.kind!=='restaurant'&&p.kind!=='hotel'?p:null,MD=mdp?(()=>{const D=planDays(t);return t.itinerary.filter(z=>z.allday&&z.pid===p.id).sort((a,b)=>D.indexOf(a.date)-D.indexOf(b.date))})():[],mk=MD.indexOf(x)+1,mpart=MD.length>1&&mk>1;
  const tm=x.allday?'<span class="ptm"><span class="prt pad">All day</span></span>':`<span class="ptm"><input type="time" class="inl prt" data-l="itinerary" data-i="${x.id}" data-k="time" data-r value="${esc(x.time||'')}" aria-label="Time for ${esc(x.title)}">${x.tl?`<small class="ptl">${esc(ucf(x.tl))}</small>`:''}</span>`;
  const ph0=!leg&&phImg(p,''),pic=ph0?`<div class="ph prp" data-pi="${piKey(t,x)}">${ph0}</div>`:piBtn(t,x,'prp');
- const dir=leg&&x.to&&!modesOf(x).includes('flight')&&!/^(?:your|my|our|back|home)\b/i.test(x.to)?`<a class="ib lk" href="https://www.google.com/maps/dir/?api=1&amp;destination=${esc(encodeURIComponent(x.to+(x.sid?', '+stopName(t,x.sid):'')))}" target="_blank" rel="noopener noreferrer" aria-label="Directions to ${esc(x.to)} (opens a new tab)" title="Directions">${MAPI}</a>`:'';
+ const dir=leg&&x.to&&!modesOf(x).includes('flight')&&!/^(?:your|my|our|back|home)\b/i.test(x.to)?`<a class="ib lk" href="https://www.google.com/maps/dir/?api=1&amp;destination=${esc(encodeURIComponent(x.to+(x.sid?', '+stopName(t,x.sid):'')))}" target="_blank" rel="noopener noreferrer" aria-label="Directions to ${esc(x.to)} in Google Maps (opens a new tab)" title="Google Maps directions">${MAPI}</a><a class="ib lk" href="${esc(amDir(null,{q:x.to+(x.sid?', '+stopName(t,x.sid):'')},false))}" target="_blank" rel="noopener noreferrer" aria-label="Directions to ${esc(x.to)} in Apple Maps (opens a new tab)" title="Apple Maps directions">${ico('map-trifold',18)}</a>`:'';
  const tags=(MD.length>1?`<span class="tgp mdy">Day ${mk} of ${MD.length}</span>`:'')+(x.kind==='food'&&sl?`<span class="tgp m-${sl}">${ML[sl]}</span>`:'')+(sug?'<span class="tgp sg">Suggested</span>':'')+(x.kind==='note'?'<span class="tgp">Note</span>':''),lk=p?linkBtns(t,p):dir;
  const lh=leg?`<div class="lgh"><select class="inl lgm" data-l="itinerary" data-i="${x.id}" data-k="mode" data-r aria-label="How you get there">${opts(modeOpts(x.mode||'drive'),x.mode||'drive')}</select><label class="lgd"><input type="number" inputmode="numeric" min="0" step="5" class="inl" data-l="itinerary" data-i="${x.id}" data-k="mins" data-r value="${esc(x.mins??'')}" placeholder="0" aria-label="Minutes of travel"><span aria-hidden="true">min</span></label>${x.dtxt?`<span class="fnt">${esc(x.dtxt)}</span>`:''}</div>`:'';
  return`<div class="pr${leg?' leg':''}${x.done?' isdone':''}" data-it="${x.id}">${tm}${pic}<div class="prm">${lh}${mdp?`<input class="inl prn${x.done?' done':''}" data-l="places" data-i="${p.id}" data-k="name" value="${esc(p.name)}" aria-label="Name of ${esc(p.name)}, day ${mk} of ${MD.length}">`:`<input class="inl prn${x.done?' done':''}" data-l="itinerary" data-i="${x.id}" data-k="title" value="${esc(x.title)}" aria-label="${leg?'Travel':'Plan'}">`}<input class="inl prs" data-l="itinerary" data-i="${x.id}" data-k="note" value="${esc(x.note||'')}" placeholder="Add a note" aria-label="Note for ${esc(x.title)}">${(()=>{const mv=mvSel(t,x);return tags||lk||mv?`<div class="prk">${tags}${lk}${mv}</div>`:''})()}</div><span class="prx">${(mdp?mpart:x.part&&p)?'<span class="prc pcx" aria-hidden="true"></span>':`<span class="prc pcc">${costChip(t,p||x,cr.l,x.title)}</span>`}<input type="checkbox" data-l="itinerary" data-i="${x.id}" data-k="done" ${x.done?'checked':''} aria-label="Done: ${esc(x.title)}"><button type="button" class="ib" data-a="rm" data-l="itinerary" data-i="${x.id}" aria-label="Remove ${esc(x.title)}">\u00d7</button></span></div>`;
@@ -2231,10 +2237,10 @@ function plinks(t,p){
  if(safeUrl(ig))L.push(['ig','Instagram',safeUrl(ig)]);
  {const wl=wikiLink(p);if(wl)L.push(['wiki','Wikipedia',wl])}
  const st=stopOf(t,p),q=[p.name,st&&fold(st.name)!==fold(p.name)?st.name:'',st&&CBY[st.cc]?CBY[st.cc].name:''].filter(Boolean).join(', ');
- if(p.name)L.push(['map','Map','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)]);
+ if(p.name){L.push(['map','Google Maps','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)]);L.push(['amap','Apple Maps',amPlace(q,p)])}
  return L;
 }
-const linkBtns=(t,p)=>{const L=plinks(t,p);return L.length?`<span class="lks">${L.map(([k,l,u])=>`<a class="ib lk" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(l)}: ${esc(p.name)} (opens a new tab)" title="${esc(l)}">${k==='map'?MAPI:k==='wiki'?ico('book-open-text',18):SOCI[k]}</a>`).join('')}</span>`:''};
+const linkBtns=(t,p)=>{const L=plinks(t,p);return L.length?`<span class="lks">${L.map(([k,l,u])=>`<a class="ib lk" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(l)}: ${esc(p.name)} (opens a new tab)" title="${esc(l)}">${k==='map'?MAPI:k==='amap'?ico('map-trifold',18):k==='wiki'?ico('book-open-text',18):SOCI[k]}</a>`).join('')}</span>`:''};
 const MEALS=[['b','Breakfast'],['l','Lunch'],['d','Dinner'],['n','Drinks']],ML=Object.fromEntries(MEALS),MT={b:510,l:750,d:1140};
 function mealsOf(p){
  const m=Array.isArray(p.meals)?p.meals.filter(x=>ML[x]):[];if(m.length)return m;const x=txtOf(p);
@@ -2732,7 +2738,7 @@ function dayLegs(t,D,i,ds){
 /* estimates that fill in by themselves: taxis between the day's stops, and meals from a restaurant's price level */
 function estItems(t){
  const out=[],D=planDays(t);if(!D.length)return out;const ds=dsC(t),r1=fromUSD(1);if(!r1)return out;
- D.forEach((d,i)=>{let s=0;for(const[a,b]of dayLegs(t,D,i,ds)){const g=legGet(a,b,false,true);if(g.walk||g.km<1)continue;s+=fareUSD(t,b,g.km)}if(s>0)out.push({tab:'itinerary',name:`Taxis, ${dayLbl(t,i)}`,cat:'transport',amt:s*r1,est:true,day:i,sid:(ds[i]||[]).slice(-1)[0]||''})});
+ D.forEach((d,i)=>{let s=0;for(const[a,b]of dayLegs(t,D,i,ds)){const g=legGet(a,b,false,true);if(g.walk||g.km<1)continue;s+=fareUSD(t,b,g.km)}if(s>0)out.push({tab:'itinerary',name:`Rides, ${dayLbl(t,i)}`,cat:'transport',amt:s*r1,est:true,day:i,sid:(ds[i]||[]).slice(-1)[0]||''})});
  for(const p of t.places)if(p.kind==='restaurant'&&+p.lvl>0&&!(+p.cost>0)){const n=t.itinerary.filter(x=>x.pid===p.id&&D.includes(x.date)).length||1;out.push({tab:'todo',name:p.name,cat:'food',amt:mealUSD(t,p)*n*r1,est:true,id:p.id})}
  return out;
 }
@@ -3584,7 +3590,7 @@ function gdSteps(l,md){
  const body=!r?`<p class="fnt gdx0">Getting directions\u2026</p>`
   :r.none?`<p class="fnt gdx0">Google Maps has no ${tm} route between these two.</p>`
   :`<ol class="gds">${r.steps.filter(s=>s&&s.t).map(s=>`<li><i class="gdv" aria-hidden="true">${gdIco(String(s.k||''))}</i><span>${esc(String(s.t)).replace(/\n/g,'<br>')}</span><span class="fnt">${s.m?esc(ldist(s.m/1000)):''}</span></li>`).join('')}</ol>${(r.warn||[]).map(w=>`<p class="gdw">${ico('warning',14)}<span>${esc(String(w))}</span></p>`).join('')}`;
- return`<div class="gdx">${seg}${body}<div class="chips gdgo"><a class="btn sm" href="${esc(go)}" target="_blank" rel="noopener noreferrer">${ico('navigation-arrow',15)}Start GPS in Google Maps</a><a class="btn gh sm" href="${esc(pv)}" target="_blank" rel="noopener noreferrer">See this route there</a></div><p class="fnt gdn">GPS starts from where you are. Live turn-by-turn guidance runs in the Google Maps app.</p></div>`;
+ return`<div class="gdx">${seg}${body}<div class="chips gdgo"><a class="btn sm" href="${esc(go)}" target="_blank" rel="noopener noreferrer">${ico('navigation-arrow',15)}Start GPS in Google Maps</a><a class="btn gh sm" href="${esc(pv)}" target="_blank" rel="noopener noreferrer">See this route there</a><a class="btn gh sm" href="${esc(amDir(null,l.b,md==='walk'))}" target="_blank" rel="noopener noreferrer">${ico('map-trifold',15)}Start in Apple Maps</a>${md==='drive'?`<a class="btn gh sm" href="${esc(uberUrl(l.a,l.b))}" target="_blank" rel="noopener noreferrer">${ico('car-profile',15)}Book in Uber</a>`:''}</div><p class="fnt gdn">GPS starts from where you are. Turn-by-turn guidance runs in the Google Maps or Apple Maps app.</p></div>`;
 }
 function gdOpen(K,i,fromMap){
  if(i!==(UI.pday??-1))pmDay(i,false);
@@ -4051,6 +4057,20 @@ function gwLayer(){
  return GWL;
 }
 
+/* ---------- Uber and Apple Maps buttons (plain links, no keys) ---------- */
+// Nothing is sent until you tap one: then Uber or Apple gets the two places' map points and names.
+const hoLL=p=>p&&p.lat!=null&&p.lng!=null&&isFinite(+p.lat)&&isFinite(+p.lng);
+const hoXY=p=>`${(+p.lat).toFixed(5)},${(+p.lng).toFixed(5)}`;
+const hoName=p=>p&&(p.name||(((curTrip()||{}).places||[]).find(x=>x.id===p.id)||{}).name)||'';
+function uberUrl(a,b){
+ const n=x=>encodeURIComponent(str(x||'',60)),q=['action=setPickup'];a=a&&{...a,name:hoName(a)};b={...b,name:hoName(b)};
+ if(hoLL(a)){q.push(`pickup[latitude]=${(+a.lat).toFixed(5)}`,`pickup[longitude]=${(+a.lng).toFixed(5)}`);if(a.name)q.push(`pickup[nickname]=${n(a.name)}`)}else q.push('pickup=my_location');
+ q.push(`dropoff[latitude]=${(+b.lat).toFixed(5)}`,`dropoff[longitude]=${(+b.lng).toFixed(5)}`);if(b.name)q.push(`dropoff[nickname]=${n(b.name)}`);
+ return'https://m.uber.com/ul/?'+q.join('&');
+}
+const amDir=(a,b,walk)=>`https://maps.apple.com/?${hoLL(a)?`saddr=${hoXY(a)}&`:''}daddr=${hoLL(b)?hoXY(b):encodeURIComponent(String(b&&b.q||''))}&dirflg=${walk?'w':'d'}`;
+const amPlace=(q,p)=>`https://maps.apple.com/?q=${encodeURIComponent(q)}${hoLL(p)?`&ll=${hoXY(p)}`:''}`;
+
 /* ---------- legs: drive and walk times (FOSSGIS OSRM) ---------- */
 const ldist=k=>{if(MI){const m=k*.621;return m<10?m.toFixed(1)+' mi':Math.round(m)+' mi'}return k<1?Math.max(10,Math.round(k*100)*10)+' m':(k<10?k.toFixed(1):Math.round(k))+' km'};
 let LEGC=null,LEGT=null;
@@ -4092,14 +4112,14 @@ const FARE={lo:'EG IN VN TH ID MA MX TR PE CO PH KH LK NP PK BD GT BO EC KE TZ J
 function fareTxt(t,p,k){
  const r1=fromUSD(1);if(!r1){fx();return''}
  const v=fareUSD(t,p,k)*r1,lo=Math.max(1,Math.round(v*.8)),hi=Math.max(lo,Math.round(v*1.25));
- return lo===hi?`Taxi about ${money(lo)}`:`Taxi about ${money(lo)}\u2013${money(hi).replace(/^[^\d]*/,'')}`;
+ return lo===hi?`Ride about ${money(lo)}`:`Ride about ${money(lo)}\u2013${money(hi).replace(/^[^\d]*/,'')}`;
 }
 function legRow(t,a,b,kd){
  const g0=legGet(a,b),gg=gmAct()&&GDL.get(gdK(a,b)+':'+(g0.walk?'walk':'drive')),g=gg&&!gg.none?{...g0,min:Math.max(1,Math.round(gg.s/60)),km:gg.m/1000,est:false,goo:true}:g0,tx=`${g.est?'About ':''}${durTxt(g.min)} ${g.walk?'walk':'drive'}`;
  const fare=!g.walk&&g.km>=1?fareTxt(t,b,g.km):'';
  const lbl=kd==='from'?'From '+a.name:kd==='back'?'Back to '+b.name:'';
  const dir=`https://www.google.com/maps/dir/?api=1&origin=${(+a.lat).toFixed(5)},${(+a.lng).toFixed(5)}&destination=${(+b.lat).toFixed(5)},${(+b.lng).toFixed(5)}&travelmode=${g.walk?'walking':'driving'}`;
- return`<div class="lgc${g.walk?' wk':''}" data-lk="${esc(g.k)}" data-la="${esc(a.id)}" data-lb="${esc(b.id)}" data-lw="${kd||''}"><span class="lgi">${ico(g.walk?'person-simple-walk':'car-profile',15)}</span><span class="lgt"><b title="${g.walk?'Walking time':'Driving time without traffic'}${g.goo?', from Google Maps':g.est?', a rough guess until the route loads':', from OpenStreetMap'}">${esc(tx)}</b> \u00b7 ${esc(ldist(g.km))}${lbl?` \u00b7 ${esc(lbl)}`:''}${fare?`<span class="lgf" title="Rough estimate from typical local taxi prices"> \u00b7 ${esc(fare)}</span>`:''}</span>${gmAct()?`<button type="button" class="ib lk" data-a="gdleg" data-k="${esc(gdK(a,b))}" aria-label="Directions from ${esc(a.name)} to ${esc(b.name)}" title="Directions">${ico('navigation-arrow',16)}</button>`:`<a class="ib lk" href="${esc(dir)}" target="_blank" rel="noopener noreferrer" aria-label="Directions in Google Maps" title="Directions">${ico('navigation-arrow',16)}</a>`}</div>`;
+ return`<div class="lgc${g.walk?' wk':''}" data-lk="${esc(g.k)}" data-la="${esc(a.id)}" data-lb="${esc(b.id)}" data-lw="${kd||''}"><span class="lgi">${ico(g.walk?'person-simple-walk':'car-profile',15)}</span><span class="lgt"><b title="${g.walk?'Walking time':'Driving time without traffic'}${g.goo?', from Google Maps':g.est?', a rough guess until the route loads':', from OpenStreetMap'}">${esc(tx)}</b> \u00b7 ${esc(ldist(g.km))}${lbl?` \u00b7 ${esc(lbl)}`:''}${fare?`<span class="lgf" title="A rough guess from typical local taxi rates. Tap Uber to see Uber\u2019s real price."> \u00b7 ${esc(fare)}</span>`:''}</span>${!g.walk?`<a class="lgu" href="${esc(uberUrl(a,b))}" target="_blank" rel="noopener noreferrer" aria-label="Book an Uber from ${esc(a.name)} to ${esc(b.name)} (opens Uber)" title="Book in Uber">Uber</a>`:''}${gmAct()?`<button type="button" class="ib lk" data-a="gdleg" data-k="${esc(gdK(a,b))}" aria-label="Directions from ${esc(a.name)} to ${esc(b.name)}" title="Directions">${ico('navigation-arrow',16)}</button>`:`<a class="ib lk" href="${esc(dir)}" target="_blank" rel="noopener noreferrer" aria-label="Directions in Google Maps" title="Directions">${ico('navigation-arrow',16)}</a>`}</div>`;
 }
 function withLegs(t,D,i,R,h0,h1){
  const out=[];let prev=h0&&h0.lat!=null?h0:null,fromH=!!prev,any=false;
