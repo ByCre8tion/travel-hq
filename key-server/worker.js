@@ -14,10 +14,17 @@
 //                keeping it here keeps it out of the public code (optional)
 //   VIATOR_KEY   Viator Partner API key (optional)
 //   AEROAPI_KEY  FlightAware AeroAPI key (optional)
+//   PLAID_CLIENT_ID, PLAID_SECRET  Plaid keys for bank and card transactions (optional)
+//   BANK_KEY     a long random passphrase that locks each bank connection before it is
+//                sent to your browser. Needed with the Plaid keys. If it changes, connect
+//                your banks again.
 // Optional plain variables:
 //   ALLOWED_ORIGINS  sites allowed to call this Worker, comma-separated.
 //                    Default: https://bycre8tion.github.io
 //   VIATOR_BASE      https://api.sandbox.viator.com/partner to use Viator's test data
+//   PLAID_ENV        production to use your real banks. Anything else uses Plaid's sandbox.
+//   PLAID_REDIRECT_URI  only for banks that sign in on their own site from a phone:
+//                    https://bycre8tion.github.io/travel-hq/ (add it in Plaid's dashboard too)
 
 const DEFAULT_ORIGINS = 'https://bycre8tion.github.io';
 const GOOGLE = 'https://places.googleapis.com/v1';
@@ -75,7 +82,47 @@ const ROUTES = {
     app: 'tripsextant-keys', v: 1,
     google: !!env.GOOGLE_KEY, viator: !!env.VIATOR_KEY, flights: !!env.AEROAPI_KEY,
     maps: !!(env.MAPS_BROWSER_KEY && env.GOOGLE_KEY),
+    bank: !!(env.PLAID_CLIENT_ID && env.PLAID_SECRET && env.BANK_KEY), bankLive: env.PLAID_ENV === 'production',
   }),
+
+  // Plaid: bank and card transactions. You sign in to your bank in Plaid's own window, so
+  // this Worker never sees bank passwords. Plaid's access token is locked with BANK_KEY
+  // before it leaves here: the browser keeps only a locked copy it can't use on its own.
+  '/b/link': async (b, env) => {
+    const req = { client_name: 'Tripsextant', language: 'en', country_codes: ['US'], user: { client_user_id: 'tripsextant-owner' } };
+    if (b.tok) req.access_token = await unseal(env, b.tok);
+    else { req.products = ['transactions']; req.transactions = { days_requested: 730 }; }
+    const ru = httpsUrl(env.PLAID_REDIRECT_URI);
+    if (ru) req.redirect_uri = ru;
+    const r = await plaid(env, '/link/token/create', req);
+    if (typeof r.link_token !== 'string' || r.link_token.length > 200) throw fail(502, 'Plaid did not answer. Try again later.');
+    return { lt: r.link_token };
+  },
+  '/b/exchange': async (b, env) => {
+    const pt = text(b.pt, 200);
+    if (!/^public-[a-z]+-[A-Za-z0-9-]{20,100}$/.test(pt)) throw fail(400, 'Missing the bank sign-in result.');
+    const r = await plaid(env, '/item/public_token/exchange', { public_token: pt });
+    if (typeof r.access_token !== 'string' || !r.access_token) throw fail(502, 'Plaid did not answer. Try again later.');
+    return { item: text(r.item_id, 100), tok: await seal(env, r.access_token) };
+  },
+  // One page of new, changed and removed transactions since the last sync.
+  '/b/sync': async (b, env) => {
+    const at = await unseal(env, b.tok);
+    const cur = typeof b.cur === 'string' && b.cur.length <= 2000 ? b.cur : '';
+    const r = await plaid(env, '/transactions/sync', { access_token: at, count: 250, ...(cur ? { cursor: cur } : {}) });
+    const acc = (Array.isArray(r.accounts) ? r.accounts : []).slice(0, 50).map(a => ({ id: text(a.account_id, 100), n: text(a.name || a.official_name, 80), ty: text(a.subtype || a.type, 30) }));
+    return {
+      add: [...(r.added || []), ...(r.modified || [])].slice(0, 600).map(txn),
+      rem: (Array.isArray(r.removed) ? r.removed : []).map(x => text(x && x.transaction_id, 100)).filter(Boolean),
+      acc, cur: typeof r.next_cursor === 'string' ? r.next_cursor.slice(0, 2000) : cur, more: !!r.has_more, st: text(r.transactions_update_status, 40),
+    };
+  },
+  '/b/remove': async (b, env) => {
+    let at = '';
+    try { at = await unseal(env, b.tok); } catch (e) { return { ok: true }; }
+    try { await plaid(env, '/item/remove', { access_token: at }); } catch (e) { if (e.status !== 410) throw e; }
+    return { ok: true };
+  },
 
   // The browser key for the Google map on the Plan tab. Google only accepts it on your website.
   '/g/mapkey': async (b, env) => {
@@ -282,6 +329,60 @@ const PLACE_ID = /^[A-Za-z0-9_-]{10,300}$/;
 const PHOTO = /^places\/[A-Za-z0-9_-]{10,300}\/photos\/[A-Za-z0-9_-]{10,600}$/;
 const GMAPS_HOST = /^(maps\.app\.goo\.gl|goo\.gl|(www\.|maps\.)?google\.[a-z.]{2,6})$/i;
 const SHORT_HOST = /^(maps\.app\.goo\.gl|goo\.gl)$/i;
+
+// Plaid helpers. Only the fields the app needs leave this Worker: no account numbers.
+const PLAID_HOSTS = { sandbox: 'https://sandbox.plaid.com', production: 'https://production.plaid.com' };
+async function plaid(env, path, body) {
+  if (!env.PLAID_CLIENT_ID || !env.PLAID_SECRET || !env.BANK_KEY) throw fail(503, 'Bank connections are not set up on your key server.');
+  const base = env.PLAID_ENV === 'production' ? PLAID_HOSTS.production : PLAID_HOSTS.sandbox;
+  const r = await fetch(base + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ client_id: env.PLAID_CLIENT_ID, secret: env.PLAID_SECRET, ...body }) });
+  let j = null;
+  try { j = await r.json(); } catch (e) { /* not JSON */ }
+  if (r.ok && j) return j;
+  const code = j && typeof j.error_code === 'string' ? j.error_code : '';
+  if (/^(ITEM_LOGIN_REQUIRED|PENDING_EXPIRATION|PENDING_DISCONNECT|ACCESS_NOT_GRANTED|NO_ACCOUNTS)$/.test(code)) throw fail(409, 'Your bank wants you to sign in again.');
+  if (/^(INVALID_ACCESS_TOKEN|ITEM_NOT_FOUND)$/.test(code)) throw fail(410, 'This bank connection no longer works. Remove it and connect again.');
+  if (code === 'INVALID_API_KEYS' || r.status === 401) throw fail(502, 'Plaid turned down the keys. Check PLAID_CLIENT_ID, PLAID_SECRET and PLAID_ENV.');
+  if (r.status === 429 || /RATE_LIMIT/.test(code)) throw fail(429, 'Plaid says too many requests. Try again later.');
+  if (code === 'PRODUCT_NOT_READY') throw fail(425, 'Your bank is still sending transactions. Try again in a minute.');
+  const msg = j && typeof j.display_message === 'string' && j.display_message ? text(j.display_message, 200) : 'Plaid did not answer. Try again later.';
+  throw fail(502, msg);
+}
+function txn(x) {
+  const l = (x && x.location) || {}, pf = (x && x.personal_finance_category) || {}, cp = (x && Array.isArray(x.counterparties) && x.counterparties[0]) || {};
+  const day = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
+  const cc = text(l.country, 2).toUpperCase();
+  const o = {
+    id: text(x.transaction_id, 100), acct: text(x.account_id, 100), d: day(x.authorized_date) || day(x.date),
+    a: num(x.amount, -1e8, 1e8), c: text(x.iso_currency_code || x.unofficial_currency_code, 8).toUpperCase(),
+    n: text(x.merchant_name || cp.name || x.name, 120), raw: text(x.name, 120), cat: text(pf.detailed || pf.primary, 60),
+    city: text(l.city, 60), reg: text(l.region, 40), cc: /^[A-Z]{2}$/.test(cc) ? cc : '', lat: num(l.lat, -90, 90), lon: num(l.lon, -180, 180),
+    ch: text(x.payment_channel, 12), p: x.pending ? 1 : 0, pt: text(x.pending_transaction_id, 100),
+  };
+  for (const k of Object.keys(o)) if (o[k] === '' || o[k] == null || o[k] === 0 && k === 'p') delete o[k];
+  return o;
+}
+const AAD = new TextEncoder().encode('tripsextant-bank-v1');
+async function bankKey(env) {
+  const raw = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('tripsextant-bank:' + String(env.BANK_KEY || '')));
+  return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
+}
+const b64u = u => btoa(String.fromCharCode(...u)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+async function seal(env, plain) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: AAD }, await bankKey(env), new TextEncoder().encode(plain)));
+  const out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12);
+  return 'b1.' + b64u(out);
+}
+async function unseal(env, v) {
+  if (!env.BANK_KEY) throw fail(503, 'Bank connections are not set up on your key server.');
+  if (typeof v !== 'string' || !/^b1\.[A-Za-z0-9_-]{40,800}$/.test(v)) throw fail(400, 'Missing the bank connection.');
+  try {
+    const u = unb64u(v.slice(3));
+    return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12), additionalData: AAD }, await bankKey(env), u.slice(12)));
+  } catch (e) { throw fail(410, 'This bank connection can\'t be opened. If BANK_KEY changed, remove it and connect again.'); }
+}
 
 function fail(status, message) { const e = new Error(message); e.status = status; e.show = true; return e; }
 function need(key, name) { if (!key) throw fail(503, `${name} is not set up on your key server.`); return key; }

@@ -2,7 +2,7 @@
 
 Tripsextant is a public website, so it can't hold API keys: anyone could copy them. This small
 Cloudflare Worker holds them instead. The app sends it a short request with your passcode, the
-Worker adds the right key, asks Google, Viator or FlightAware, and sends back only what the app needs.
+Worker adds the right key, asks Google, Viator, FlightAware or Plaid, and sends back only what the app needs.
 
 Everything here is optional. With no key server, Tripsextant works as before with the free map and
 free data sources. Each service lights up on its own when you add its key.
@@ -13,6 +13,7 @@ free data sources. Each service lights up on its own when you add its key.
 | Google map and directions | A Google map on the Plan tab, with walk and drive directions for each day | Map loads: 10,000 free a month, then $7 per 1,000. Directions: 10,000 free a month, then $5 per 1,000 |
 | Viator | Tours and tickets with "from" prices on activities | Free |
 | FlightAware AeroAPI | Live status, delays, gates and bag belts on flight tickets | First $5 of use a month is free (Personal plan, card needed) |
+| Plaid | Card and bank purchases on each trip's Money tab, matched to the day, the stop and your plan | Trial plan: free for up to 10 bank or card logins |
 | Cloudflare Workers | Runs this key server | Free plan: 100,000 requests a day |
 
 Google prices are from Google's price list in December 2026. Check
@@ -40,8 +41,11 @@ If you use the command line instead: in this folder run `npx wrangler deploy`, t
 
 ## 2. Connect Tripsextant
 
-1. Open Tripsextant and click **Services** at the bottom of the page (or **Connect services** on a
-   trip's Things tab).
+1. **Services** is in Tripsextant itself, not in Cloudflare. Open
+   [bycre8tion.github.io/travel-hq](https://bycre8tion.github.io/travel-hq/). At the top of the
+   page, just under the menu, a small bar reads "Saved automatically in this browser" with **Back up**,
+   **Restore** and **Services**: click **Services**. (It's also the **Connect services** link on a
+   trip's Things tab.) If you don't see it, reload with Cmd+Shift+R (Ctrl+Shift+R on Windows).
 2. Paste the Worker address and your passcode, then click **Save and check**.
 3. The sheet lists each service as **Connected** or **No key yet**. Add keys in the steps below,
    then click **Save and check** again.
@@ -119,6 +123,40 @@ when you switch to your live key.
 Tripsextant checks a flight only while you look at its ticket, from 2 days before it leaves, and at
 most once every 10 minutes. The Worker also keeps each answer for 5 minutes.
 
+## 6. Plaid (card and bank purchases)
+
+Plaid connects to your bank so each trip's **Money** tab can list what you spent, matched to the day,
+the stop and the things in your plan, with "extra" spending shown apart. You sign in to your bank in
+Plaid's own window: Tripsextant and this Worker never see your bank password or account numbers.
+
+1. Sign up at [dashboard.plaid.com/signup](https://dashboard.plaid.com/signup). The **Trial** plan is
+   free for up to 10 bank or card logins and works with most US banks, including Chase, American
+   Express, Capital One, Citi and Bank of America. Plaid only offers the Trial to new accounts.
+2. In the Plaid dashboard open **Developers**, then **Keys**. Copy your `client_id` and a secret:
+   the **Sandbox** secret to try it with Plaid's test bank, or the **Production** secret for your
+   real banks once Plaid turns on Production for your account.
+3. In Cloudflare, add three **Secrets** to the Worker:
+   - `PLAID_CLIENT_ID`: your client_id
+   - `PLAID_SECRET`: the secret
+   - `BANK_KEY`: a new long passphrase that only you know, not the same as `APP_TOKEN`. The Worker
+     uses it to lock each bank connection before sending it to your browser, so a copy taken from
+     your browser is useless without it. Keep it in your password manager. If you change it, connect
+     your banks again.
+4. For real banks, add a plain variable `PLAID_ENV` set to `production`. Without it the Worker uses
+   Plaid's sandbox, where you sign in with the test user `user_good` and password `pass_good`.
+5. Some banks (Chase and Capital One, for example) sign you in on their own website. On a phone that
+   needs a way back to Tripsextant: in the Plaid dashboard add
+   `https://bycre8tion.github.io/travel-hq/` under **API**, then **Allowed redirect URIs**, and add
+   a plain variable `PLAID_REDIRECT_URI` with the same address.
+6. In Tripsextant open **Services** and click **Save and check**. **Bank and card feeds (Plaid)**
+   shows **Connected**. Then open a trip, go to **Money**, and click **Connect a bank or card**.
+
+Connect each bank only once: a second link to the same bank uses another of your free logins.
+**Remove** under Card spending disconnects the bank at Plaid too. Purchases you already added stay.
+
+No Plaid? **Import a statement** on the Money tab reads a CSV file you download from your card's
+website. It's read in your browser and never uploaded, so it works without the key server.
+
 ---
 
 ## Keeping it safe
@@ -129,6 +167,9 @@ most once every 10 minutes. The Worker also keeps each answer for 5 minutes.
 - If you think your passcode has leaked, change `APP_TOKEN` in Cloudflare and type the new one into
   Tripsextant. The old one stops working at once.
 - Google's daily limits and budget alert from step 3 are the real cost cap.
+- Keep `BANK_KEY` secret like `APP_TOKEN`. Someone would need your passcode and `BANK_KEY` and a
+  copy of your browser's data to read your bank purchases. To cut a bank off at once, click **Remove**
+  next to it, or remove it in your bank's or Plaid's ([my.plaid.com](https://my.plaid.com)) settings.
 - To use the Worker from another address (for example while testing on your own computer), add a
   plain variable `ALLOWED_ORIGINS` with every allowed address, separated by commas, including
   `https://bycre8tion.github.io`.
@@ -143,6 +184,11 @@ most once every 10 minutes. The Worker also keeps each answer for 5 minutes.
   straight from Google, which sees the map area you're looking at.
 - **Viator:** an activity's name and its city.
 - **FlightAware:** a flight number and date.
+- **Plaid:** your Plaid keys, plus the locked bank connection your browser sends, unlocked here
+  with `BANK_KEY`. Plaid answers with your purchases. The Worker passes on only each purchase's date,
+  amount, currency, merchant name, category, city, region, country, map location, whether it's
+  pending, and the account's name and type. Account numbers (including the last 4 digits), balances,
+  street addresses and owner names are dropped here and never reach your browser.
 
 The Worker keeps no log and stores nothing except a short cache: Viator results for 24 hours and
 flight status for 5 minutes, in Cloudflare's cache.

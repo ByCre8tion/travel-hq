@@ -896,6 +896,91 @@ button.bt:active{transform:scale(.97)}
 @media (max-width:1099px){.gdp{max-height:none;overflow:visible}}
 @media (prefers-reduced-motion:reduce){.gdb>svg{transition:none}}
 .pmc{scroll-margin-top:calc(var(--hh,84px) + 70px)}
+
+/* 3D plan icons: a bare image, no box behind it */
+.pi3{display:block;width:44px;height:44px;object-fit:contain;flex:none;background:none;border:0;border-radius:0;box-shadow:none;padding:0;-webkit-user-drag:none;user-select:none}
+.pi3.pis{width:28px;height:28px}
+.pi0{display:grid;place-items:center;color:var(--fnt);font-size:18px}
+.pi3b{appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;display:grid;place-items:center;cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.pi3b:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+@container (max-width:520px){.prp .pi3{width:36px;height:36px}}
+.rim{display:flex;align-items:center;gap:8px;min-width:0}
+.rim>input{flex:1 1 auto;min-width:0;width:auto}
+.pir{width:28px;height:28px;flex:none;border-radius:8px}
+.schd li .sci2 .pi3{width:28px;height:28px}
+.schd li:has(.pi3){grid-template-columns:5.6em 28px minmax(0,1fr);align-items:center}
+.addr .pia{flex:none;width:40px;height:40px;border-radius:10px}
+.pia.auto .pi3{opacity:.4;filter:grayscale(1)}
+.pia.auto:hover .pi3,.pia.auto:focus-visible .pi3{opacity:.7}
+/* icon picker */
+.icp{position:fixed;z-index:70;width:min(300px,calc(100vw - 16px));padding:12px;border-radius:16px;background:#17191e;border:1px solid var(--line2);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.icph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 2px 8px;font-size:14px}
+.icph b{font-weight:500}
+.icpc{font-size:12px;color:var(--fnt);text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icpg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.icpb{appearance:none;-webkit-appearance:none;background:none;border:1px solid transparent;border-radius:12px;height:50px;padding:0;display:grid;place-items:center;cursor:pointer;color:var(--mut);font:inherit}
+.icpb img{width:34px;height:34px;display:block}
+.icpb:hover{background:rgba(255,255,255,.06)}
+.icpb[aria-pressed=true]{background:rgba(128,185,255,.13);border-color:rgba(128,185,255,.55)}
+.icpb:focus-visible{outline:2px solid var(--sky);outline-offset:1px}
+.icpa{align-content:center;gap:1px;font-size:11px;line-height:1}
+.icpa img{width:24px;height:24px}
+
+/* money flow (Sankey) */
+.skc .hd{align-items:flex-start;flex-wrap:wrap;gap:10px}
+.sk{position:relative;margin-top:6px;min-height:40px}
+.sk svg{display:block;overflow:visible}
+.sk text{font:400 13px var(--sans);fill:var(--ink)}
+.sk .skN{font-weight:500}
+.sk .skV{font-size:12px;fill:var(--fnt);font-variant-numeric:tabular-nums}
+.sk .skT{font-size:16px;font-weight:600}
+.sk .skl,.sk .skn,.sk .skx{transition:opacity .15s var(--ease,ease)}
+.sk.hov .skl,.sk.hov .skn[data-g],.sk.hov .skx{opacity:.2}
+.sk.hov .on{opacity:1!important}
+.sktt{position:absolute;left:0;top:0;pointer-events:none;background:#fff;color:#0b0c0e;font-size:13px;padding:5px 9px;border-radius:8px;white-space:nowrap;z-index:3;transform:translate(-50%,calc(-100% - 12px))}
+.skt{margin-top:12px}
+.skt summary{cursor:pointer;color:var(--mut);font-size:14px;width:max-content}
+.skg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 28px;margin-top:8px}
+.skt table{width:100%;border-collapse:collapse;font-size:14px}
+.skt th{font-weight:500;color:var(--fnt);font-size:13px}
+.skt th,.skt td{text-align:left;padding:7px 2px;border-top:1px solid var(--line)}
+.skt .num{text-align:right;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.sk .skl,.sk .skn,.sk .skx{transition:none}}
+/* card spending */
+.bkc0 .bkb{display:flex;gap:8px;flex-wrap:wrap}
+.bkc0 .bkn{margin:12px 0 0}
+.bkcl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.bkcl li{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--line);border-radius:12px}
+.bkcl b{font-weight:500}
+.bkl{display:flex;gap:16px}
+.bka0{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:16px 0 2px}
+.bkh{margin:20px 0 4px;font-size:15px;font-weight:500;display:flex;gap:4px 10px;align-items:baseline;flex-wrap:wrap}
+.bkh .fnt{font-weight:400}
+.bkt{display:grid}
+.bkr{display:grid;grid-template-columns:4.8em minmax(0,1fr) 11em 5.5em auto;gap:6px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.bkr:first-child{border-top:0}
+.bkd{display:grid;line-height:1.25}
+.bkd b{font-weight:500}
+.bkd small{color:var(--fnt);font-size:12px}
+.bkm{display:grid;gap:2px;min-width:0}
+.bkm>b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bkm .fnt{font-size:12.5px;line-height:1.35}
+.bkm .fnt b{font-weight:500;color:var(--mut)}
+.bkr .bka{text-align:right}
+.bkx{display:flex;align-items:center;gap:2px}
+.bkc0 .bkp{margin:16px 0 0}
+@media (max-width:640px){
+ .bkr{grid-template-columns:4.4em minmax(0,1fr) auto}
+ .bkr .bkc{grid-column:2;grid-row:2;justify-self:start;max-width:100%}
+ .bkr .bka{grid-column:3;grid-row:1}
+ .bkr .bkx{grid-column:3;grid-row:2}
+ .bkr .bkd{grid-row:1/3;align-self:start}
+ .bkm>b{white-space:normal;overflow-wrap:anywhere}
+}
+.bkc0 .btn[aria-disabled="true"]{opacity:.5;cursor:default}
+.bkc0 #bk-h:focus{outline:none}
+.bkc0 #bk-h:focus-visible{outline:2px solid var(--sky);outline-offset:4px;border-radius:6px}
+.bkr .bkc{font-size:14px;width:100%;min-width:0}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1095,7 +1180,7 @@ const opts=(arr,sel)=>arr.map(o=>{const[v,l]=Array.isArray(o)?o:[o,o];return`<op
 
 /* ---------- shared pieces ---------- */
 const lastBk=()=>{let t=0;try{t=+localStorage.getItem(LSK+'lastBackup')||0}catch(e){}if(!t)return'Not backed up yet.';const n=Math.floor((Date.now()-t)/864e5);return'Last backup '+(n<1?'today':n<2?'yesterday':n+' days ago')+'.'};
-const note=()=>S.mode!=='local'?'':(S.trips.length||S.bucket.length)?`<p class="lnote">Saved automatically in this browser. ${lastBk()}<button type="button" class="lnk" data-a="backup">Back up</button><button type="button" class="lnk" data-a="restore">Restore</button><button type="button" class="lnk" data-a="svc">Services</button></p>`:'<p class="lnote">Saved automatically in this browser.</p>';
+const note=()=>S.mode!=='local'?'':(S.trips.length||S.bucket.length)?`<p class="lnote">Saved automatically in this browser. ${lastBk()}<button type="button" class="lnk" data-a="backup">Back up</button><button type="button" class="lnk" data-a="restore">Restore</button><button type="button" class="lnk" data-a="svc">Services</button></p>`:'<p class="lnote">Saved automatically in this browser.<button type="button" class="lnk" data-a="svc">Services</button></p>';
 const IMGI='<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.8" y="3" width="12.4" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="5.6" cy="6.6" r="1.2" fill="currentColor"/><path d="M2.5 12l3.8-3.6 2.6 2.4 2-1.8 2.6 2.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
 const hero=(cls,inner,style,bg)=>{
  const rt=S.ready?route():{name:''},R=rt.name==='trip'?{c:'trips',id:rt.id}:rt.name==='guide'?{c:'guides',id:rt.id}:{c:'banner',id:rt.name==='friend'?'friends':rt.name},ok=!!rt.name&&(R.c==='banner'||!!getRef(R));
@@ -1239,7 +1324,7 @@ const TT={
   const sp=spent(t),L=costItems(t),pl=planned(t),by={};t.expenses.forEach(e=>by[e.cat]=(by[e.cat]||0)+(+e.amount||0));const left=pl-sp;
   return`<div class="g2"><section class="card glow"><h2>${money(pl)} <em>planned</em></h2>${localLine(t,pl)}<p class="mut">${pl?`${money(sp)} spent so far \u00b7 ${left>=0?money(left)+' left':money(-left)+' over'}`:'Tap Add cost on anything in your plan, or give a restaurant a price level, and it adds up here.'}</p>${pl?`<div class="tr big${sp>pl?' pe':''}"><i style="width:${Math.min(100,sp/pl*100)}%"></i></div>`:''}${moneyStatus(L)}
   <div class="rows" style="margin-top:6px"><div class="bc bh"><span>Category</span><span>Planned</span><span class="num">Spent</span></div>${CATS.map(([k,l])=>{const s=by[k]||0,ov=+t.budget[k]||0,au=L.filter(i=>i.cat===k),av=au.reduce((a,i)=>a+i.amt,0),p=ov||av;return`<div class="bc"><span>${l}${ov?'<small>Your number</small>':au.length?`<small>From ${plural(au.length,'cost')}</small>`:k==='cash'?'<small>Cash to bring</small>':''}</span><input type="number" inputmode="decimal" min="0" step="1" id="bud-${k}" data-bud="${k}" data-r value="${ov||''}" placeholder="${av?Math.round(av):'Budget'}" aria-label="Budget for ${l}"><span class="num">${money(s)}</span><div class="tr${p&&s>p?' pe':''}"><i style="width:${p?Math.min(100,s/p*100):0}%"></i></div></div>`}).join('')}</div><p class="fnt">Planned amounts fill in from the costs you add. Type a number to set your own.</p></section>
-  ${expCard(t)}</div>${members(t).length>1?settleCard(t):''}${stopBudgetCard(t)}${dayBudgetCard(t)}
+  ${expCard(t)}</div>${flowCard(t)}${bankCard(t)}${members(t).length>1?settleCard(t):''}${stopBudgetCard(t)}${dayBudgetCard(t)}
   <section class="card"><h2>Where the plan <em>comes from</em></h2>${L.length?`<div class="g2 cil">${CATS.filter(([k])=>L.some(i=>i.cat===k)).map(([k,l])=>`<div><h3>${l} <span class="num">${money(L.filter(i=>i.cat===k).reduce((a,i)=>a+i.amt,0))}</span></h3>${L.filter(i=>i.cat===k).map(i=>`<button type="button" class="gl" data-a="tt" data-v="${i.tab}"><span>${esc(i.name)}</span><span class="mut">${i.est?'Estimate':({todo:'Things to do',itinerary:'Plan',reservations:'Tickets',clothes:'Clothes'})[i.tab]}</span><span class="num">${money(i.amt)}</span></button>`).join('')}</div>`).join('')}</div>`:'<p class="mut">Add a cost to a hotel, restaurant or activity in Things to do or the Itinerary, a reservation, or clothes to buy, and it shows up here in the right category.</p>'}</section>`;
  },
  todo(t){
@@ -1328,7 +1413,7 @@ function planRow(t,x){
  const p=x.pid&&t.places.find(z=>z.id===x.pid),cr=p?{l:'places',i:p.id,v:p.cost}:{l:'itinerary',i:x.id,v:x.cost},leg=x.kind==='transport',sug=x.auto&&!x.pin,sl=slotOf(x);
  const mdp=x.allday&&p&&p.kind!=='restaurant'&&p.kind!=='hotel'?p:null,MD=mdp?(()=>{const D=planDays(t);return t.itinerary.filter(z=>z.allday&&z.pid===p.id).sort((a,b)=>D.indexOf(a.date)-D.indexOf(b.date))})():[],mk=MD.indexOf(x)+1,mpart=MD.length>1&&mk>1;
  const tm=x.allday?'<span class="ptm"><span class="prt pad">All day</span></span>':`<span class="ptm"><input type="time" class="inl prt" data-l="itinerary" data-i="${x.id}" data-k="time" data-r value="${esc(x.time||'')}" aria-label="Time for ${esc(x.title)}">${x.tl?`<small class="ptl">${esc(ucf(x.tl))}</small>`:''}</span>`;
- const pic=leg?`<div class="prp mdb" aria-hidden="true">${legIcons(x)}</div>`:`<div class="ph prp">${phImg(p,'')||`<span class="pri">${KI[x.kind]||'\u2022'}</span>`}</div>`;
+ const ph0=!leg&&phImg(p,''),pic=ph0?`<div class="ph prp" data-pi="${piKey(t,x)}">${ph0}</div>`:piBtn(t,x,'prp');
  const dir=leg&&x.to&&!modesOf(x).includes('flight')&&!/^(?:your|my|our|back|home)\b/i.test(x.to)?`<a class="ib lk" href="https://www.google.com/maps/dir/?api=1&amp;destination=${esc(encodeURIComponent(x.to+(x.sid?', '+stopName(t,x.sid):'')))}" target="_blank" rel="noopener noreferrer" aria-label="Directions to ${esc(x.to)} (opens a new tab)" title="Directions">${MAPI}</a>`:'';
  const tags=(MD.length>1?`<span class="tgp mdy">Day ${mk} of ${MD.length}</span>`:'')+(x.kind==='food'&&sl?`<span class="tgp m-${sl}">${ML[sl]}</span>`:'')+(sug?'<span class="tgp sg">Suggested</span>':'')+(x.kind==='note'?'<span class="tgp">Note</span>':''),lk=p?linkBtns(t,p):dir;
  const lh=leg?`<div class="lgh"><select class="inl lgm" data-l="itinerary" data-i="${x.id}" data-k="mode" data-r aria-label="How you get there">${opts(modeOpts(x.mode||'drive'),x.mode||'drive')}</select><label class="lgd"><input type="number" inputmode="numeric" min="0" step="5" class="inl" data-l="itinerary" data-i="${x.id}" data-k="mins" data-r value="${esc(x.mins??'')}" placeholder="0" aria-label="Minutes of travel"><span aria-hidden="true">min</span></label>${x.dtxt?`<span class="fnt">${esc(x.dtxt)}</span>`:''}</div>`:'';
@@ -1337,7 +1422,7 @@ function planRow(t,x){
 const mIdea=(t,p)=>{const MP=mpFor(t);for(const dy of MP.days)for(const[s,L]of Object.entries(dy.rec))if(L[0]&&L[0].p===p)return`<button type="button" class="lnk" data-a="tt" data-v="itinerary">Idea for ${esc(dayLbl(t,dy.i).toLowerCase())} ${ML[s].toLowerCase()}</button>`;return MP.usedP.has(p.id)?'':'Extra option, not placed yet'};
 const resRow=r=>`<div class="pr rv"><span class="prt">${esc(r.time||'')}</span><div class="ph prp"><span class="pri">${r.kind==='flight'?'\u2708':r.kind==='stay'?'\u2302':'\u2713'}</span></div><div class="prm"><b>${esc(r.title||(RK.find(k=>k[0]===r.kind)||[,'Reservation'])[1])}</b><span class="fnt">Reservation${r.provider?' \u00b7 '+esc(r.provider):''}</span></div><span class="prx fnt">${+r.cost>0?money(+r.cost):''}</span></div>`;
 function itRow(x,date){
- return`<div class="row" style="--cols:28px 8.8em minmax(0,1fr) 9em 40px"><input type="checkbox" class="c" data-l="itinerary" data-i="${x.id}" data-k="done" ${x.done?'checked':''} aria-label="Done"><input class="m inl${x.done?' done':''}" data-l="itinerary" data-i="${x.id}" data-k="title" value="${esc(x.title)}" aria-label="Plan"><div class="ef"><input type="${date?'date':'time'}" class="e t inl" data-l="itinerary" data-i="${x.id}" data-k="${date?'date':'time'}" value="${esc(date?x.date:x.time)}" data-r aria-label="${date?'Date':'Time'}"><select class="e inl" data-l="itinerary" data-i="${x.id}" data-k="kind" aria-label="Kind">${opts(IK,x.kind)}</select></div><button type="button" class="ib x" data-a="rm" data-l="itinerary" data-i="${x.id}" aria-label="Remove ${esc(x.title)}">×</button><input class="o inl" data-l="itinerary" data-i="${x.id}" data-k="note" value="${esc(x.note||'')}" placeholder="Add a note" aria-label="Note"></div>`;
+ return`<div class="row" style="--cols:28px 8.8em minmax(0,1fr) 9em 40px"><input type="checkbox" class="c" data-l="itinerary" data-i="${x.id}" data-k="done" ${x.done?'checked':''} aria-label="Done"><span class="m rim">${piBtn(curTrip(),x,'pir')}<input class="inl${x.done?' done':''}" data-l="itinerary" data-i="${x.id}" data-k="title" value="${esc(x.title)}" aria-label="Plan"></span><div class="ef"><input type="${date?'date':'time'}" class="e t inl" data-l="itinerary" data-i="${x.id}" data-k="${date?'date':'time'}" value="${esc(date?x.date:x.time)}" data-r aria-label="${date?'Date':'Time'}"><select class="e inl" data-l="itinerary" data-i="${x.id}" data-k="kind" aria-label="Kind">${opts(IK,x.kind)}</select></div><button type="button" class="ib x" data-a="rm" data-l="itinerary" data-i="${x.id}" aria-label="Remove ${esc(x.title)}">×</button><input class="o inl" data-l="itinerary" data-i="${x.id}" data-k="note" value="${esc(x.note||'')}" placeholder="Add a note" aria-label="Note"></div>`;
 }
 
 function vMap(){
@@ -1570,7 +1655,7 @@ function render(){
  $$('[data-slot]',VIEW).forEach(el=>drawMap(el,SLOTS[+el.dataset.slot]));
  pmMount();
  if(FOCUS){const f=document.getElementById(FOCUS);FOCUS=null;if(f)f.focus()}
- autoPhotos();lpFill();
+ autoPhotos();lpFill();skMount();
 }
 function soon(){
  const a=document.activeElement;
@@ -1826,7 +1911,7 @@ const idb=()=>IDBP||(IDBP=new Promise((res,rej)=>{const q=indexedDB.open('travel
 const idbDo=(m,fn)=>idb().then(db=>new Promise((res,rej)=>{const tx=db.transaction('p',m),q=fn(tx.objectStore('p'));tx.oncomplete=()=>res(q&&q.result);tx.onerror=tx.onabort=()=>rej(tx.error)}));
 const lpGet=id=>idbDo('readonly',st=>st.get(id)),lpPut=(id,blob)=>idbDo('readwrite',st=>st.put({blob,t:Date.now()},id));
 async function lpURL(id){if(LPU[id])return LPU[id];const v=await lpGet(id).catch(()=>null);return v&&v.blob?(LPU[id]=URL.createObjectURL(v.blob)):null}
-const lpFill=()=>$$('img[data-lp]:not([src])').forEach(im=>lpURL(im.dataset.lp).then(u=>{if(u)im.src=u;else im.classList.add('gone')}));
+const lpFill=()=>$$('img[data-lp]:not([src])').forEach(im=>lpURL(im.dataset.lp).then(u=>{if(u)im.src=u;else{im.classList.add('gone');const b=im.closest('.prp[data-pi]');if(b)piSwap(b)}}));
 function lpRefs(){const u=new Set(),s=JSON.stringify([S.trips,S.bucket,S.guides,S.friends,S.meta.banners||{}]);for(const m of s.matchAll(/"local:([\w-]+)"/g))u.add(m[1]);return u}
 async function lpGC(){try{if(!window.indexedDB)return;const used=lpRefs(),keys=await idbDo('readonly',st=>st.getAllKeys());for(const k of keys||[])if(!used.has(k)){const v=await lpGet(k);if(!v||Date.now()-(v.t||0)>2*864e5)await idbDo('readwrite',st=>st.delete(k))}}catch(e){}}
 const blobData=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(f.result);f.onerror=()=>rej(f.error);f.readAsDataURL(b)});
@@ -2229,7 +2314,7 @@ function stopBudget(t){
  for(const e of t.expenses){const a=+e.amount||0;if(!a)continue;const s=sAt(e.date);(s?tg(s):e.cat==='transport'?X:U).sp+=a}
  return{R:[...R.values()],X,U,B};
 }
-const CCOL={transport:'#80b9ff',stay:'#5f8fe0',food:'#ffb497',activities:'#8fd9ad',shopping:'#c9a6ff',cash:'#e6d27a',other:'#a6a8b0'};
+const CCOL={transport:'#338ced',stay:'#e76624',food:'#00a888',activities:'#d28e05',shopping:'#e24d8b',cash:'#0aac23',other:'#8d909a'};
 function stopBudgetCard(t){
  if(t.stops.length<2)return'';const{R,X,U,B}=stopBudget(t),rows=[...R,X,B,U].filter((r,i)=>i<R.length||r.pl||r.sp),tot=rows.reduce((a,r)=>a+r.pl,0),tsp=rows.reduce((a,r)=>a+r.sp,0),mx=Math.max(1,...rows.map(r=>Math.max(r.pl,r.sp)));
  const used=CATS.filter(([k])=>rows.some(r=>r.by[k]));
@@ -2403,7 +2488,7 @@ function schForm(){
 function schPreview(t,R){
  const nd=tdays(t),ln=t.start&&nd!==R.n;
  return`<div class="schs" tabindex="-1" id="sch-sum"><p><b>${plural(R.n,'day')}</b>${R.base===0?` (Day 0 to Day ${R.n-1})`:''}${R.order.length?' \u00b7 '+R.order.map(s=>esc(s.name)).join(' \u2192 '):''}</p><p class="fnt">${plural(R.items.length,'plan')} \u00b7 ${plural(R.legs,'travel leg')} \u00b7 ${plural(R.rest,'restaurant')} \u00b7 ${R.newPlaces.length} new in Things to do${R.upd.length?` \u00b7 ${R.upd.length} already on your list`:''}</p></div>
- <div class="schl">${R.view.map(d=>`<div class="schd"><div class="schdh"><b>Day ${d.n}</b>${d.title?`<span>${esc(d.title)}</span>`:''}${d.stops.length?`<span class="fnt">${esc(d.stops.join(' \u2192 '))}</span>`:''}</div>${d.items.length?`<ul>${d.items.map(x=>`<li><span class="sct">${x.allday?'All day':x.time?esc(tfmt(toMin(x.time))):''}</span><span class="sci2" aria-hidden="true">${x.kind==='transport'?legIcons(x):KIC[x.kind]||'\u2022'}</span><span>${x.kind==='transport'?`<b>${esc(legLabel(x))}</b> `:x.kind==='food'&&x.meal?`<b>${esc(ML[x.meal])}</b> `:''}${esc(x.title)}</span></li>`).join('')}</ul>`:'<p class="fnt">Nothing listed</p>'}</div>`).join('')}</div>
+ <div class="schl">${R.view.map(d=>`<div class="schd"><div class="schdh"><b>Day ${d.n}</b>${d.title?`<span>${esc(d.title)}</span>`:''}${d.stops.length?`<span class="fnt">${esc(d.stops.join(' \u2192 '))}</span>`:''}</div>${d.items.length?`<ul>${d.items.map(x=>`<li><span class="sct">${x.allday?'All day':x.time?esc(tfmt(toMin(x.time))):''}</span><span class="sci2">${piImg(piKey(t,x),'pis')}</span><span>${x.kind==='transport'?`<b>${esc(legLabel(x))}</b> `:x.kind==='food'&&x.meal?`<b>${esc(ML[x.meal])}</b> `:''}${esc(x.title)}</span></li>`).join('')}</ul>`:'<p class="fnt">Nothing listed</p>'}</div>`).join('')}</div>
  <fieldset class="scho"><legend>Before you add it</legend>
  <label class="ck"><input type="checkbox" id="sch-rep" checked> Replace the current itinerary${t.itinerary.length?` (${plural(t.itinerary.length,'plan')})`:''}</label>
  ${ln?`<label class="ck"><input type="checkbox" id="sch-len" checked> Make the trip ${plural(R.n,'day')}: ${esc(rangeTxt({start:t.start,end:addD(t.start,R.n-1)}))}</label>`:''}
@@ -2441,7 +2526,7 @@ const plkRow=(t,p)=>{const open=UI.plk===p.id,has=p.web||p.ig;return`<div class=
 function dayCard(t,D,ds,MP,i){
  const d=D[i],L=ds[i]||[],last=L[L.length-1],h=last&&t.places.find(p=>p.kind==='hotel'&&(stopOf(t,p)||{}).id===last),ttl=(t.dtitle||{})[i]||'',dl=dayLbl(t,i);
  let lt='00:00';const R0=[...t.itinerary.filter(x=>x.date===d).map((x,j)=>{const k=x.allday?'00:00':x.time||lt;if(x.time&&!x.allday)lt=x.time;return[k,j,planRow(t,x),x]}),...t.reservations.filter(r=>r.date===d).map((r,j)=>[r.time||'99',1e4+j,resRow(r)])].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]),h0=L.length?t.places.find(p=>p.kind==='hotel'&&(stopOf(t,p)||{}).id===L[0]):null,rows=withLegs(t,D,i,R0,h0,h);
- return`<section class="card day${UI.pdayT===t.id&&UI.pday===i?' pmon':''}" id="day-${i}" aria-labelledby="dh-${i}"><div class="dh"><div class="dhl"><h3 id="dh-${i}">${esc(dl)}</h3>${isD(d)?`<span class="dhd">${esc(fmt(d,{weekday:'short',month:'short',day:'numeric'}))}</span>`:''}${L.length?wxDay(t,d,L[L.length-1]):''}</div><div class="dhr">${pmHas(t)?`<button type="button" class="ib dmap" data-a="pmday" data-v="${i}" aria-label="Show ${esc(dl)} on the map" title="Show on the map">${ico('map-pin',18)}</button>`:''}${L.length?`<span class="dsp">${dsp(t,L)}</span>`:''}${h?`<span class="fnt">Staying at ${esc(h.name)}</span>`:''}</div><input class="inl dtt" data-dt="${i}" value="${esc(ttl)}" placeholder="Name this day" aria-label="Name for ${esc(dl.toLowerCase())}"></div><div class="dtl">${rows||'<p class="fnt">Nothing planned yet.</p>'}</div>${mealStrip(t,MP.days[i])}<div class="addr"><input id="add-itin-${d}" data-add="itin" data-date="${d}"${t.places.some(p=>p.kind!=='hotel')?' list="dl-th"':''} placeholder="Add a plan or thing to do" aria-label="Add a plan for ${esc(dl.toLowerCase())}"><button type="button" class="btn gh sm" data-a="add" data-for="add-itin-${d}">Add</button>${thingPick(t,D,i,L)}</div></section>`;
+ return`<section class="card day${UI.pdayT===t.id&&UI.pday===i?' pmon':''}" id="day-${i}" aria-labelledby="dh-${i}"><div class="dh"><div class="dhl"><h3 id="dh-${i}">${esc(dl)}</h3>${isD(d)?`<span class="dhd">${esc(fmt(d,{weekday:'short',month:'short',day:'numeric'}))}</span>`:''}${L.length?wxDay(t,d,L[L.length-1]):''}</div><div class="dhr">${pmHas(t)?`<button type="button" class="ib dmap" data-a="pmday" data-v="${i}" aria-label="Show ${esc(dl)} on the map" title="Show on the map">${ico('map-pin',18)}</button>`:''}${L.length?`<span class="dsp">${dsp(t,L)}</span>`:''}${h?`<span class="fnt">Staying at ${esc(h.name)}</span>`:''}</div><input class="inl dtt" data-dt="${i}" value="${esc(ttl)}" placeholder="Name this day" aria-label="Name for ${esc(dl.toLowerCase())}"></div><div class="dtl">${rows||'<p class="fnt">Nothing planned yet.</p>'}</div>${mealStrip(t,MP.days[i])}<div class="addr">${piAdd('add-itin-'+d)}<input id="add-itin-${d}" data-add="itin" data-date="${d}"${t.places.some(p=>p.kind!=='hotel')?' list="dl-th"':''} placeholder="Add a plan or thing to do" aria-label="Add a plan for ${esc(dl.toLowerCase())}"><button type="button" class="btn gh sm" data-a="add" data-for="add-itin-${d}">Add</button>${thingPick(t,D,i,L)}</div></section>`;
 }
 
 /* ---------- plan map (MapLibre + OpenFreeMap) ---------- */
@@ -2998,7 +3083,7 @@ async function svc(path,body){
 function svcStatus(force){
  if(!svcCfg()){SVS=null;SVP=null;return Promise.resolve(null)}
  if(SVP&&!force)return SVP;
- SVP=svc('status').then(j=>{if(j.app!=='tripsextant-keys'){const e=new Error('That address isn\u2019t a Tripsextant key server.');e.status=422;throw e}SVS={google:!!j.google,viator:!!j.viator,flights:!!j.flights,maps:!!j.maps};soon();return SVS},e=>{SVP=null;throw e});
+ SVP=svc('status').then(j=>{if(j.app!=='tripsextant-keys'){const e=new Error('That address isn\u2019t a Tripsextant key server.');e.status=422;throw e}SVS={google:!!j.google,viator:!!j.viator,flights:!!j.flights,maps:!!j.maps,bank:!!j.bank,bankLive:!!j.bankLive};soon();return SVS},e=>{SVP=null;throw e});
  return SVP;
 }
 const svcBoot=()=>{if(SVB||!svcCfg())return;SVB=true;svcStatus().catch(()=>{SVS=null})};
@@ -3006,7 +3091,7 @@ const svHint=()=>svcCfg()?'':`<p class="fnt svh">${ico('star',14)}Ratings, openi
 
 /* the Connect services sheet */
 function svOpen(){SV={msg:'',busy:false,st:SVS};const d=$('#dlg');d.setAttribute('aria-label','Connect services');svDraw();d.showModal();if(svcCfg()&&!SVS)svcStatus().then(st=>{if(SV&&!SV.busy&&st){SV.st=st;svDraw()}},()=>{});setTimeout(()=>{const x=$('#sv-u');if(x&&!x.value)x.focus()},40)}
-const SVL=[['google','Google Maps','Ratings, opening hours, phone and photos on Things to do'],['maps','Google map and directions','The Plan map, with walk and drive directions for each day'],['viator','Viator','Tours and tickets with \u201cfrom\u201d prices on activities'],['flights','FlightAware','Live status, delays and gates on flight tickets']];
+const SVL=[['google','Google Maps','Ratings, opening hours, phone and photos on Things to do'],['maps','Google map and directions','The Plan map, with walk and drive directions for each day'],['viator','Viator','Tours and tickets with \u201cfrom\u201d prices on activities'],['flights','FlightAware','Live status, delays and gates on flight tickets'],['bank','Bank and card feeds (Plaid)','Card purchases matched to each trip on the Money tab']];
 function svDraw(){
  const d=$('#dlg');if(!SV)return;const c=svcCfg(),st=SV.st;
  d.innerHTML=`<form class="dlg sv" id="sv-f" novalidate><div class="hd"><h2>Connect <em>services</em></h2><button type="button" class="ib" data-a="close" aria-label="Close">\u00d7</button></div>
@@ -3507,6 +3592,356 @@ const GDA={
  gdretry:()=>{const i=UI.pday??-1;GDE.delete(GM.tid+':'+i);gdLoad(i)},
 };
 
+/* ---------- 3D plan icons (assets/plan_icons, list built from icons.json) ---------- */
+const PIB='assets/plan_icons/';
+const PIC=[{"k":"flight","l":"Flight","c":"travel","w":["flight","fly","plane","airport","airline","departure","arrival"]},{"k":"drive","l":"Drive / private driver","c":"travel","w":["drive","car","driver","taxi","uber","transfer","road trip","rental"]},{"k":"walk","l":"Walk","c":"travel","w":["walk","walking","on foot","stroll","tour on foot","explore"]},{"k":"boat","l":"Boat / ferry","c":"travel","w":["boat","ferry","felucca","cruise","sail","yacht","nile","water taxi"]},{"k":"motorbike","l":"Motorbike / scooter","c":"travel","w":["motorcycle","motorbike","scooter","moped","bike ride","atv","quad"]},{"k":"train","l":"Train / metro","c":"travel","w":["train","rail","metro","subway","sleeper train","tram","station"]},{"k":"bus","l":"Bus / shuttle","c":"travel","w":["bus","shuttle","coach","minivan","van","transfer bus","group transfer"]},{"k":"balloon","l":"Hot air balloon","c":"activity","w":["hot air balloon","balloon","balloon ride","sunrise flight"]},{"k":"skydive","l":"Skydive / paraglide","c":"activity","w":["skydive","skydiving","paraglide","parachute","tandem jump"]},{"k":"horse","l":"Horse ride","c":"activity","w":["horse","horseback","horse ride","riding","camel","camel ride","stable"]},{"k":"hike","l":"Hike / viewpoint","c":"activity","w":["hike","hiking","trek","mountain","viewpoint","climb","desert","safari","trail"]},{"k":"hotel","l":"Hotel check in","c":"stay","w":["hotel","check in","check-in","stay","resort","lodge","airbnb","hostel","camp"]},{"k":"rest","l":"Back to hotel / rest","c":"stay","w":["back to hotel","return to hotel","rest","sleep","overnight","night","free evening","check out","nap"]},{"k":"luggage","l":"Luggage / transfer day","c":"stay","w":["luggage","suitcase","pack","check out","checkout","travel day","bags"]},{"k":"restaurant","l":"Restaurant / dinner","c":"food","w":["restaurant","dinner","lunch","meal","food","eat","brunch","tasting menu"]},{"k":"cafe","l":"Cafe / breakfast","c":"food","w":["cafe","coffee","breakfast","tea","bakery","morning"]},{"k":"nightlife","l":"Nightlife / drinks","c":"food","w":["nightlife","bar","club","drinks","cocktail","rooftop","party","lounge"]},{"k":"activity","l":"Activity / tickets","c":"activity","w":["activity","tickets","tour","experience","event","show","entry","class","workshop"]},{"k":"sightseeing","l":"Sightseeing / temple / museum","c":"activity","w":["sightseeing","temple","museum","monument","landmark","ruins","pyramids","historic","gallery","palace","tomb"]},{"k":"beach","l":"Beach / free time","c":"activity","w":["beach","pool","swim","snorkel","dive","free time","chill","relax","red sea","lounge day"]},{"k":"shopping","l":"Market / shopping","c":"activity","w":["shopping","market","bazaar","souk","mall","boutique","souvenirs","khan el khalili"]},{"k":"photo","l":"Photo spot","c":"activity","w":["photo","photo spot","photography","sunset","sunrise","viewpoint","instagram","shoot"]},{"k":"early","l":"Early start / alarm","c":"stay","w":["early start","wake up","alarm","sunrise start","early","pickup"]},{"k":"other","l":"Anything else","c":"other","w":["other","misc","default","free","tbd"]}];
+const PIK=new Map(PIC.map(o=>[o.k,o]));
+const PIRX=PIC.map(o=>[o.k,o.c,new RegExp('(?:^|[^a-z0-9])(?:'+o.w.map(w=>fold(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?:s|es|ing)?(?![a-z0-9])')]);
+const piWord=(s,c)=>{const x=fold(s);for(const[k,cc,rx]of PIRX)if((!c||cc===c)&&rx.test(x))return k;return''};
+const PIMODE=['flight','train','boat','bus','drive','walk'];
+function piKey(t,x,auto){
+ const p=x.pid&&t&&t.places.find(z=>z.id===x.pid)||null,own=!auto&&(p&&p.icon||x.icon);
+ if(own&&PIK.has(own))return own;
+ const txt=[x.title,x.note,p&&p.name,p&&p.note].filter(Boolean).join(' ');
+ if(x.kind==='transport'){const ms=modesOf(x);return ms.length?PIMODE.find(m=>ms.includes(m))||'drive':piWord(txt,'travel')||'drive'}
+ if(x.kind==='stay'||p&&p.kind==='hotel')return piWord(txt,'stay')||'hotel';
+ if(x.kind==='photo'||p&&p.kind==='photo')return'photo';
+ if(x.kind==='food'||p&&p.kind==='restaurant'){const w=piWord(txt,'food');if(w)return w;const sl=slotOf(x)||(p?mealsOf(p)[0]:'');return sl==='b'?'cafe':sl==='n'?'nightlife':'restaurant'}
+ return piWord(txt)||(x.kind==='note'?'other':'activity');
+}
+const piSrc=k=>PIB+'svg/'+(PIK.has(k)?k:'other')+'.svg';
+const piImg=(k,c)=>{const o=PIK.get(k)||PIK.get('other');return`<img class="pi3${c?' '+c:''}" src="${piSrc(o.k)}" alt="${esc(o.l)}" width="44" height="44" decoding="async" draggable="false" data-pk="${o.k}">`};
+const piBtn=(t,x,c)=>`<button type="button" class="pi3b${c?' '+c:''}" id="pib-${esc(x.id)}" data-a="icpick" data-i="${esc(x.id)}" title="Change icon">${piImg(piKey(t,x),c==='pir'?'pis':'')}<span class="sr">, change icon for ${esc(x.title||'this plan')}</span></button>`;
+const piAdd=f=>{const k=UI.icAdd&&UI.icAdd[f];return`<button type="button" class="pi3b pia${k?'':' auto'}" data-a="icpick" data-for="${esc(f)}" title="Choose an icon">${piImg(k||'other','pis').replace(/ alt="[^"]*"/,' alt=""')}<span class="sr">${k?`Icon for the new plan: ${esc(PIK.get(k).l)}. Change it`:'Icon for the new plan: picked from the name. Choose one'}</span></button>`};
+function piSwap(b){const k=b.dataset.pi;b.removeAttribute('data-pi');b.className='prp pi3b';b.innerHTML=piImg(k)}
+document.addEventListener('error',e=>{const im=e.target;if(!im||im.tagName!=='IMG')return;
+ if(im.classList.contains('pi3')){const n=+(im.dataset.f||0),k=im.dataset.pk||'other';im.dataset.f=n+1;
+  if(n===0)im.src=PIB+'png/'+k+'@2x.png';else if(n===1&&k!=='other')im.src=PIB+'svg/other.svg';
+  else{const s=document.createElement('span');s.className=im.className+' pi0';s.setAttribute('role','img');s.setAttribute('aria-label',im.alt||'Plan');s.textContent='\u2022';im.replaceWith(s)}return}
+ const b=im.closest('.prp[data-pi]');if(b)piSwap(b)},true);
+
+/* icon picker */
+let ICP=null;
+function icpClose(back){const c=ICP;ICP=null;const b=$('#icp');if(b)b.remove();removeEventListener('scroll',icpScroll,true);removeEventListener('resize',icpScroll);
+ if(back&&c){const el=c.el&&c.el.isConnected?c.el:c.i?document.getElementById('pib-'+c.i):document.querySelector(`[data-a="icpick"][data-for="${CSS.escape(c.f)}"]`);if(el)el.focus()}}
+addEventListener('hashchange',()=>icpClose(false));
+const icpScroll=e=>{if(ICP&&!(e&&e.target&&e.target.closest&&e.target.closest('#icp')))icpClose(false)};
+function icpOpen(el){
+ const t=curTrip();if(!t)return;
+ const i=el.dataset.i||'',f=el.dataset.for||'',x=i&&t.itinerary.find(z=>z.id===i);if(i&&!x)return;
+ const p=x&&x.pid&&t.places.find(z=>z.id===x.pid),cur=x?(p&&p.icon||x.icon||''):(UI.icAdd&&UI.icAdd[f])||'',au=x?piKey(t,x,true):'';
+ ICP={i,f,el};
+ const box=document.createElement('div');box.id='icp';box.className='icp';box.setAttribute('role','dialog');box.setAttribute('aria-labelledby','icp-h');
+ box.innerHTML=`<div class="icph"><b id="icp-h">Choose an icon</b><span class="icpc" aria-hidden="true"></span></div><div class="icpg" role="group" aria-labelledby="icp-h">`+
+  `<button type="button" class="icpb icpa" data-a="icset" data-v="" aria-pressed="${!cur}" data-l="${esc(au?'Automatic: '+PIK.get(au).l:'Automatic, from the name')}" aria-label="${esc(au?'Automatic ('+PIK.get(au).l+')':'Automatic, picked from the name')}">${au?`<img src="${piSrc(au)}" alt="" width="24" height="24">`:''}<span>Auto</span></button>`+
+  PIC.map(o=>`<button type="button" class="icpb" data-a="icset" data-v="${o.k}" aria-pressed="${cur===o.k}" aria-label="${esc(o.l)}" data-l="${esc(o.l)}"><img src="${piSrc(o.k)}" alt="" width="34" height="34" decoding="async"></button>`).join('')+`</div>`;
+ document.body.appendChild(box);
+ const r=el.getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight,vw=document.documentElement.clientWidth,vh=innerHeight;
+ box.style.left=Math.max(8,Math.min(r.left,vw-w-8))+'px';
+ box.style.top=(r.bottom+6+h<=vh-8||r.top-6-h<8?Math.max(8,Math.min(r.bottom+6,vh-h-8)):r.top-6-h)+'px';
+ const cap=box.querySelector('.icpc'),show=b=>{cap.textContent=b&&b.dataset.l||''};
+ box.addEventListener('mouseover',e=>show(e.target.closest('.icpb')));box.addEventListener('focusin',e=>show(e.target.closest('.icpb')));
+ box.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();icpClose(true);return}
+  const L=[...box.querySelectorAll('.icpb')],j=L.indexOf(document.activeElement);if(j<0)return;
+  const cols=Math.max(1,Math.round(box.querySelector('.icpg').offsetWidth/L[0].offsetWidth)),n={ArrowRight:j+1,ArrowLeft:j-1,ArrowDown:j+cols,ArrowUp:j-cols,Home:0,End:L.length-1}[e.key];
+  if(n!=null){e.preventDefault();L[Math.max(0,Math.min(L.length-1,n))].focus()}});
+ box.addEventListener('focusout',e=>{if(!e.relatedTarget||!box.contains(e.relatedTarget))setTimeout(()=>{if(ICP&&!box.contains(document.activeElement)&&document.activeElement!==ICP.el)icpClose(false)},0)});
+ addEventListener('scroll',icpScroll,true);addEventListener('resize',icpScroll);
+ (box.querySelector('.icpb[aria-pressed=true]')||box.querySelector('.icpb')).focus();
+}
+document.addEventListener('pointerdown',e=>{if(ICP&&!e.target.closest('#icp')&&e.target.closest('[data-a="icpick"]')!==ICP.el)icpClose(false)},true);
+const PIA={
+ icpick:el=>{if(ICP&&ICP.el===el){icpClose(true);return}icpClose(false);icpOpen(el)},
+ icset:el=>{const c=ICP,t=curTrip();if(!c||!t)return;const v=PIK.has(el.dataset.v)?el.dataset.v:'';icpClose(false);
+  if(c.i){const x=t.itinerary.find(z=>z.id===c.i);if(!x)return;const p=x.pid&&t.places.find(z=>z.id===x.pid),o=p||x;
+   if(v)o.icon=v;else delete o.icon;if(p)delete x.icon;saveTrip(t);FOCUS='pib-'+c.i;render();return}
+  if(c.f){UI.icAdd=UI.icAdd||{};if(v)UI.icAdd[c.f]=v;else delete UI.icAdd[c.f];
+   const b=c.el&&c.el.isConnected?c.el:document.querySelector(`[data-a="icpick"][data-for="${CSS.escape(c.f)}"]`);if(b){b.outerHTML=piAdd(c.f)}
+   const nb=document.querySelector(`[data-a="icpick"][data-for="${CSS.escape(c.f)}"]`);if(nb)nb.focus()}}
+};
+
+/* ---------- money flow: stops -> total -> kinds of cost (Sankey) ---------- */
+function flowData(t,m){
+ const{R,X,U,B}=stopBudget(t),rows=[...R,X,B,U],L=[],C={};
+ for(const r of rows){const v=m==='sp'?r.sp:r.pl;if(v>0)L.push({n:r.s?r.s.name:r.name,v})}
+ if(m==='sp'){for(const e of t.expenses){const a=+e.amount||0;if(a>0){const k=CCOL[e.cat]?e.cat:'other';C[k]=(C[k]||0)+a}}}
+ else for(const r of rows)for(const[k,a]of Object.entries(r.by)){const kk=CCOL[k]?k:'other';C[kk]=(C[kk]||0)+a}
+ const Rt=CATS.filter(([k])=>C[k]>0).map(([k,n])=>({k,n,v:C[k]}));
+ return{L,R:Rt,tot:Rt.reduce((a,x)=>a+x.v,0)};
+}
+const skPct=(v,tot)=>{const p=v/tot*100;return p<1?'<1%':Math.round(p)+'%'};
+function flowMode(t,pl,sp){let m=UI.flw||(phase(t)==='past'&&sp.tot?'sp':'pl');if(m==='sp'&&!sp.tot)m='pl';if(m==='pl'&&!pl.tot)m='sp';return m}
+function flowCard(t){
+ const pl=flowData(t,'pl'),sp=flowData(t,'sp');if(!pl.tot&&!sp.tot)return'';
+ const m=flowMode(t,pl,sp),d=m==='sp'?sp:pl,wd=m==='sp'?'spent':'planned';
+ const tb=(h,A)=>`<table><caption class="sr">${h}</caption><thead><tr><th scope="col">${h}</th><th scope="col" class="num">Amount</th><th scope="col" class="num">Share</th></tr></thead><tbody>${A.map(o=>`<tr><td>${esc(o.n)}</td><td class="num">${money(o.v)}</td><td class="num">${skPct(o.v,d.tot)}</td></tr>`).join('')}</tbody></table>`;
+ const sum=`${money(d.tot)} ${wd}. `+d.R.map(o=>`${o.n} ${money(o.v)}, ${skPct(o.v,d.tot)}`).join('; ');
+ return`<section class="card skc" id="sk-card" aria-labelledby="sk-h"><div class="hd"><div><h2 id="sk-h">Where the money <em>goes</em></h2><p class="mut">${money(d.tot)} ${wd}${d.L.length>1?`, from ${plural(d.L.length,'place')} to ${plural(d.R.length,'kind')} of cost`:''}.</p></div>${pl.tot&&sp.tot?`<div class="seg" role="group" aria-label="Show money">${[['pl','Planned'],['sp','Spent']].map(([k,l])=>`<button type="button" data-a="flw" data-v="${k}" aria-pressed="${m===k}">${l}</button>`).join('')}</div>`:''}</div>
+ <div class="sk" id="sk-box" data-m="${m}" role="img" aria-label="${esc(sum)}"></div>
+ <details class="skt"><summary>Show as a table</summary><div class="skg">${d.L.length?tb('Where',d.L):''}${tb('Kind of cost',d.R)}</div></details></section>`;
+}
+let SKRO=null;
+function skMount(){
+ const b=document.getElementById('sk-box');if(SKRO)SKRO.disconnect();if(!b)return;
+ if(!SKRO)SKRO=new ResizeObserver(es=>{for(const e of es){const w=Math.round(e.contentRect.width);if(w&&w!==+e.target.dataset.w)skDraw(e.target)}});
+ skDraw(b);SKRO.observe(b);
+}
+function skDraw(box){
+ const t=curTrip();if(!t||!box||!box.isConnected)return;
+ const d=flowData(t,box.dataset.m),W=Math.round(box.clientWidth);box.dataset.w=W;if(!W||!d.tot){box.innerHTML='';return}
+ const wide=W>=620&&d.L.length>1,nw=10,rowH=36,gap=8,Rw=Math.round(Math.min(250,Math.max(132,W*.3))),Lw=wide?Math.round(Math.min(220,W*.25)):0;
+ const xR=W-Rw,xL=Lw,xM=wide?Math.round((xL+nw+xR)/2-nw/2):0,n=Math.max(d.R.length,wide?d.L.length:1),k=Math.max(140,Math.min(340,n*30))/d.tot;
+ const lay=A=>{let y=0;const o=A.map(a=>{const h=Math.max(3,a.v*k),s=Math.max(h,rowH),r={...a,h,y0:y+(s-h)/2,cy:y+s/2};y+=s+gap;return r});return{o,h:Math.max(0,y-gap)}};
+ const Rl=lay(d.R),Ll=wide?lay(d.L):{o:[],h:0},mh=d.tot*k,Hc=Math.max(Rl.h,Ll.h,mh),top=Math.max(6,46-(Hc-mh)/2),H=top+Hc+6;
+ const off=h=>top+(Hc-h)/2,rY=off(Rl.h),lY=off(Ll.h),mY=off(mh);
+ const band=(x0,a0,b0,x1,a1,b1)=>{const c=(x0+x1)/2;return`M${x0},${a0}C${c},${a0} ${c},${a1} ${x1},${a1}L${x1},${b1}C${c},${b1} ${c},${b0} ${x0},${b0}Z`};
+ const q=n=>Math.round(n*10)/10,wd=box.dataset.m==='sp'?'spending':'the plan',cut=(s,w)=>{const c=Math.max(6,Math.floor(w/7.2));return s.length>c?s.slice(0,c-1)+'\u2026':s};
+ let g='',defs='',lab='',c=mY;
+ d.L.length&&wide&&Ll.o.forEach((o,i)=>{const y=lY+o.y0,h=o.v*k,tip=`${o.n}: ${money(o.v)} \u00b7 ${skPct(o.v,d.tot)} of ${wd}`;
+  g+=`<path class="skl" data-g="l${i}" data-tip="${esc(tip)}" d="${band(xL+nw,q(y),q(y+h),xM,q(c),q(c+h))}" fill="rgba(128,185,255,.2)"/>`;
+  g+=`<rect class="skn" data-g="l${i}" data-tip="${esc(tip)}" x="${xL}" y="${q(y)}" width="${nw}" height="${q(Math.max(3,h))}" rx="3" fill="#a6a8b0"/>`;
+  lab+=`<text class="skx" data-g="l${i}" x="${xL-10}" y="${q(lY+o.cy-3)}" text-anchor="end"><tspan class="skN">${esc(cut(o.n,Lw-14))}</tspan><tspan class="skV" x="${xL-10}" dy="16">${esc(money(o.v))} \u00b7 ${skPct(o.v,d.tot)}</tspan></text>`;c+=h});
+ c=mY;
+ Rl.o.forEach((o,i)=>{const y=rY+o.y0,h=o.v*k,col=CCOL[o.k],tip=`${o.n}: ${money(o.v)} \u00b7 ${skPct(o.v,d.tot)} of ${wd}`;
+  defs+=`<linearGradient id="skg${i}" gradientUnits="userSpaceOnUse" x1="${xM+nw}" y1="0" x2="${xR}" y2="0"><stop offset="0" stop-color="#80b9ff" stop-opacity=".22"/><stop offset="1" stop-color="${col}" stop-opacity=".55"/></linearGradient>`;
+  g+=`<path class="skl" data-g="r${i}" data-tip="${esc(tip)}" d="${band(xM+nw,q(c),q(c+h),xR,q(y),q(y+h))}" fill="url(#skg${i})"/>`;
+  g+=`<rect class="skn" data-g="r${i}" data-tip="${esc(tip)}" x="${xR}" y="${q(y)}" width="${nw}" height="${q(Math.max(3,h))}" rx="3" fill="${col}"/>`;
+  lab+=`<text class="skx" data-g="r${i}" x="${xR+nw+10}" y="${q(rY+o.cy-3)}"><tspan class="skN">${esc(cut(o.n,Rw-24))}</tspan><tspan class="skV" x="${xR+nw+10}" dy="16">${esc(money(o.v))} \u00b7 ${skPct(o.v,d.tot)}</tspan></text>`;c+=h});
+ const mx=wide?xM+nw/2:0,an=wide?'middle':'start';
+ g+=`<rect class="skn" x="${xM}" y="${q(mY)}" width="${nw}" height="${q(mh)}" rx="3" fill="#f3f2ee"/>`;
+ lab+=`<text x="${mx}" y="${q(mY-24)}" text-anchor="${an}"><tspan class="skV">${box.dataset.m==='sp'?'Spent':'Planned'}</tspan><tspan class="skT" x="${mx}" dy="17">${esc(money(d.tot))}</tspan></text>`;
+ box.innerHTML=`<svg width="${W}" height="${Math.ceil(H)}" viewBox="0 0 ${W} ${Math.ceil(H)}" aria-hidden="true" focusable="false"><defs>${defs}</defs>${g}${lab}</svg><div class="sktt" hidden></div>`;
+ const tt=box.querySelector('.sktt'),on=e=>{const el=e.target.closest&&e.target.closest('[data-g]');box.classList.toggle('hov',!!el);box.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));if(!el){tt.hidden=true;return}
+  box.querySelectorAll(`[data-g="${el.dataset.g}"]`).forEach(x=>x.classList.add('on'));const tip=box.querySelector(`[data-g="${el.dataset.g}"][data-tip]`);if(tip){tt.textContent=tip.dataset.tip;tt.hidden=false}};
+ box.onpointerover=on;box.onpointerleave=()=>{box.classList.remove('hov');box.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));tt.hidden=true};
+ box.onpointermove=e=>{if(tt.hidden)return;const r=box.getBoundingClientRect(),w=tt.offsetWidth;tt.style.left=Math.max(w/2,Math.min(r.width-w/2,e.clientX-r.left))+'px';tt.style.top=(e.clientY-r.top)+'px'};
+}
+const SKA={
+ flw:el=>{const t=curTrip();if(!t)return;UI.flw=el.dataset.v==='sp'?'sp':'pl';const c=document.getElementById('sk-card');if(!c){render();return}
+  c.outerHTML=flowCard(t);skMount();const b=document.querySelector(`#sk-card [data-a="flw"][data-v="${UI.flw}"]`);if(b)b.focus()}
+};
+
+/* ---------- card spending: bank feeds (Plaid, through your key server) and statement files ---------- */
+// Kept only in this browser (travelhq:v1:bank), never in backups. No account numbers are stored.
+let BK=null;const BKUI={busy:false,sync:false,auto:false,cat:{}};
+function bkGet(){if(!BK){const v=lsGet('bank');BK={items:Array.isArray(v.items)?v.items.filter(i=>i&&typeof i.id==='string'&&typeof i.tok==='string'):[],acc:v.acc&&typeof v.acc==='object'?v.acc:{},tx:v.tx&&typeof v.tx==='object'?v.tx:{},files:Array.isArray(v.files)?v.files:[]}}return BK}
+function bkSave(){if(!lsSet('bank',bkGet()))toast('This browser is out of room for card spending. Forget a statement or remove a bank.')}
+const bkHome=()=>(S.meta.profile&&/^[A-Z]{2}$/.test(S.meta.profile.cc||'')?S.meta.profile.cc:'US');
+const BKSTOP=new Set('the and of at in to for from with hotel hotels resort resorts cafe coffee restaurant restaurants bar grill house inn lodge tour tours travel trip trips airport air airline airlines airways lines international intl inc llc ltd corp com www net org store shop shops market purchase payment card debit credit visa mastercard amex pos tst sq paypal pending online order orders services service group company new day night'.split(' '));
+const bkToks=s=>fold(s).replace(/[^a-z0-9]+/g,' ').split(' ').filter(w=>w.length>=3&&!BKSTOP.has(w)&&!/^\d+$/.test(w));
+const BKC=[[/^FOOD_AND_DRINK|^CSV:.*(food|dining|restaurant|bar|cafe|coffee|grocer)/i,'food'],[/^TRAVEL_LODGING|^CSV:.*(lodging|hotel|accommodation)/i,'stay'],[/^(TRAVEL|TRANSPORTATION)|^CSV:.*(airline|air travel|travel|taxi|transport|gas|fuel|parking|rail|car rental)/i,'transport'],[/^ENTERTAINMENT|^CSV:.*(entertainment|recreation|attraction|tour)/i,'activities'],[/^GENERAL_MERCHANDISE|^CSV:.*(shopping|merchandise|clothing|retail)/i,'shopping'],[/^BANK_FEES|^CSV:.*fee/i,'other']];
+const PI2C={flight:'transport',drive:'transport',walk:'transport',boat:'transport',motorbike:'transport',train:'transport',bus:'transport',hotel:'stay',rest:'stay',luggage:'stay',restaurant:'food',cafe:'food',nightlife:'food',shopping:'shopping'};
+const bkSkipCat=c=>/^(TRANSFER|LOAN|INCOME|RENT_AND_UTILITIES|BANK_FEES_(?!FOREIGN))/.test(c||'');
+const bkTravel=x=>/^TRAVEL/.test(x.cat||'')||/^CSV:.*(airline|lodging|hotel|travel)/i.test(x.cat||'');
+// what each trip could match: its places, tickets and plans with a cost
+function bkCands(t){
+ const L=[],st=new Set(t.stops.flatMap(s=>bkToks(s.name))),add=(name,cat,cost,l,i)=>{const w=bkToks(name).filter(x=>!st.has(x));if(w.length)L.push({name,cat,cost:+cost||0,l,i,w})};
+ for(const p of t.places)add(p.name,p.bcat||KCAT[p.kind]||'other',pcost(t,p),'places',p.id);
+ for(const r of t.reservations)add([r.title,r.provider].filter(Boolean).join(' '),RCAT[r.kind]||'other',r.cost,'reservations',r.id);
+ for(const x of t.itinerary)if(+x.cost>0&&!x.pid)add(x.title,x.bcat||ICAT[x.kind]||'other',x.cost,'itinerary',x.id);
+ return L;
+}
+function bkHit(x,C){
+ const w=new Set(bkToks((x.n||'')+' '+(x.raw||'')+' '+(x.web||'').replace(/\.[a-z]+$/,'')));if(!w.size)return null;let best=null,bs=0;
+ for(const c of C){const sh=c.w.filter(z=>w.has(z));const sc=sh.length>=2?2+sh.length/c.w.length:sh.length===1&&sh[0].length>=5&&c.w.length<=2?1+1/c.w.length:0;if(sc>bs){bs=sc;best=c}}
+ return best;
+}
+const bkNear=(x,t)=>x.lat!=null&&x.lon!=null&&t.stops.some(s=>s.lat!=null&&km({lat:x.lat,lng:x.lon},s)<60);
+const bkCityStop=(x,t)=>{const w=x.city?bkToks(x.city):bkToks((x.raw||x.n||'')).filter(z=>z.length>=4);if(!w.length)return null;return t.stops.find(s=>bkToks(s.name).some(z=>w.includes(z)))||null};
+const bkCity=(x,t)=>!!bkCityStop(x,t);
+// the stop where the card was used: its city, else the nearest stop, else where the plan has you that day
+function bkStopOf(t,x){const c=bkCityStop(x,t);if(c)return c;if(x.lat!=null&&x.lon!=null){let b=null,bd=60;for(const s of t.stops){const d=km({lat:x.lat,lng:x.lon},s);if(d!=null&&d<bd){bd=d;b=s}}if(b)return b}return stopAtDate(t,x.d)}
+const BKSTAY=/\b(hotels?|resorts?|inn|motel|hostel|marriott|hilton|hyatt|sofitel|novotel|ibis|accor|sheraton|westin|kempinski|four seasons|ritz|airbnb|vrbo|booking\.com)\b/i,BKAIR=/\b(airlines?|airways|air lines|egyptair|delta air|united air|american air|emirates|lufthansa|qatar air|turkish air|southwest|jetblue|ryanair|easyjet|alaska air)\b/i;
+function bkCat(x,hit){if(!x.cat||/^CSV:/.test(x.cat)){const nm=(x.n||'')+' '+(x.raw||'');if(BKSTAY.test(nm))return'stay';if(BKAIR.test(nm))return'transport'}for(const[r,c]of BKC)if(r.test(x.cat||''))return c;if(hit)return hit.cat;const w=piWord((x.n||'')+' '+(x.raw||''));return w?PI2C[w]||'activities':'other'}
+function bkMatch(t){
+ const B=bkGet(),D=planDays(t);if(!t.start||!D.length)return[];
+ const used=new Set();for(const tr of S.trips)for(const e of tr.expenses)if(e.tx)used.add(e.tx);
+ const skip=new Set(t.txSkip||[]),a0=addD(t.start,-1),b0=addD(t.end||t.start,1),pre=addD(t.start,-200);
+ const seen=new Set();for(const tr of S.trips)for(const e of tr.expenses)if(e.tx&&e.date&&e.src==='card')seen.add(Math.round(+e.amount*100)+'|'+e.date);for(const y of Object.values(B.tx))if(y.src==='pl')seen.add(Math.round(y.a*100)+'|'+y.d);
+ const dup=x=>x.src==='csv'&&[0,-1,1].some(k=>seen.has(Math.round(x.a*100)+'|'+addD(x.d,k)));
+ const ccs=new Set(t.stops.map(s=>String(s.cc||'').toUpperCase()).filter(Boolean)),home=bkHome(),abroad=ccs.size>0&&!ccs.has(home),C=bkCands(t),out=[];
+ for(const x of Object.values(B.tx)){
+  if(!(x.a>0)||!x.d||used.has(x.id)||skip.has(x.id)||bkSkipCat(x.cat)||x.d>b0||x.d<pre||dup(x))continue;
+  if(x.k2&&ccs.has(x.k2))x={...x,cc:x.k2};
+  const hit=bkHit(x,C),inW=x.d>=a0,fee=/^BANK_FEES_FOREIGN/.test(x.cat||'')||/foreign (transaction )?fee/i.test(x.n||'');let ok='';
+  if(inW){
+   if(hit)ok='sure';
+   else if(x.ch==='online'&&!bkTravel(x)&&!fee)ok='';
+   else if(fee)ok=abroad?'sure':'';
+   else if(x.cc){if(abroad)ok=ccs.has(x.cc)?'sure':x.cc===home?(bkTravel(x)?'maybe':''):'maybe';else ok=bkCity(x,t)||bkNear(x,t)?'sure':x.cc===home?'maybe':''}
+   else if(x.c&&x.c!==cur()&&x.c!=='USD')ok='sure';
+   else ok=bkCity(x,t)?'sure':'maybe';
+  }else if(hit)ok='sure';else if(bkTravel(x)&&x.d>=addD(t.start,-120))ok='maybe';
+  if(!ok)continue;
+  const i=D.indexOf(x.d),s=i>=0?bkStopOf(t,x):null,h=x.c&&x.c!==cur()?toHome(x.a,x.c):x.a;
+  out.push({x,ok,hit,i,s,pre:!inW,cat:bkCat(x,hit),amt:h==null?x.a:h,fx:h==null&&!!x.c&&x.c!==cur()});
+ }
+ return out.sort((a,b)=>a.x.d<b.x.d?-1:a.x.d>b.x.d?1:b.amt-a.amt);
+}
+// keep only what could belong to a trip, so the browser's storage stays small
+function bkKeep(x){
+ if(!(x.a>0)||!x.d||bkSkipCat(x.cat))return false;
+ if(bkTravel(x)||/^BANK_FEES_FOREIGN/.test(x.cat||'')||(x.cc&&x.cc!==bkHome())||(x.c&&x.c!=='USD'&&x.c!==cur()))return true;
+ for(const t of S.trips)if(t.start&&x.d>=addD(t.start,-1)&&x.d<=addD(t.end||t.start,1))return true;
+ const w=bkToks((x.n||'')+' '+(x.raw||''));if(!w.length)return false;
+ for(const t of S.trips)if(bkHit(x,bkCands(t)))return true;
+ return false;
+}
+function bkPrune(){const B=bkGet();for(const[id,x]of Object.entries(B.tx))if(!bkKeep(x))delete B.tx[id]}
+function bkNorm(x,src){
+ if(!x||typeof x.id!=='string'||!x.id||x.id.length>100)return null;const d=typeof x.d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)?x.d:'',a=+x.a;if(!d||!isFinite(a))return null;
+ const o={id:x.id,d,a:Math.round(a*100)/100,n:str(x.n||x.raw||'Purchase',120),src};
+ if(x.raw&&x.raw!==x.n)o.raw=str(x.raw,120);if(/^[A-Z]{3}$/.test(x.c||''))o.c=x.c;if(typeof x.cat==='string'&&x.cat)o.cat=str(x.cat,60);
+ if(x.city)o.city=str(x.city,60);if(x.reg)o.reg=str(x.reg,40);if(/^[A-Z]{2}$/.test(x.cc||''))o.cc=x.cc;
+ if(isFinite(+x.lat)&&isFinite(+x.lon)&&x.lat!=null&&x.lon!=null){o.lat=+x.lat;o.lon=+x.lon}
+ if(typeof x.acct==='string'&&x.acct)o.acct=str(x.acct,100);if(x.web)o.web=str(x.web,80);if(/^[A-Z]{2}$/.test(x.k2||''))o.k2=x.k2;if(/^(online|in store|other)$/.test(x.ch||''))o.ch=x.ch;if(x.p)o.p=1;return o;
+}
+/* Plaid Link: the bank sign-in runs in Plaid's own window, loaded from Plaid only when you connect */
+const PLAID_JS='https://cdn.plaid.com/link/v2/stable/link-initialize.js';let PLP=null;
+const plLoad=()=>window.Plaid?Promise.resolve():PLP||(PLP=new Promise((res,rej)=>{const s=document.createElement('script');s.src=PLAID_JS;s.async=true;s.onload=()=>window.Plaid?res():rej(new Error('Plaid\u2019s sign-in window didn\u2019t load.'));s.onerror=()=>{PLP=null;s.remove();rej(new Error('Couldn\u2019t load Plaid\u2019s sign-in window. Check your connection.'))};document.head.appendChild(s)}));
+async function bkConnect(itemId){
+ const B=bkGet(),it=itemId?B.items.find(z=>z.id===itemId):null;if(BKUI.busy)return;BKUI.busy=true;bkPaint();
+ try{const r=await svc('b/link',it?{tok:it.tok}:{});if(!r.lt)throw new Error('Plaid didn\u2019t answer. Try again.');await plLoad();
+  try{sessionStorage.setItem('ts:pl',JSON.stringify({lt:r.lt,it:itemId||'',tr:(curTrip()||{}).id||''}))}catch(e){}
+  bkLink(r.lt,itemId||'',null)}
+ catch(e){toast(e.message)}finally{BKUI.busy=false;bkPaint()}
+}
+function bkLink(lt,itemId,redir){
+ const done=()=>{try{sessionStorage.removeItem('ts:pl')}catch(e){}};
+ window.Plaid.create({token:lt,...(redir?{receivedRedirectUri:redir}:{}),
+  onSuccess:(pt,meta)=>{done();bkLinked(pt,meta,itemId)},
+  onExit:err=>{done();if(err)toast(str(err.display_message||'The bank sign-in closed before it finished.',200))}}).open();
+}
+async function bkLinked(pt,meta,itemId){
+ const B=bkGet();BKUI.busy=true;bkPaint();
+ try{
+  if(itemId){const it=B.items.find(z=>z.id===itemId);if(it){delete it.err;bkSave()}}
+  else{const r=await svc('b/exchange',{pt:String(pt||'')});if(!r.tok||!r.item)throw new Error('Plaid didn\u2019t finish connecting. Try again.');
+   const inst=str(meta&&meta.institution&&meta.institution.name||'Your bank',60),ex=B.items.find(z=>z.id===r.item);
+   if(ex){ex.tok=r.tok;delete ex.err}else B.items.push({id:str(r.item,100),inst,tok:r.tok,cur:'',at:0});bkSave()}
+  BKUI.busy=false;toast('Connected. Getting your transactions\u2026');await bkSync(itemId?[itemId]:null);
+ }catch(e){toast(e.message)}finally{BKUI.busy=false;bkPaint()}
+}
+async function bkSync(ids,full){
+ const B=bkGet();if(BKUI.sync)return;BKUI.sync=true;bkPaint();let fresh=0,wait=false,bad=0;
+ try{
+  for(const it of B.items){if(ids&&!ids.includes(it.id))continue;if(full)it.cur='';
+   for(let k=0;k<60;k++){let r;
+    try{r=await svc('b/sync',{tok:it.tok,cur:it.cur||''})}
+    catch(e){if(e.status===409){it.err='relink';bad++;break}if(e.status===410){it.err='gone';bad++;break}if(e.status===425){wait=true;break}throw e}
+    for(const a of Array.isArray(r.acc)?r.acc:[])if(a&&typeof a.id==='string')B.acc[a.id]={n:str(a.n||'Account',80),ty:str(a.ty||'',30),item:it.id};
+    for(const id of Array.isArray(r.rem)?r.rem:[])delete B.tx[id];
+    for(const x of Array.isArray(r.add)?r.add:[]){const v=bkNorm(x,'pl');if(!v)continue;
+     // a pending charge that posted comes back with a new id: keep it tied to what you already added or skipped
+     if(typeof x.pt==='string'&&x.pt&&x.pt!==v.id){delete B.tx[x.pt];for(const tr of S.trips){let ch=false;for(const e of tr.expenses)if(e.tx===x.pt){e.tx=v.id;ch=true}if(tr.txSkip&&tr.txSkip.includes(x.pt)){tr.txSkip=tr.txSkip.map(z=>z===x.pt?v.id:z);ch=true}if(ch)saveTrip(tr)}}
+     else if(!B.tx[v.id])fresh++;B.tx[v.id]=v}
+    if(typeof r.cur==='string')it.cur=r.cur;if(r.st==='NOT_READY')wait=true;if(!r.more)break}
+   if(!it.err)it.at=Date.now()}
+  bkPrune();bkSave();
+  toast(bad?'A bank wants you to sign in again. Use Sign in again next to it.':wait?'Your bank is still sending older transactions. Sync again in a few minutes.':fresh?`Got ${plural(fresh,'new transaction')}.`:'Your cards are up to date.');
+ }catch(e){toast(e.message)}finally{BKUI.sync=false;bkSave();const a=document.activeElement;if(a&&(a.id==='bk-sync'||a.id==='bk-conn'))FOCUS=a.id;render()}
+}
+async function bkRemove(itemId){
+ const B=bkGet(),it=B.items.find(z=>z.id===itemId);if(!it)return;
+ try{await svc('b/remove',{tok:it.tok})}catch(e){if(e.status&&e.status!==410){toast(e.message);return}}
+ B.items=B.items.filter(z=>z!==it);for(const[k,a]of Object.entries(B.acc))if(a.item===itemId){delete B.acc[k];for(const[id,x]of Object.entries(B.tx))if(x.acct===k)delete B.tx[id]}
+ bkSave();render();toast(`Removed ${it.inst}. Spending you already added stays.`);
+}
+// a bank that signs in on its own site, on a phone, comes back here to finish
+(function(){try{const q=new URLSearchParams(location.search);if(!q.get('oauth_state_id'))return;const s=JSON.parse(sessionStorage.getItem('ts:pl')||'null');if(!s||!s.lt)return;
+ const redir=location.href;history.replaceState(null,'',location.pathname+(/^[\w-]+$/.test(s.tr||'')?'#trip-'+s.tr:''));
+ plLoad().then(()=>bkLink(s.lt,s.it||'',redir)).catch(e=>toast(e.message))}catch(e){}})();
+
+/* statement files (CSV): read in this browser, never uploaded */
+function csvRows(s){
+ const L=s.slice(0,4000).split(/\r?\n/).find(l=>l.trim())||'',dl=[',',';','\t'].sort((a,b)=>L.split(b).length-L.split(a).length)[0],R=[];let row=[],f='',q=false;
+ for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c==='"'){if(s[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===dl){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&s[i+1]==='\n')i++;row.push(f);R.push(row);row=[];f=''}else f+=c}
+ if(f||row.length){row.push(f);R.push(row)}return R.filter(r=>r.some(v=>v.trim()));
+}
+const BKMON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function csvDate(v){
+ v=String(v||'').trim();let m,y,mo,d;
+ if((m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)))[y,mo,d]=[+m[1],+m[2],+m[3]];
+ else if((m=v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/))){y=+m[3];if(y<100)y+=2000;const a=+m[1],b=+m[2];if(a>12){d=a;mo=b}else{mo=a;d=b}}
+ else if((m=v.match(/^([a-z]{3})[a-z]*\.? (\d{1,2}),? (\d{4})$/i)))[mo,d,y]=[BKMON[m[1].toLowerCase()],+m[2],+m[3]];
+ else if((m=v.match(/^(\d{1,2}) ([a-z]{3})[a-z]* (\d{4})$/i)))[d,mo,y]=[+m[1],BKMON[m[2].toLowerCase()],+m[3]];
+ if(!y||!mo||!d||mo>12||d>31)return'';return`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}
+const csvNum=v=>{let s=String(v||'').trim();if(!s)return null;const neg=/^\(.*\)$/.test(s)||/^-/.test(s)||/-$/.test(s);s=s.replace(/[^\d.,]/g,'');if(/,\d{2}$/.test(s)&&!/\.\d/.test(s))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'');const n=parseFloat(s);return isFinite(n)?(neg?-n:n):null};
+const CNAME={};COUNTRIES.forEach(c=>{CNAME[fold(c.name)]=c.cc});CNAME['united states of america']='US';CNAME['usa']='US';CNAME['uk']='GB';CNAME['united kingdom']='GB';
+function csvWhere(desc){
+ const p=String(desc).trim().split(/\s{2,}/),last=(p[p.length-1]||'').trim(),m=last.match(/(?:^|\s)([A-Z]{2})$/);let cc='',city='',n=p[0]||desc;
+ let k2='';if(m){cc=SBY[m[1]]?'US':CBY[m[1]]?m[1]:'';if(SBY[m[1]]&&CBY[m[1]])k2=m[1];if(cc){const rest=last.slice(0,last.length-2).trim();city=p.length>1?rest||(p.length>2?p[p.length-2]:''):'';if(p.length===1)n=desc.slice(0,desc.length-2).trim()}}
+ return{n:n.replace(/\s+/g,' ').trim(),cc,k2,city:city.replace(/\s+/g,' ').trim()};
+}
+const bkTitle=s=>/[a-z]/.test(s)?s:String(s).toLowerCase().replace(/(^|[\s\-\/&(.,'*])([a-z])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Of|The|And|At|In|De|Del|La|El)\b(?!$)/g,w=>w.toLowerCase()).replace(/^./,c=>c.toUpperCase());
+const bkFname=f=>String(f||'').replace(/\.[a-z0-9]+$/i,'').replace(/\d{3,}/g,' ').replace(/[_\-.]+/g,' ').replace(/\s+/g,' ').trim().slice(0,60)||'Statement';
+const bkHash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)};
+function csvTx(text,fname){
+ fname=bkFname(fname);const R=csvRows(text);let hi=R.findIndex(r=>r.length>=3&&r.some(v=>/date/i.test(v))&&r.some(v=>/amount|debit|credit/i.test(v)));if(hi<0)throw new Error('That file has no Date and Amount columns. Download a CSV statement from your bank or card site.');
+ const H=R[hi].map(h=>fold(h).trim()),col=(re,no)=>H.findIndex(h=>re.test(h)&&!(no&&no.test(h)));
+ const ci={d:col(/^(transaction |trans\.? )?date$|^date of transaction|^trans(action)? date/),pd:col(/post(ing|ed)? date/),n:col(/description|merchant|payee|^name$|details|memo/,/category|type|extended/),a:col(/^(transaction )?amount/),dr:col(/debit|withdrawal|charge/),cr:col(/credit|deposit|payment/,/card/),cat:col(/category/),city:col(/city/),cc:col(/^country/),cur:col(/currency/)};
+ if(ci.d<0)ci.d=ci.pd;if(ci.d<0||ci.n<0||(ci.a<0&&ci.dr<0))throw new Error('Couldn\u2019t find the date, description and amount columns in that file.');
+ const rows=R.slice(hi+1).filter(r=>r.length>=Math.min(H.length,3));let neg=0,pos=0;
+ if(ci.a>=0)for(const r of rows){const v=csvNum(r[ci.a]);if(v<0)neg++;else if(v>0)pos++}
+ const flip=ci.a>=0&&neg>pos,acct='csv:'+bkHash(fname),seen={},out=[];
+ for(const r of rows){const d=csvDate(r[ci.d]);if(!d)continue;let a=ci.a>=0?csvNum(r[ci.a]):(csvNum(r[ci.dr])||0)-(Math.abs(csvNum(r[ci.cr])||0));if(a==null)continue;if(flip)a=-a;
+  const desc=str(r[ci.n],160),w=csvWhere(desc),cc0=ci.cc>=0?CNAME[fold(r[ci.cc]).trim()]||(/^[A-Z]{2}$/.test(String(r[ci.cc]).trim())?String(r[ci.cc]).trim():''):'';
+  const key=d+'|'+desc+'|'+a;seen[key]=(seen[key]||0)+1;
+  out.push({id:'c'+bkHash(key+'|'+seen[key]),d,a,n:bkTitle(w.n||desc),raw:desc,cat:ci.cat>=0&&r[ci.cat]?'CSV:'+str(r[ci.cat],50):'',city:bkTitle(ci.city>=0?str(r[ci.city],60).replace(/,?\s+[A-Z]{2}$/,''):w.city),cc:cc0||w.cc,k2:cc0?'':w.k2,c:ci.cur>=0&&/^[A-Z]{3}$/.test(String(r[ci.cur]).trim())?String(r[ci.cur]).trim():'',acct})}
+ return{out,acct};
+}
+async function bkFile(inp){
+ const f=inp.files&&inp.files[0];inp.value='';if(!f)return;
+ if(f.size>6e6){toast('That file is too big. Download one statement period at a time.');return}
+ try{const{out,acct}=csvTx(await f.text(),f.name),B=bkGet(),nm=bkFname(f.name);let n=0;
+  B.acc[acct]={n:nm,ty:'statement',item:''};for(const x of out){const v=bkNorm(x,'csv');if(v&&bkKeep(v)){B.tx[v.id]=v;n++}}
+  B.files=[...B.files.filter(z=>z.acct!==acct),{acct,n:nm,at:Date.now(),k:n}].slice(-20);bkSave();
+  const t=curTrip(),m=t?bkMatch(t).length:0;render();toast(`Read ${plural(out.length,'line')} from ${nm}. ${m?plural(m,'purchase')+' could be this trip.':'None look like this trip.'}`);
+ }catch(e){toast(e.message||'Couldn\u2019t read that file.')}
+}
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='bk-file')bkFile(e.target)});
+
+/* the Card spending card on the Money tab */
+function bkNext(el){const r=el.closest('.bkr'),all=[...document.querySelectorAll('#bk-card .bkr')],i=all.indexOf(r),nx=r?all[i+1]||all[i-1]:null;FOCUS=nx?'bka-'+nx.dataset.tx:'bk-h'}
+const bkAgo=ms=>{const m=Math.round((Date.now()-ms)/6e4);return!ms?'not synced yet':m<1?'synced just now':m<60?`synced ${m} min ago`:m<1440?`synced ${Math.round(m/60)} hr ago`:`synced ${fmt(ymd(new Date(ms)),{month:'short',day:'numeric'})}`};
+function bkLbl(t,x){let n=String(x.n||'Card purchase');const f=fold(n);for(const s of t.stops.concat(x.city?[{name:x.city}]:[])){const c=fold(s.name);if(c.length>=4&&f.length>c.length+3&&(f.endsWith(' '+c)||f.endsWith(', '+c))){n=n.slice(0,n.length-c.length).replace(/[\s,]+$/,'');break}}return n}
+function bkRow(t,m){
+ const x=m.x,B=bkGet(),ac=x.acct&&B.acc[x.acct],wh=[x.city,x.cc&&x.cc!==bkHome()?(CBY[x.cc]||{}).name||x.cc:x.reg].filter(Boolean).join(', '),
+  dl=m.pre?'Before you go':m.i>=0?dayLbl(t,m.i)+(m.s?' \u00b7 '+m.s.name:''):'Around the trip',cat=BKUI.cat[x.id]||m.cat;
+ const why=m.hit?`Matches <b>${esc(m.hit.name)}</b>`:m.ok==='maybe'?'Not sure it was this trip':'Not in your plan';
+ return`<div class="bkr${m.ok==='maybe'?' mb':''}" data-tx="${esc(x.id)}"><span class="bkd"><b>${esc(fmt(x.d,{month:'short',day:'numeric'}))}</b><small>${esc(dl)}</small></span><div class="bkm"><b>${esc(bkLbl(t,x))}</b><span class="fnt">${[wh?esc(wh):'',ac?esc(ac.n):'',why].filter(Boolean).join(' \u00b7 ')}${x.p?' \u00b7 Pending':''}</span></div>
+ <select class="inl bkc" data-bkc="${esc(x.id)}" aria-label="Category for ${esc(x.n)}">${opts(CATS,cat)}</select><span class="num bka" title="${m.fx?'No exchange rate yet, shown in '+esc(x.c):''}">${m.fx?esc(lmoney(x.a,x.c)):money(m.amt)}</span><span class="bkx"><button type="button" class="btn sm" id="bka-${esc(x.id)}" data-a="bkadd" data-v="${esc(x.id)}" aria-label="Add ${esc(x.n)} to spending">Add</button><button type="button" class="ib" data-a="bkno" data-v="${esc(x.id)}" aria-label="${esc(x.n)} wasn\u2019t this trip" title="Not this trip">\u00d7</button></span></div>`;
+}
+function bankCard(t){
+ svcBoot();const B=bkGet(),on=svcOn('bank'),M=t.start?bkMatch(t):[],sure=M.filter(m=>m.ok==='sure'),inP=M.filter(m=>m.hit),ex=M.filter(m=>!m.hit);
+ const E=t.expenses.filter(e=>e.tx),eS=E.reduce((a,e)=>a+(+e.amount||0),0),eP=E.filter(e=>e.pl).reduce((a,e)=>a+(+e.amount||0),0);
+ if(on&&B.items.length&&!BKUI.auto&&!BKUI.sync&&B.items.some(i=>!i.err&&Date.now()-(i.at||0)>6*36e5)){BKUI.auto=true;setTimeout(()=>bkSync(),400)}
+ const head=E.length?`${money(eS)} from your cards is in spending: ${money(eP)} for things in your plan, ${money(eS-eP)} extra.`:t.start?'Card purchases from your trip dates show up here, matched to the day, the stop and your plan.':'Add the trip\u2019s dates and card purchases from those days show up here.';
+ const conn=B.items.map(i=>`<li><span><b>${esc(i.inst)}</b> <span class="fnt">${i.err==='relink'?'needs you to sign in again':i.err==='gone'?'stopped working':esc(bkAgo(i.at))}</span></span>${on?`<span class="bkl">${i.err==='relink'?`<button type="button" class="lnk" data-a="bkfix" data-v="${esc(i.id)}">Sign in again</button>`:''}<button type="button" class="lnk" data-a="bkrm" data-v="${esc(i.id)}">Remove</button></span>`:''}</li>`).join('')+B.files.map(f=>`<li><span><b>${esc(f.n)}</b> <span class="fnt">statement \u00b7 ${plural(f.k,'purchase')} kept</span></span><span class="bkl"><button type="button" class="lnk" data-a="bkforget" data-v="${esc(f.acct)}">Forget</button></span></li>`).join('');
+ const sec=(h,L)=>L.length?`<h3 class="bkh">${h} <span class="fnt">${plural(L.length,'purchase')} \u00b7 ${money(L.reduce((a,m)=>a+m.amt,0))}</span></h3><div class="bkt">${L.map(m=>bkRow(t,m)).join('')}</div>`:'';
+ return`<section class="card bkc0" id="bk-card" aria-labelledby="bk-h"><div class="hd"><div><h2 id="bk-h" tabindex="-1">Card <em>spending</em></h2><p class="mut">${head}</p></div>
+ <div class="bkb">${on?`<button type="button" class="btn sm" id="bk-conn" data-a="bkconn"${BKUI.busy?' aria-disabled="true"':''}>${BKUI.busy?'Opening\u2026':'Connect a bank or card'}</button>${B.items.length?`<button type="button" class="btn sm gh" id="bk-sync" data-a="bksync"${BKUI.sync?' aria-disabled="true"':''}>${BKUI.sync?'Syncing\u2026':'Sync now'}</button>`:''}`:''}<button type="button" class="btn sm gh" data-a="bkcsv">Import a statement</button><input type="file" id="bk-file" accept=".csv,text/csv" hidden></div></div>
+ ${!on?`<p class="fnt bkn">${svcCfg()?'To pull purchases straight from your bank, add Plaid keys to your key server (step 6 of its setup guide), then click Save and check in <button type="button" class="lnk" data-a="svc">Services</button>.':'To pull purchases straight from your bank, set up your key server in <button type="button" class="lnk" data-a="svc">Services</button>.'} A CSV statement from your card\u2019s website works without it.</p>`:''}
+ ${conn?`<ul class="bkcl">${conn}</ul>`:''}
+ ${M.length?`${sure.length>1?`<div class="bka0"><button type="button" class="btn sm" data-a="bkadd" data-v="*">Add all ${sure.length} that clearly match</button><span class="fnt">Check the rest one by one.</span></div>`:''}${sec('In your plan',inP)}${sec('Extra, not in your plan',ex)}`:t.start&&(B.items.length||B.files.length)?'<p class="fnt">Nothing new from your cards for these dates.</p>':''}
+ <p class="fnt bkp">Card details stay in this browser and are never in backups. Bank sign-in happens in Plaid\u2019s own window; Tripsextant never sees your bank password or account numbers.</p></section>`;
+}
+function bkPaint(){const c=document.getElementById('bk-card'),t=curTrip();if(c&&t){const f=document.activeElement&&c.contains(document.activeElement)?document.activeElement.dataset.a:'';c.outerHTML=bankCard(t);if(f){const b=document.querySelector(`#bk-card [data-a="${f}"]`);if(b)b.focus()}}}
+const BKA={
+ bkconn:()=>bkConnect(''),bkfix:el=>bkConnect(el.dataset.v),bksync:()=>bkSync(null),
+ bkrm:el=>bkRemove(el.dataset.v),bkcsv:()=>{const i=$('#bk-file');if(i)i.click()},
+ bkforget:el=>{const B=bkGet(),a=el.dataset.v;for(const[id,x]of Object.entries(B.tx))if(x.acct===a)delete B.tx[id];delete B.acc[a];B.files=B.files.filter(f=>f.acct!==a);bkSave();render();toast('Forgot that statement. Spending you already added stays.')},
+ bkadd:el=>{const t=curTrip();if(!t)return;const L=bkMatch(t),v=el.dataset.v,pick=v==='*'?L.filter(m=>m.ok==='sure'):L.filter(m=>m.x.id===v);if(!pick.length)return;
+  const M=members(t),add=[];let nr=0;for(const m of pick){if(m.fx){nr++;continue}const e={id:uid(),label:str(bkLbl(t,m.x),120),cat:BKUI.cat[m.x.id]||m.cat,amount:Math.round(m.amt*100)/100,date:m.x.d,tx:m.x.id,src:m.x.src==='csv'?'statement':'card'};
+   if(m.hit){e.lk=m.hit.l+':'+m.hit.i;e.pl=1}if(M.length>1){e.by=ME;e.split=M.slice()}t.expenses.push(e);add.push(e.id)}
+  if(!add.length){toast('No exchange rate for that currency yet. Add it by hand in Expenses.');return}
+  if(v==='*')FOCUS='bk-h';else bkNext(el);saveTrip(t);render();toast(`Added ${plural(add.length,'purchase')} to spending${nr?`. ${nr} more need${nr===1?'s':''} an exchange rate`:''}`,()=>{t.expenses=t.expenses.filter(e=>!add.includes(e.id));saveTrip(t);render()})},
+ bkno:el=>{const t=curTrip();if(!t)return;const v=el.dataset.v;t.txSkip=[...(t.txSkip||[]).filter(x=>x!==v),v].slice(-3000);bkNext(el);saveTrip(t);render();toast('Moved out of this trip',()=>{t.txSkip=(t.txSkip||[]).filter(x=>x!==v);saveTrip(t);render()})}
+};
+document.addEventListener('change',e=>{const el=e.target;if(el&&el.dataset&&el.dataset.bkc)BKUI.cat[el.dataset.bkc]=el.value});
+
 /* ---------- legs: drive and walk times (FOSSGIS OSRM) ---------- */
 const ldist=k=>{if(MI){const m=k*.621;return m<10?m.toFixed(1)+' mi':Math.round(m)+' mi'}return k<1?Math.max(10,Math.round(k*100)*10)+' m':(k<10?k.toFixed(1):Math.round(k))+' km'};
 let LEGC=null,LEGT=null;
@@ -3724,7 +4159,7 @@ function addItem(inp){
  if(k==='tip'||k==='link'){const g=curGuide();if(!g)return;if(k==='tip')g.tips.push({id:uid(),text:str(v,300)});else{const u=/^https?:\/\//i.test(v)?v:'https://'+v;let host='';try{host=new URL(u).hostname.replace(/^www\./,'')}catch(e){}g.links.push({id:uid(),label:host,url:str(u,500)})}g.updated=Date.now();put('guides',g.id);FOCUS=inp.id;render();return}
  if(k==='friend'){const n=str(v,60);if(S.friends.some(f=>fold(f.name)===fold(n))){toast(`${n} is already on your list`);return}const f=normFriend({id:uid(),name:n,created:Date.now()});S.friends.push(f);put('friends',f.id);FOCUS=inp.id;render();return}
  const t=curTrip();if(!t)return;
- if(k==='itin'){const p=t.places.find(z=>z.kind!=='hotel'&&fold(z.name).trim()===fold(v));if(p){inp.value='';addThing(t,inp.dataset.date,p);FOCUS=inp.id;render();return}quickAdd(t,inp.dataset.date,v)}
+ if(k==='itin'){const ic=UI.icAdd&&UI.icAdd[inp.id]||'',n0=new Set(t.itinerary.map(x=>x.id));if(ic)delete UI.icAdd[inp.id];const p=t.places.find(z=>z.kind!=='hotel'&&fold(z.name).trim()===fold(v));if(p){inp.value='';if(ic)p.icon=ic;addThing(t,inp.dataset.date,p);FOCUS=inp.id;render();return}quickAdd(t,inp.dataset.date,v);if(ic)t.itinerary.forEach(x=>{if(!n0.has(x.id))x.icon=ic})}
  else if(k==='place'){const ks=inp.dataset.ksel&&document.getElementById(inp.dataset.ksel),kind=inp.dataset.kind||(ks&&ks.value)||'activity';if(ks)UI.tk=kind;const base={id:uid(),kind,name:v,note:'',done:false,...(inp.dataset.sid?{sid:inp.dataset.sid}:{})};if(/^https:\/\/(maps\.app\.goo\.gl|goo\.gl)\//i.test(v)&&svcCfg()){glAdd(t,inp,base,v);return}t.places.push(linkThing(v,base,t)||base)}
  else if(k==='clothes'){const nm=$('#add-cl').value.trim(),lk=normUrl($('#cl-url').value);if(!nm&&!lk){$('#add-cl').focus();return}if($('#cl-url').value.trim()&&!lk){toast('Paste a link that starts with https://');return}const pr=parseFloat($('#cl-pr').value),x={id:uid(),item:str(nm,90),url:lk,cat:$('#cl-cat').value,status:$('#cl-st').value,price:isFinite(pr)?pr:null,done:false};t.clothes.push(x);if(lk)setTimeout(()=>clPreview(t.id,x.id));FOCUS='add-cl'}
  else if(k==='pack')t.packing.push({id:uid(),item:v,cat:$('#pk-cat').value,done:false});
@@ -3777,6 +4212,9 @@ const A={
  ...TKA,
  ...SVA,
  ...GDA,
+ ...PIA,
+ ...SKA,
+ ...BKA,
  newtrip:()=>openTrip(null),
  edit:()=>{const t=curTrip();t&&openTrip(t)},
  close:()=>$('#dlg').close(),
@@ -3886,7 +4324,7 @@ function bind(el){
  if(d.g!=null||d.gl!=null){const g=curGuide();if(!g)return;if(d.g!=null)g[d.g]=v;else{const it=g[d.gl].find(x=>x.id===d.i);if(!it)return;it[d.k]=v}g.updated=Date.now();put('guides',g.id);return}
  const t=curTrip();if(!t)return;
  if(d.dt!=null){const o={...(t.dtitle||{})},x=str(v,80).trim();if(x)o[d.dt]=x;else delete o[d.dt];t.dtitle=o;saveTrip(t);return}
- if(d.l!=null){const it=t[d.l].find(x=>x.id===d.i);if(!it)return;if(d.l==='places'&&d.k==='dur'){const m=/^d(\d+)$/.exec(String(v||''));if(m){it.days=+m[1];it.dur=''}else{delete it.days;it.dur=v}saveTrip(t);return}it[d.k]=v;if(d.l==='itinerary'&&it.auto&&!['done','note','cost','bcat'].includes(d.k))it.pin=true;if(el.type==='checkbox'){const m=el.parentElement.querySelector('.m');if(m)m.classList.toggle('done',v&&d.k!=='ready')}saveTrip(t)}
+ if(d.l!=null){const it=t[d.l].find(x=>x.id===d.i);if(!it)return;if(d.l==='places'&&d.k==='dur'){const m=/^d(\d+)$/.exec(String(v||''));if(m){it.days=+m[1];it.dur=''}else{delete it.days;it.dur=v}saveTrip(t);return}it[d.k]=v;if(d.l==='itinerary'&&it.auto&&!['done','note','cost','bcat'].includes(d.k))it.pin=true;if(el.type==='checkbox'){const m=el.parentElement.querySelector('input.m,.m input');if(m)m.classList.toggle('done',v&&d.k!=='ready')}saveTrip(t)}
  else if(d.f!=null){t[d.f]=v;if(d.f==='start'&&v){const cv=x=>/^d\d+$/.test(x||'')?addD(v,+x.slice(1)-1):x;t.itinerary.forEach(x=>x.date=cv(x.date));t.places.forEach(p=>{if(p.fday)p.fday=cv(p.fday)})}if(d.f==='start'&&v&&(!t.end||t.end<v))t.end=v;if(d.f==='end'&&v&&t.start&&v<t.start)t.start=v;saveTrip(t)}
  else if(d.bud!=null){t.budget[d.bud]=v||0;saveTrip(t)}
 }

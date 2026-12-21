@@ -1,0 +1,401 @@
+{
+  "name": "Tripsextant plan icons",
+  "fallback": "other",
+  "icons": [
+    {
+      "key": "flight",
+      "label": "Flight",
+      "category": "travel",
+      "file": "svg/flight.svg",
+      "png": "png/flight@2x.png",
+      "keywords": [
+        "flight",
+        "fly",
+        "plane",
+        "airport",
+        "airline",
+        "departure",
+        "arrival"
+      ]
+    },
+    {
+      "key": "drive",
+      "label": "Drive / private driver",
+      "category": "travel",
+      "file": "svg/drive.svg",
+      "png": "png/drive@2x.png",
+      "keywords": [
+        "drive",
+        "car",
+        "driver",
+        "taxi",
+        "uber",
+        "transfer",
+        "road trip",
+        "rental"
+      ]
+    },
+    {
+      "key": "walk",
+      "label": "Walk",
+      "category": "travel",
+      "file": "svg/walk.svg",
+      "png": "png/walk@2x.png",
+      "keywords": [
+        "walk",
+        "walking",
+        "on foot",
+        "stroll",
+        "tour on foot",
+        "explore"
+      ]
+    },
+    {
+      "key": "boat",
+      "label": "Boat / ferry",
+      "category": "travel",
+      "file": "svg/boat.svg",
+      "png": "png/boat@2x.png",
+      "keywords": [
+        "boat",
+        "ferry",
+        "felucca",
+        "cruise",
+        "sail",
+        "yacht",
+        "nile",
+        "water taxi"
+      ]
+    },
+    {
+      "key": "motorbike",
+      "label": "Motorbike / scooter",
+      "category": "travel",
+      "file": "svg/motorbike.svg",
+      "png": "png/motorbike@2x.png",
+      "keywords": [
+        "motorcycle",
+        "motorbike",
+        "scooter",
+        "moped",
+        "bike ride",
+        "atv",
+        "quad"
+      ]
+    },
+    {
+      "key": "train",
+      "label": "Train / metro",
+      "category": "travel",
+      "file": "svg/train.svg",
+      "png": "png/train@2x.png",
+      "keywords": [
+        "train",
+        "rail",
+        "metro",
+        "subway",
+        "sleeper train",
+        "tram",
+        "station"
+      ]
+    },
+    {
+      "key": "bus",
+      "label": "Bus / shuttle",
+      "category": "travel",
+      "file": "svg/bus.svg",
+      "png": "png/bus@2x.png",
+      "keywords": [
+        "bus",
+        "shuttle",
+        "coach",
+        "minivan",
+        "van",
+        "transfer bus",
+        "group transfer"
+      ]
+    },
+    {
+      "key": "balloon",
+      "label": "Hot air balloon",
+      "category": "activity",
+      "file": "svg/balloon.svg",
+      "png": "png/balloon@2x.png",
+      "keywords": [
+        "hot air balloon",
+        "balloon",
+        "balloon ride",
+        "sunrise flight"
+      ]
+    },
+    {
+      "key": "skydive",
+      "label": "Skydive / paraglide",
+      "category": "activity",
+      "file": "svg/skydive.svg",
+      "png": "png/skydive@2x.png",
+      "keywords": [
+        "skydive",
+        "skydiving",
+        "paraglide",
+        "parachute",
+        "tandem jump"
+      ]
+    },
+    {
+      "key": "horse",
+      "label": "Horse ride",
+      "category": "activity",
+      "file": "svg/horse.svg",
+      "png": "png/horse@2x.png",
+      "keywords": [
+        "horse",
+        "horseback",
+        "horse ride",
+        "riding",
+        "camel",
+        "camel ride",
+        "stable"
+      ]
+    },
+    {
+      "key": "hike",
+      "label": "Hike / viewpoint",
+      "category": "activity",
+      "file": "svg/hike.svg",
+      "png": "png/hike@2x.png",
+      "keywords": [
+        "hike",
+        "hiking",
+        "trek",
+        "mountain",
+        "viewpoint",
+        "climb",
+        "desert",
+        "safari",
+        "trail"
+      ]
+    },
+    {
+      "key": "hotel",
+      "label": "Hotel check in",
+      "category": "stay",
+      "file": "svg/hotel.svg",
+      "png": "png/hotel@2x.png",
+      "keywords": [
+        "hotel",
+        "check in",
+        "check-in",
+        "stay",
+        "resort",
+        "lodge",
+        "airbnb",
+        "hostel",
+        "camp"
+      ]
+    },
+    {
+      "key": "rest",
+      "label": "Back to hotel / rest",
+      "category": "stay",
+      "file": "svg/rest.svg",
+      "png": "png/rest@2x.png",
+      "keywords": [
+        "back to hotel",
+        "return to hotel",
+        "rest",
+        "sleep",
+        "overnight",
+        "night",
+        "free evening",
+        "check out",
+        "nap"
+      ]
+    },
+    {
+      "key": "luggage",
+      "label": "Luggage / transfer day",
+      "category": "stay",
+      "file": "svg/luggage.svg",
+      "png": "png/luggage@2x.png",
+      "keywords": [
+        "luggage",
+        "suitcase",
+        "pack",
+        "check out",
+        "checkout",
+        "travel day",
+        "bags"
+      ]
+    },
+    {
+      "key": "restaurant",
+      "label": "Restaurant / dinner",
+      "category": "food",
+      "file": "svg/restaurant.svg",
+      "png": "png/restaurant@2x.png",
+      "keywords": [
+        "restaurant",
+        "dinner",
+        "lunch",
+        "meal",
+        "food",
+        "eat",
+        "brunch",
+        "tasting menu"
+      ]
+    },
+    {
+      "key": "cafe",
+      "label": "Cafe / breakfast",
+      "category": "food",
+      "file": "svg/cafe.svg",
+      "png": "png/cafe@2x.png",
+      "keywords": [
+        "cafe",
+        "coffee",
+        "breakfast",
+        "tea",
+        "bakery",
+        "morning"
+      ]
+    },
+    {
+      "key": "nightlife",
+      "label": "Nightlife / drinks",
+      "category": "food",
+      "file": "svg/nightlife.svg",
+      "png": "png/nightlife@2x.png",
+      "keywords": [
+        "nightlife",
+        "bar",
+        "club",
+        "drinks",
+        "cocktail",
+        "rooftop",
+        "party",
+        "lounge"
+      ]
+    },
+    {
+      "key": "activity",
+      "label": "Activity / tickets",
+      "category": "activity",
+      "file": "svg/activity.svg",
+      "png": "png/activity@2x.png",
+      "keywords": [
+        "activity",
+        "tickets",
+        "tour",
+        "experience",
+        "event",
+        "show",
+        "entry",
+        "class",
+        "workshop"
+      ]
+    },
+    {
+      "key": "sightseeing",
+      "label": "Sightseeing / temple / museum",
+      "category": "activity",
+      "file": "svg/sightseeing.svg",
+      "png": "png/sightseeing@2x.png",
+      "keywords": [
+        "sightseeing",
+        "temple",
+        "museum",
+        "monument",
+        "landmark",
+        "ruins",
+        "pyramids",
+        "historic",
+        "gallery",
+        "palace",
+        "tomb"
+      ]
+    },
+    {
+      "key": "beach",
+      "label": "Beach / free time",
+      "category": "activity",
+      "file": "svg/beach.svg",
+      "png": "png/beach@2x.png",
+      "keywords": [
+        "beach",
+        "pool",
+        "swim",
+        "snorkel",
+        "dive",
+        "free time",
+        "chill",
+        "relax",
+        "red sea",
+        "lounge day"
+      ]
+    },
+    {
+      "key": "shopping",
+      "label": "Market / shopping",
+      "category": "activity",
+      "file": "svg/shopping.svg",
+      "png": "png/shopping@2x.png",
+      "keywords": [
+        "shopping",
+        "market",
+        "bazaar",
+        "souk",
+        "mall",
+        "boutique",
+        "souvenirs",
+        "khan el khalili"
+      ]
+    },
+    {
+      "key": "photo",
+      "label": "Photo spot",
+      "category": "activity",
+      "file": "svg/photo.svg",
+      "png": "png/photo@2x.png",
+      "keywords": [
+        "photo",
+        "photo spot",
+        "photography",
+        "sunset",
+        "sunrise",
+        "viewpoint",
+        "instagram",
+        "shoot"
+      ]
+    },
+    {
+      "key": "early",
+      "label": "Early start / alarm",
+      "category": "stay",
+      "file": "svg/early.svg",
+      "png": "png/early@2x.png",
+      "keywords": [
+        "early start",
+        "wake up",
+        "alarm",
+        "sunrise start",
+        "early",
+        "pickup"
+      ]
+    },
+    {
+      "key": "other",
+      "label": "Anything else",
+      "category": "other",
+      "file": "svg/other.svg",
+      "png": "png/other@2x.png",
+      "keywords": [
+        "other",
+        "misc",
+        "default",
+        "free",
+        "tbd"
+      ]
+    }
+  ]
+}
