@@ -10,7 +10,7 @@ free data sources. Each service lights up on its own when you add its key.
 | Service | What you get in Tripsextant | Cost |
 | --- | --- | --- |
 | Google Maps (Places) | Ratings, opening hours, phone, website and photos on Things to do | Finding a place: free. Details: 1,000 free a month, then $20 per 1,000. Photos: 1,000 free a month, then $7 per 1,000 |
-| Google map and directions | A Google map on the Plan tab, with walk and drive directions for each day | Map loads: 10,000 free a month, then $7 per 1,000. Directions: 10,000 free a month, then $5 per 1,000 |
+| Google map and directions | Google maps on the Dashboard, the Map page, each trip's Overview and the Plan tab, with walk and drive directions for each day | Map loads: 10,000 free a month, then $7 per 1,000. Directions: 10,000 free a month, then $5 per 1,000 |
 | Viator | Tours and tickets with "from" prices on activities | Free |
 | FlightAware AeroAPI | Live status, delays, gates and bag belts on flight tickets | First $5 of use a month is free (Personal plan, card needed) |
 | Plaid | Card and bank purchases on each trip's Money tab, matched to the day, the stop and your plan | Trial plan: free for up to 10 bank or card logins |
@@ -91,7 +91,10 @@ How Tripsextant uses Google, following Google's terms:
 
 - Ratings, hours and photos show only on the Things tab, never on the free map, and are not saved.
   Only Google's place ID is saved, so the same place is found again.
-- When the Google map is connected, it replaces the free map on the Plan tab. Pick a day to see
+- When the Google map is connected, it replaces the drawn maps on the Dashboard, the Map page and
+  each trip's Overview, and the free map on the Plan tab. Your visited countries and trip pins are
+  drawn on top of it. Each map is loaded once per visit and reused as you move around, so one visit
+  uses only a few of the 10,000 free map loads a month. On the Plan tab, pick a day to see
   walk and drive times for each leg. Tap a leg for step-by-step directions. Directions are fetched
   only for the day you pick, held in memory for that visit, and shown only on the Google map.
 - Live turn-by-turn GPS isn't built into the app. **Start GPS in Google Maps** opens the Google Maps

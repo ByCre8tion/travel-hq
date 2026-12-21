@@ -981,6 +981,22 @@ button.bt:active{transform:scale(.97)}
 .bkc0 #bk-h:focus{outline:none}
 .bkc0 #bk-h:focus-visible{outline:2px solid var(--sky);outline-offset:4px;border-radius:6px}
 .bkr .bkc{font-size:14px;width:100%;min-width:0}
+
+/* Google map on the Dashboard, Map page, trip Overview and Discover */
+.mapbox .gw{position:absolute;inset:0;background:#0b1622}
+.mapbox .gw .gm-style{font-family:var(--sans)}
+.gwl{position:absolute;left:0;top:0}
+.gwp{position:absolute;display:flex;align-items:center;gap:7px;transform:translate(-7.5px,-50%);color:#fff;font:500 13px/1 var(--sans);white-space:nowrap;text-decoration:none;cursor:default}
+a.gwp{cursor:pointer}
+.gwp i{position:relative;flex:none;width:11px;height:11px;border-radius:50%;background:#dcebff;border:2px solid #0b0c10;transition:transform .15s ease}
+.gwp i::after{content:'';position:absolute;inset:-9px;border-radius:50%}
+.gwp.up i{background:#0b0c10;border-color:#fff}
+.gwp.dream i,.gwp.rec i{background:var(--peach)}
+.gwp span{text-shadow:0 0 3px #0b0c10,0 0 3px #0b0c10,0 0 4px #0b0c10;pointer-events:none}
+a.gwp:hover i{transform:scale(1.25)}
+.gwp:focus-visible{outline:none}
+.gwp:focus-visible i{box-shadow:0 0 0 3px var(--sky)}
+@media (prefers-reduced-motion:reduce){.gwp i{transition:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1652,7 +1668,7 @@ function render(){
  const r=route();ST=S.ready?stats():null;
  $$('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+(r.name==='trip'?'trips':r.name==='guide'?'guides':r.name==='friend'?'friends':r.name))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  VIEW.innerHTML=!S.ready?vLoading():({home:vHome,trips:vTrips,map:vMap,calendar:vCal,places:vPlaces,guides:vGuides,guide:vGuide,friends:vFriends,friend:vFriend,discover:vDisc,trip:vTrip})[r.name](r.id);
- $$('[data-slot]',VIEW).forEach(el=>drawMap(el,SLOTS[+el.dataset.slot]));
+ $$('[data-slot]',VIEW).forEach(el=>mapSlot(el,SLOTS[+el.dataset.slot]));
  pmMount();
  if(FOCUS){const f=document.getElementById(FOCUS);FOCUS=null;if(f)f.focus()}
  autoPhotos();lpFill();skMount();
@@ -3091,7 +3107,7 @@ const svHint=()=>svcCfg()?'':`<p class="fnt svh">${ico('star',14)}Ratings, openi
 
 /* the Connect services sheet */
 function svOpen(){SV={msg:'',busy:false,st:SVS};const d=$('#dlg');d.setAttribute('aria-label','Connect services');svDraw();d.showModal();if(svcCfg()&&!SVS)svcStatus().then(st=>{if(SV&&!SV.busy&&st){SV.st=st;svDraw()}},()=>{});setTimeout(()=>{const x=$('#sv-u');if(x&&!x.value)x.focus()},40)}
-const SVL=[['google','Google Maps','Ratings, opening hours, phone and photos on Things to do'],['maps','Google map and directions','The Plan map, with walk and drive directions for each day'],['viator','Viator','Tours and tickets with \u201cfrom\u201d prices on activities'],['flights','FlightAware','Live status, delays and gates on flight tickets'],['bank','Bank and card feeds (Plaid)','Card purchases matched to each trip on the Money tab']];
+const SVL=[['google','Google Maps','Ratings, opening hours, phone and photos on Things to do'],['maps','Google map and directions','Your maps (Dashboard, Map, each trip), with walk and drive directions on the Plan tab'],['viator','Viator','Tours and tickets with \u201cfrom\u201d prices on activities'],['flights','FlightAware','Live status, delays and gates on flight tickets'],['bank','Bank and card feeds (Plaid)','Card purchases matched to each trip on the Money tab']];
 function svDraw(){
  const d=$('#dlg');if(!SV)return;const c=svcCfg(),st=SV.st;
  d.innerHTML=`<form class="dlg sv" id="sv-f" novalidate><div class="hd"><h2>Connect <em>services</em></h2><button type="button" class="ib" data-a="close" aria-label="Close">\u00d7</button></div>
@@ -3941,6 +3957,99 @@ const BKA={
  bkno:el=>{const t=curTrip();if(!t)return;const v=el.dataset.v;t.txSkip=[...(t.txSkip||[]).filter(x=>x!==v),v].slice(-3000);bkNext(el);saveTrip(t);render();toast('Moved out of this trip',()=>{t.txSkip=(t.txSkip||[]).filter(x=>x!==v);saveTrip(t);render()})}
 };
 document.addEventListener('change',e=>{const el=e.target;if(el&&el.dataset&&el.dataset.bkc)BKUI.cat[el.dataset.bkc]=el.value});
+
+/* ---------- Google map on the Dashboard, Map page, trip Overview and Discover ---------- */
+// Used only when the key server has a map key (the same one the Plan map uses). Otherwise, or if
+// Google turns the key down, the drawn map stays. Each map is kept and reused between screens,
+// because Google counts every new map as a map load.
+const GW={st:false,pool:new Map()};
+const GWV={world:{south:-56,west:-170,north:76,east:180},us:{south:24,west:-125,north:50,east:-66}};
+function mapSlot(host,o){
+ if(!o)return;
+ if(GM.fail||!svcCfg()){gwFree();return drawMap(host,o)}
+ if(!SVS){
+  if(GW.st)return drawMap(host,o);
+  if(!GW.wait){GW.wait=true;const go=()=>{if(GW.st)return;GW.st=true;needRender=true;soon()};
+   setTimeout(()=>{if(!SVS)go()},2500);svcStatus().catch(()=>{}).then(()=>{GW.wait=false;go()})}
+  return;
+ }
+ if(!SVS.maps)return drawMap(host,o);
+ if(!(window.google&&google.maps&&google.maps.Map&&google.maps.OverlayView&&google.maps.Data)){
+  gmLoad().then(()=>{if(host.isConnected)mapSlot(host,o)},e=>gmFail(e&&e.message?e.message:'The Google map couldn\u2019t load.'));
+  return;
+ }
+ try{gwMount(host,o)}catch(e){gwFree();host.innerHTML='';drawMap(host,o)}
+}
+function gwFree(){if(GW.pool.size){for(const w of GW.pool.values()){try{w.layer.setMap(null);if(w.route)w.route.setMap(null)}catch(e){}}GW.pool.clear()}}
+function gwMount(host,o){
+ const g=google.maps,key=o.label||'Map';let w=GW.pool.get(key);
+ if(!w){
+  const el=document.createElement('div');el.className='gw';el.setAttribute('role','region');
+  const map=new g.Map(el,{center:{lat:20,lng:10},zoom:2,minZoom:1,styles:GMSTY,backgroundColor:'#0b1622',disableDefaultUI:true,zoomControl:true,clickableIcons:false,keyboardShortcuts:true,gestureHandling:'cooperative',isFractionalZoomEnabled:true});
+  w={el,map,host:null,sig:'',vsig:'',layer:null,route:null};GW.pool.set(key,w);
+  map.data.setStyle(f=>gwStyle(f,map));
+  map.addListener('zoom_changed',()=>map.data.setStyle(f=>gwStyle(f,map)));
+  map.data.addListener('mousemove',e=>{if(w.host&&e.domEvent)tip(w.host,e.domEvent,e.feature.getProperty('n'))});
+  map.data.addListener('mouseout',()=>w.host&&tip(w.host));
+  w.layer=new(gwLayer())(map);
+ }
+ w.host=host;w.el.setAttribute('aria-label',o.label||'Map');host.innerHTML='';host.appendChild(w.el);
+ const P=(o.pts||[]).filter(p=>p.lat!=null&&p.lng!=null&&isFinite(+p.lat)&&isFinite(+p.lng));
+ const vsig=JSON.stringify([o.kind,!!o.fit,P.map(p=>[+p.lat,+p.lng])]);
+ const sig=JSON.stringify([vsig,o.shade||{},P.map(p=>[p.c||'',p.label||'',p.tip||'',p.href||'',!!p.lab]),!!o.route]);
+ if(sig!==w.sig){w.sig=sig;gwPaint(w,o,P)}
+ if(vsig!==w.vsig){w.vsig=vsig;gwFit(w,o,P)}
+}
+function gwStyle(f,map){
+ const z=map.getZoom()||2,far=z<6,k=f.getProperty('k');
+ if(k==='v')return{fillColor:'#3f7fd6',fillOpacity:far?.5:z<8?.22:0,strokeColor:'#5590e0',strokeOpacity:far?.7:0,strokeWeight:.8,clickable:far,zIndex:2};
+ return{fillColor:'#3f7fd6',fillOpacity:far?.14:z<8?.07:0,strokeColor:'#ffffff',strokeOpacity:far?.55:0,strokeWeight:1,clickable:far,zIndex:1};
+}
+function gwPaint(w,o,P){
+ const g=google.maps,m=w.map,us=o.kind==='us',sh=o.shade||{};
+ m.data.forEach(f=>m.data.remove(f));
+ const tok=w.sig;
+ if(Object.keys(sh).length&&window.topojson)geo().then(G=>{
+  if(w.sig!==tok)return;
+  const F=[];for(const f of us?G.uf:G.wf){const k=f.geometry&&sh[us?f.st:f.cc];if(k)F.push({type:'Feature',geometry:f.geometry,properties:{k,n:us?f.properties.name:(CBY[f.cc]?.name||f.properties.name)}})}
+  m.data.forEach(f=>m.data.remove(f));m.data.addGeoJson({type:'FeatureCollection',features:F});
+ }).catch(()=>{});
+ if(w.route){w.route.setMap(null);w.route=null}
+ if(o.route&&P.length>1)w.route=new g.Polyline({map:m,path:P.map(p=>({lat:+p.lat,lng:+p.lng})),geodesic:true,clickable:false,strokeOpacity:0,zIndex:3,icons:[{icon:{path:'M 0,-1 0,1',strokeColor:'#ffffff',strokeOpacity:.75,scale:2},offset:'0',repeat:'10px'}]});
+ w.layer.set(P,w);
+}
+function gwFit(w,o,P){
+ const g=google.maps,m=w.map,us=o.kind==='us';
+ if(o.fit&&P.length){
+  if(P.length===1){m.setCenter({lat:+P[0].lat,lng:+P[0].lng});m.setZoom(us?6:5.5);return}
+  const bb=new g.LatLngBounds();for(const p of P)bb.extend({lat:+p.lat,lng:+p.lng});
+  m.fitBounds(bb,{top:48,bottom:48,left:48,right:64});
+  const cap=o.label==='Map of recommendations'?(us?4.5:4):6.5;
+  g.event.addListenerOnce(m,'idle',()=>{if(m.getZoom()>cap)m.setZoom(cap)});
+  return;
+ }
+ m.fitBounds(GWV[us?'us':'world'],0);
+}
+// One overlay holds every pin, so a few hundred pins stay quick when you zoom.
+let GWL=null;
+function gwLayer(){
+ if(GWL)return GWL;const g=google.maps;
+ GWL=class extends g.OverlayView{
+  constructor(map){super();this.box=document.createElement('div');this.box.className='gwl';this.P=[];g.OverlayView.preventMapHitsAndGesturesFrom(this.box);this.setMap(map)}
+  set(P,w){
+   this.P=P;this.box.innerHTML=P.map((p,i)=>{const c=['past','now','up','dream','rec'].includes(p.c)?p.c:'past',lab=p.lab?`<span>${esc(p.label||'')}</span>`:'';
+    return p.href?`<a class="gwp ${c}" href="#${esc(p.href)}" data-i="${i}" aria-label="${esc(p.tip||p.label||'Open trip')}"><i></i>${lab}</a>`:`<span class="gwp ${c}" data-i="${i}" role="img" aria-label="${esc(p.tip||p.label||'Place')}"><i></i>${lab}</span>`}).join('');
+   this.els=[...this.box.children];
+   for(const el of this.els){const p=P[+el.dataset.i];el.addEventListener('mousemove',e=>{e.stopPropagation();if(w.host)tip(w.host,e,p.tip||p.label)});el.addEventListener('mouseleave',()=>w.host&&tip(w.host));el.addEventListener('click',()=>w.host&&tip(w.host))}
+   this.draw();
+  }
+  onAdd(){const p=this.getPanes();if(p)p.overlayMouseTarget.appendChild(this.box)}
+  draw(){const pr=this.getProjection();if(!pr||!this.els)return;
+   this.els.forEach((el,i)=>{const p=this.P[i],q=pr.fromLatLngToDivPixel(new g.LatLng(+p.lat,+p.lng));if(q){el.style.left=q.x+'px';el.style.top=q.y+'px'}})}
+  onRemove(){this.box.remove()}
+ };
+ return GWL;
+}
 
 /* ---------- legs: drive and walk times (FOSSGIS OSRM) ---------- */
 const ldist=k=>{if(MI){const m=k*.621;return m<10?m.toFixed(1)+' mi':Math.round(m)+' mi'}return k<1?Math.max(10,Math.round(k*100)*10)+' m':(k<10?k.toFixed(1):Math.round(k))+' km'};
