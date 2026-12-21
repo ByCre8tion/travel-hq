@@ -345,7 +345,11 @@ async function plaid(env, path, body) {
   if (code === 'INVALID_API_KEYS' || r.status === 401) throw fail(502, 'Plaid turned down the keys. Check PLAID_CLIENT_ID, PLAID_SECRET and PLAID_ENV.');
   if (r.status === 429 || /RATE_LIMIT/.test(code)) throw fail(429, 'Plaid says too many requests. Try again later.');
   if (code === 'PRODUCT_NOT_READY') throw fail(425, 'Your bank is still sending transactions. Try again in a minute.');
-  const msg = j && typeof j.display_message === 'string' && j.display_message ? text(j.display_message, 200) : 'Plaid did not answer. Try again later.';
+  // Pass on Plaid's own reason so a refusal can be fixed. It holds no keys or bank details.
+  const shown = /^[A-Z0-9_]{2,60}$/.test(code) ? code : '';
+  const why = j ? text(j.display_message, 100) || text(j.error_message, 100) : '';
+  const msg = shown ? `Plaid says: ${why || 'no reason given'} (${shown})`
+    : why ? `Plaid says: ${why}` : `Plaid did not answer (error ${r.status}). Try again later.`;
   throw fail(502, msg);
 }
 function txn(x) {
