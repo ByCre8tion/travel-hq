@@ -1,0 +1,148 @@
+# Tripsextant key server
+
+Tripsextant is a public website, so it can't hold API keys: anyone could copy them. This small
+Cloudflare Worker holds them instead. The app sends it a short request with your passcode, the
+Worker adds the right key, asks Google, Viator or FlightAware, and sends back only what the app needs.
+
+Everything here is optional. With no key server, Tripsextant works as before with the free map and
+free data sources. Each service lights up on its own when you add its key.
+
+| Service | What you get in Tripsextant | Cost |
+| --- | --- | --- |
+| Google Maps (Places) | Ratings, opening hours, phone, website and photos on Things to do | Finding a place: free. Details: 1,000 free a month, then $20 per 1,000. Photos: 1,000 free a month, then $7 per 1,000 |
+| Google map and directions | A Google map on the Plan tab, with walk and drive directions for each day | Map loads: 10,000 free a month, then $7 per 1,000. Directions: 10,000 free a month, then $5 per 1,000 |
+| Viator | Tours and tickets with "from" prices on activities | Free |
+| FlightAware AeroAPI | Live status, delays, gates and bag belts on flight tickets | First $5 of use a month is free (Personal plan, card needed) |
+| Cloudflare Workers | Runs this key server | Free plan: 100,000 requests a day |
+
+Google prices are from Google's price list in December 2026. Check
+[mapsplatform.google.com/pricing](https://mapsplatform.google.com/pricing/) for today's prices.
+Step 3 shows how to cap Google's daily use so a mistake can't run up a bill.
+
+You need to sign up for each service yourself. Claude can't create accounts or handle keys for you.
+
+---
+
+## 1. Create the Worker on Cloudflare (about 5 minutes)
+
+1. Sign up or sign in at [dash.cloudflare.com](https://dash.cloudflare.com). The free plan is enough.
+2. Open **Workers & Pages**, click **Create**, then **Create Worker** (start from "Hello World").
+3. Name it `tripsextant-keys` and click **Deploy**.
+4. Click **Edit code**. Delete everything in the editor, paste in all of [`worker.js`](worker.js) from
+   this folder, and click **Deploy**.
+5. Copy the Worker's address. It looks like `https://tripsextant-keys.YOUR-NAME.workers.dev`.
+6. Make a passcode: a long passphrase only you know, for example five random words.
+7. Go to the Worker's **Settings**, then **Variables and Secrets**, click **Add**, choose type
+   **Secret**, name it `APP_TOKEN` and paste the passcode. Click **Deploy**.
+
+If you use the command line instead: in this folder run `npx wrangler deploy`, then
+`npx wrangler secret put APP_TOKEN` (and the same for each key below).
+
+## 2. Connect Tripsextant
+
+1. Open Tripsextant and click **Services** at the bottom of the page (or **Connect services** on a
+   trip's Things tab).
+2. Paste the Worker address and your passcode, then click **Save and check**.
+3. The sheet lists each service as **Connected** or **No key yet**. Add keys in the steps below,
+   then click **Save and check** again.
+
+The address and passcode are saved only in that browser. They are never in backups. Do this once on
+each browser or device you use. **Disconnect** removes them.
+
+## 3. Google Maps
+
+1. Go to [console.cloud.google.com](https://console.cloud.google.com) and create a project, for
+   example "Tripsextant".
+2. Open **Billing** and link a billing account. Google asks for a card even for the free monthly use.
+3. Open **APIs & Services**, then **Library**, and turn on these three:
+   - **Places API (New)**
+   - **Routes API**
+   - **Maps JavaScript API**
+4. **Server key** (for places and directions). Go to **APIs & Services**, then **Credentials**, then
+   **Create credentials**, then **API key**. Edit the new key:
+   - Name: `Tripsextant server`
+   - Application restrictions: **None** (Cloudflare calls Google from changing addresses)
+   - API restrictions: **Restrict key**, and tick only **Places API (New)** and **Routes API**
+
+   Save, copy the key, and add it to the Worker as a **Secret** named `GOOGLE_KEY`.
+5. **Browser key** (for the map itself). Create a second API key and edit it:
+   - Name: `Tripsextant map`
+   - Application restrictions: **Websites**, and add `https://bycre8tion.github.io/*`
+   - API restrictions: **Restrict key**, and tick only **Maps JavaScript API**
+
+   Save, copy it, and add it to the Worker as a **Secret** named `MAPS_BROWSER_KEY`.
+   A map key has to reach the browser, so it isn't truly secret. The website lock in this step is
+   what protects it. Keeping it in the Worker keeps it out of the public code.
+6. **Cap the cost.** For each of the three APIs, open it under **APIs & Services**, go to
+   **Quotas & System Limits**, and set a lower daily limit. Suggested starting points for one person:
+   - Places API (New): 100 requests a day
+   - Routes API: 300 requests a day
+   - Maps JavaScript API: 300 map loads a day
+
+   Then go to **Billing**, then **Budgets & alerts**, and create a $1 budget with email alerts.
+7. Back in Tripsextant, open **Services** and click **Save and check**. **Google Maps** and
+   **Google map and directions** should both say **Connected**.
+
+How Tripsextant uses Google, following Google's terms:
+
+- Ratings, hours and photos show only on the Things tab, never on the free map, and are not saved.
+  Only Google's place ID is saved, so the same place is found again.
+- When the Google map is connected, it replaces the free map on the Plan tab. Pick a day to see
+  walk and drive times for each leg. Tap a leg for step-by-step directions. Directions are fetched
+  only for the day you pick, held in memory for that visit, and shown only on the Google map.
+- Live turn-by-turn GPS isn't built into the app. **Start GPS in Google Maps** opens the Google Maps
+  app, which navigates from where you are. Google's terms don't let other apps rebuild that part.
+- Drive times don't include live traffic (traffic would bill at a higher Google price).
+
+If the map key is turned down (wrong website, API not turned on, billing off), Tripsextant says so
+and shows the free map instead.
+
+## 4. Viator (tours with prices)
+
+1. Sign up as an affiliate partner at
+   [partnerresources.viator.com](https://partnerresources.viator.com) and verify your email.
+2. In the Viator partner account, open **Tools** and find your **Affiliate API key** (Basic access
+   is enough).
+3. Add it to the Worker as a **Secret** named `VIATOR_KEY`.
+
+Tour links come from Viator's API and may carry your affiliate code. To try Viator's test data first,
+add a plain variable `VIATOR_BASE` set to `https://api.sandbox.viator.com/partner`, and delete it
+when you switch to your live key.
+
+## 5. FlightAware (live flight status)
+
+1. Sign up for AeroAPI at [flightaware.com/aeroapi](https://www.flightaware.com/aeroapi/) and choose
+   the **Personal** plan. It needs a card. The first $5 of use each month is free.
+2. In the AeroAPI portal, create an API key.
+3. Add it to the Worker as a **Secret** named `AEROAPI_KEY`.
+
+Tripsextant checks a flight only while you look at its ticket, from 2 days before it leaves, and at
+most once every 10 minutes. The Worker also keeps each answer for 5 minutes.
+
+---
+
+## Keeping it safe
+
+- Keys live only as Worker secrets. Never paste them into Tripsextant, a note, or this repository.
+- The Worker answers only requests from `https://bycre8tion.github.io` that carry your passcode,
+  and allows each visitor 90 requests a minute.
+- If you think your passcode has leaked, change `APP_TOKEN` in Cloudflare and type the new one into
+  Tripsextant. The old one stops working at once.
+- Google's daily limits and budget alert from step 3 are the real cost cap.
+- To use the Worker from another address (for example while testing on your own computer), add a
+  plain variable `ALLOWED_ORIGINS` with every allowed address, separated by commas, including
+  `https://bycre8tion.github.io`.
+
+## What the Worker sends where
+
+- **Google Places:** a place's name and rough map location to find it, then its place ID for details
+  and photo names for photos. Short Google Maps links (maps.app.goo.gl) you paste are opened to read
+  the place's name and location; your keys are never sent with them.
+- **Google Routes:** the map coordinates (not names) of a day's stops, for walking and for driving.
+- **Google Maps JavaScript API:** only the browser key is handed to the app. The map then loads
+  straight from Google, which sees the map area you're looking at.
+- **Viator:** an activity's name and its city.
+- **FlightAware:** a flight number and date.
+
+The Worker keeps no log and stores nothing except a short cache: Viator results for 24 hours and
+flight status for 5 minutes, in Cloudflare's cache.

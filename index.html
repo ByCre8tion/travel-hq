@@ -779,6 +779,123 @@ button.bt:active{transform:scale(.97)}
 .rsx[open] summary{margin-bottom:8px}
 @media(max-width:640px){.tp-r b{font-size:28px}}
 @media(prefers-reduced-motion:reduce){.tkdrop,.card.tkdz{transition:none}}
+
+/* Phase 2: connect services, Google details, Viator tours, flight status, find a stay */
+.svh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.svh .lnk{margin-left:2px}
+.sv label,.sy label{display:grid;gap:6px}
+.svm{min-height:1.3em;margin:0;color:var(--mut);font-size:14px}
+.svl{list-style:none;margin:0;padding:0;display:grid;gap:2px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.svl li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;background:rgba(255,255,255,.03)}
+.svl li div{display:grid;gap:1px}
+.svl .fnt{font-size:13px}
+.svs{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--fnt);white-space:nowrap}
+.svs.on{color:var(--act)}
+.svf{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap}
+.svf .lnk{margin:0 auto 0 0}
+.svf .btn.gh+.lnk{margin-left:0}
+.gdr,.vtr{display:flex;align-items:center;padding:0 8px 0 6px;min-height:32px}
+.gbt,.vbt{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:13.5px;text-decoration:none;color:var(--sky)}
+.gbt:hover .gbl,.vbt:hover{text-decoration:underline;text-underline-offset:3px}
+.gpx{display:grid;gap:9px;margin:4px 6px 6px;padding:12px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--line2)}
+.gph{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.gph figure{margin:0;display:grid;gap:3px}
+.gph img,.gpl{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px;background:var(--p3);display:grid;place-items:center;font-size:12px;color:var(--fnt)}
+.gph figcaption{font-size:11.5px;color:var(--fnt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gph figcaption a{color:inherit}
+.gnm{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+.gnm b{font-weight:600}
+.grt{display:inline-flex;align-items:center;gap:3px;font:600 14px/1 var(--wide);font-stretch:112%;color:#ffd27a}
+.gln{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--mut)}
+.gop{color:var(--act);font-weight:600}
+.gcl{color:var(--peach);font-weight:600}
+.ghr summary{cursor:pointer;font-size:13.5px;color:var(--mut)}
+.ghr ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px;font-size:13.5px;color:var(--mut)}
+.ghr li.on{color:var(--ink);font-weight:600}
+.glk{display:flex;flex-wrap:wrap;gap:6px}
+.glk .btn{gap:6px}
+.gft{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gft .lnk{margin:0;font-size:13px;color:var(--mut)}
+.gattr{font:500 12px/1 Roboto,Arial,sans-serif;color:#c7c9cf;letter-spacing:.01em}
+.gfx{display:grid;gap:8px}
+.gfx label{display:grid;gap:5px;font-size:13.5px;color:var(--mut)}
+.gfx .btn{justify-self:start}
+.vtl{list-style:none;margin:4px 6px 0;padding:0;display:grid;gap:6px}
+.vtl li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.vtl img{width:52px;height:52px;border-radius:9px;object-fit:cover;background:var(--p3)}
+.vtl li:not(:has(img)){grid-template-columns:1fr auto}
+.vtx{display:grid;gap:2px}
+.vtx a{font-size:14px;line-height:1.35;color:var(--ink);text-decoration:none}
+.vtx a:hover{text-decoration:underline;text-underline-offset:3px}
+.vtx .fnt{font-size:12.5px}
+.vtp{display:grid;justify-items:end;gap:2px;text-align:right}
+.vtp b{font:650 16px/1 var(--wide);font-stretch:112%}
+.vtp small{font-size:11.5px;color:var(--fnt)}
+.vtp .btn{margin-top:4px;min-height:32px;padding:0 10px;font-size:12.5px}
+.vtn{margin:6px 6px 2px;font-size:12.5px}
+.flh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 0;font-size:13.5px}
+.flh .lnk{margin-left:0}
+.fls{display:grid;gap:4px;margin-top:10px;padding:11px 14px;border-radius:14px;font-size:14px;color:var(--mut);background:rgba(79,209,197,.07);border:1px solid rgba(79,209,197,.22)}
+.fls.warn{background:rgba(255,180,151,.08);border-color:rgba(255,180,151,.3)}
+.fls.bad{background:rgba(255,107,107,.09);border-color:rgba(255,107,107,.35)}
+.fls b{color:var(--ink);font-weight:600}
+.fls s{color:var(--fnt)}
+.flp{display:inline-flex;align-items:center;gap:6px;font:650 15px/1.2 var(--wide);font-stretch:112%;color:var(--act)}
+.fls.warn .flp{color:var(--peach)}
+.fls.bad .flp{color:#ff8a8a}
+.fls .fnt{font-size:12.5px}
+.fls .lnk{margin-left:6px;font-size:12.5px}
+.fsy{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line2)}
+.fsy .fnt{display:inline-flex;align-items:center;gap:6px}
+.syb{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:640px){.vtl li{grid-template-columns:auto 1fr}.vtl li:not(:has(img)){grid-template-columns:1fr}.vtp{grid-column:1/-1;grid-template-columns:auto auto 1fr;align-items:center;justify-items:start;text-align:left;gap:8px}.vtp .btn{margin:0;justify-self:end}}
+
+/* Google map and directions (Phase 2) */
+#pm.gm{background:#0b0c10}
+#pm.gm .gm-style{font-family:var(--sans)}
+.gmk{position:absolute;transform:translate(-50%,-50%)}
+.gmk.l{transform:translate(-6px,-50%)}
+.gmk.b{transform:translate(-50%,-100%)}
+.gpop{transform:translate(-50%,calc(-100% - 24px));z-index:10}
+.gpc{position:relative;width:max-content;max-width:min(280px,72vw);background:#15161a;color:var(--ink);border:1px solid var(--line2);border-radius:16px;padding:14px 34px 14px 14px;box-shadow:0 14px 36px rgba(0,0,0,.55);font:14px/1.4 var(--sans);white-space:normal;cursor:auto}
+.gpx{position:absolute;right:2px;top:2px;width:32px;height:32px;border:0;border-radius:10px;background:none;color:var(--mut);font-size:20px;line-height:1;cursor:pointer}
+.gpx:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.gdp{flex:0 1 auto;max-height:40%;overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--line);padding:12px 14px 4px}
+.gdh0{display:flex;align-items:center;gap:8px;margin:0 0 8px;color:var(--mut);font-size:14px;line-height:1.4}
+.gdh0 svg{flex:none;color:var(--fnt)}
+.gdh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.gdh h3{margin:0;font:600 15px/1.2 var(--sans)}
+.gdh .fnt{font-size:12.5px;text-align:right}
+.gdl,.gds{list-style:none;margin:0;padding:0}
+.gdi{margin-bottom:8px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02)}
+.gdi.on{border-color:var(--line2);background:rgba(255,255,255,.045)}
+.gdb{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:14px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.gdb:focus-visible{outline:2px solid var(--sky);outline-offset:-2px}
+.gdb>svg{grid-column:2;grid-row:1/3;color:var(--fnt);transition:transform .2s var(--ease)}
+.gdi.on .gdb>svg{transform:rotate(180deg)}
+.gdt{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.gdt b{font-weight:600}
+.gdm{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.gdm>span{display:inline-flex;align-items:center;gap:5px}
+.gdm .w.on{color:var(--act)}
+.gdm .d.on{color:var(--ink)}
+.gdx{padding:0 12px 12px}
+.gdseg{margin:2px 0 8px}
+.gdseg button{display:inline-flex;align-items:center;gap:6px}
+.gds li{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:start;padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+.gds li .fnt{font-size:12.5px;white-space:nowrap;padding-top:2px;font-variant-numeric:tabular-nums}
+.gdv{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:rgba(255,255,255,.07);color:var(--ink);font-style:normal}
+.gdw{display:flex;gap:7px;align-items:flex-start;margin:8px 0 0;color:#f5c26b;font-size:13px;line-height:1.4}
+.gdw svg{flex:none;margin-top:2px}
+.gde{margin:0 0 8px;color:#ff9b8f;font-size:13.5px}
+.gdx0{margin:4px 0 8px;font-size:13.5px}
+.gdgo{margin-top:10px}
+.gdgo .btn svg{width:15px;height:15px}
+.gdn{margin:8px 0 0;font-size:12.5px}
+.gdall{display:inline-block;margin:2px 0 10px;font-size:13.5px}
+@media (max-width:1099px){.gdp{max-height:none;overflow:visible}}
+@media (prefers-reduced-motion:reduce){.gdb>svg{transition:none}}
+.pmc{scroll-margin-top:calc(var(--hh,84px) + 70px)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -978,7 +1095,7 @@ const opts=(arr,sel)=>arr.map(o=>{const[v,l]=Array.isArray(o)?o:[o,o];return`<op
 
 /* ---------- shared pieces ---------- */
 const lastBk=()=>{let t=0;try{t=+localStorage.getItem(LSK+'lastBackup')||0}catch(e){}if(!t)return'Not backed up yet.';const n=Math.floor((Date.now()-t)/864e5);return'Last backup '+(n<1?'today':n<2?'yesterday':n+' days ago')+'.'};
-const note=()=>S.mode!=='local'?'':(S.trips.length||S.bucket.length)?`<p class="lnote">Saved automatically in this browser. ${lastBk()}<button type="button" class="lnk" data-a="backup">Back up</button><button type="button" class="lnk" data-a="restore">Restore</button></p>`:'<p class="lnote">Saved automatically in this browser.</p>';
+const note=()=>S.mode!=='local'?'':(S.trips.length||S.bucket.length)?`<p class="lnote">Saved automatically in this browser. ${lastBk()}<button type="button" class="lnk" data-a="backup">Back up</button><button type="button" class="lnk" data-a="restore">Restore</button><button type="button" class="lnk" data-a="svc">Services</button></p>`:'<p class="lnote">Saved automatically in this browser.</p>';
 const IMGI='<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.8" y="3" width="12.4" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="5.6" cy="6.6" r="1.2" fill="currentColor"/><path d="M2.5 12l3.8-3.6 2.6 2.4 2-1.8 2.6 2.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
 const hero=(cls,inner,style,bg)=>{
  const rt=S.ready?route():{name:''},R=rt.name==='trip'?{c:'trips',id:rt.id}:rt.name==='guide'?{c:'guides',id:rt.id}:{c:'banner',id:rt.name==='friend'?'friends':rt.name},ok=!!rt.name&&(R.c==='banner'||!!getRef(R));
@@ -1079,7 +1196,7 @@ function getReady(t){
  return`<section class="grh" id="ready" aria-labelledby="gr-h"><div class="hd"><h2 id="gr-h">Get <em>ready</em></h2><div class="seg" role="group" aria-label="Get ready lists">${B.map(([k,l,c,ic])=>`<button type="button" id="gr-${k}" data-a="gr" data-v="${k}" aria-pressed="${g===k}">${ico(ic,16)}${l}${c!==''?` <small>${esc(c)}</small>`:''}</button>`).join('')}</div></div></section>${TT[g](t)}`;
 }
 function thingsTab(t){
- wdSoon();
+ wdSoon();svcBoot();vtSoon();
  const v=UI.ts==='guides'?'guides':'todo',ng=S.guides.filter(g=>g.trip===t.id).length,W=t.places.filter(p=>p.kind!=='hotel'),sk=new Set(t.planSkip||[]),nI=W.filter(p=>sk.has(p.id)).length,nW=W.length-nI,can=t.autoplan!==false&&planDays(t).length&&nW;
  const side=v==='todo'&&W.length?`<span class="fnt tsc">${nW} wanted${nI?' \u00b7 '+plural(nI,'idea'):''}</span>${can?'<button type="button" class="btn sm" data-a="planthese">Plan these days</button>':''}`:'';
  return`<div class="tsg"><div class="seg" role="group" aria-label="Show"><button type="button" id="ts-todo" data-a="ts" data-v="todo" aria-pressed="${v==='todo'}">${ico('sparkle',16)}Things to do <small>${t.places.length}</small></button><button type="button" id="ts-guides" data-a="ts" data-v="guides" aria-pressed="${v==='guides'}">${ico('compass',16)}Guides${ng?` <small>${ng}</small>`:''}</button></div>${side}</div>${TT[v](t)}`;
@@ -1130,12 +1247,12 @@ const TT={
    const by=new Map(t.stops.map(x=>[x.id,[]])),none=[];for(const p of t.places){const x=stopOf(t,p);(x?by.get(x.id):none).push(p)}
    const grp=L=>PK.filter(([k])=>L.some(p=>p.kind===k)).map(([k,l])=>`<div class="tdk"><h3>${l} <span class="num">${L.filter(p=>p.kind===k).length}</span></h3><div class="pg">${L.filter(p=>p.kind===k).map(p=>pcard(t,p)).join('')}</div></div>`).join('');
    const ai=Object.keys(KN).map(k=>aiBtn('sug-'+k,'Suggest '+PK.find(x=>x[0]===k)[1].toLowerCase())).join('');
-   return`<section class="card glow"><div class="hd"><div><h2>Things to do, <em>by stop</em></h2><p class="mut">${t.places.length?`${plural(t.places.length,'thing')} across ${plural(t.stops.length,'stop')}. Add to a stop and it lands in that city\u2019s plan.`:'Add activities, restaurants and where you\u2019re staying to each stop.'}</p></div></div><div class="chips">${t.stops.map(x=>`<button type="button" class="tg" data-a="jump" data-v="td-${esc(x.id)}">${esc(x.name)} <small>${by.get(x.id).length}</small></button>`).join('')}${none.length?`<button type="button" class="tg" data-a="jump" data-v="td-none">Not sorted <small>${none.length}</small></button>`:''}</div>${ai?`<div class="chips">${ai}</div>`:''}${Object.keys(KN).map(k=>errP('sug-'+k)).join('')}</section>
-   ${t.stops.map((x,i)=>{const L=by.get(x.id);return`<section class="card tds" id="td-${esc(x.id)}"><div class="hd tdh"><div class="tdt"><span class="ph sth">${phImg(x,'')}</span><div><span class="fnt">Stop ${i+1}</span><h2>${esc(x.name)}</h2></div></div><span class="fnt">${L.length?[...PK.filter(([k])=>L.some(p=>p.kind===k)).map(([k,l])=>plural(L.filter(p=>p.kind===k).length,KSG[k],KPL[k]))].join(' \u00b7 '):'Nothing added yet'}</span></div>${grp(L)}
+   return`<section class="card glow"><div class="hd"><div><h2>Things to do, <em>by stop</em></h2><p class="mut">${t.places.length?`${plural(t.places.length,'thing')} across ${plural(t.stops.length,'stop')}. Add to a stop and it lands in that city\u2019s plan.`:'Add activities, restaurants and where you\u2019re staying to each stop.'}</p>${svHint()}</div></div><div class="chips">${t.stops.map(x=>`<button type="button" class="tg" data-a="jump" data-v="td-${esc(x.id)}">${esc(x.name)} <small>${by.get(x.id).length}</small></button>`).join('')}${none.length?`<button type="button" class="tg" data-a="jump" data-v="td-none">Not sorted <small>${none.length}</small></button>`:''}</div>${ai?`<div class="chips">${ai}</div>`:''}${Object.keys(KN).map(k=>errP('sug-'+k)).join('')}</section>
+   ${t.stops.map((x,i)=>{const L=by.get(x.id);return`<section class="card tds" id="td-${esc(x.id)}"><div class="hd tdh"><div class="tdt"><span class="ph sth">${phImg(x,'')}</span><div><span class="fnt">Stop ${i+1}</span><h2>${esc(x.name)}</h2></div></div><span class="fnt">${L.length?[...PK.filter(([k])=>L.some(p=>p.kind===k)).map(([k,l])=>plural(L.filter(p=>p.kind===k).length,KSG[k],KPL[k]))].join(' \u00b7 '):'Nothing added yet'}</span></div>${grp(L)}${L.some(p=>p.kind==='hotel')?'':stayCta(t,x)}
    <div class="addr tda"><input id="add-place-${esc(x.id)}" data-add="place" data-sid="${esc(x.id)}" data-ksel="kind-${esc(x.id)}" placeholder="Add something in ${esc(x.name)}" aria-label="Add something in ${esc(x.name)}"><select id="kind-${esc(x.id)}" aria-label="What it is">${opts(PK.map(([k])=>[k,KSG[k][0].toUpperCase()+KSG[k].slice(1)]),UI.tk||'activity')}</select><button type="button" class="btn gh sm" data-a="add" data-for="add-place-${esc(x.id)}">Add</button></div></section>`}).join('')}
    ${none.length?`<section class="card" id="td-none"><h2>Not sorted <em>yet</em></h2><p class="fnt">Pick a stop for each of these so they\u2019re planned in the right city.</p>${grp(none)}</section>`:''}`;
   }
-  return PK.map(([k,l])=>{const L=t.places.filter(p=>p.kind===k);return`<section class="card"><div class="hd"><h2>${l}${L.length?` <span class="num">${L.length}</span>`:''}</h2>${KN[k]?aiBtn('sug-'+k,'Suggest with Claude'):''}</div>${errP('sug-'+k)}${L.length?`<div class="pg">${L.map(p=>pcard(t,p)).join('')}</div>`:''}<div class="addr"><input id="add-place-${k}" data-add="place" data-kind="${k}" placeholder="${esc(PKH[k])}" aria-label="Add to ${esc(l)}"><button type="button" class="btn gh sm" data-a="add" data-for="add-place-${k}">Add</button></div></section>`}).join('');
+  return PK.map(([k,l])=>{const L=t.places.filter(p=>p.kind===k);return`<section class="card"><div class="hd"><h2>${l}${L.length?` <span class="num">${L.length}</span>`:''}</h2>${KN[k]?aiBtn('sug-'+k,'Suggest with Claude'):''}</div>${errP('sug-'+k)}${L.length?`<div class="pg">${L.map(p=>pcard(t,p)).join('')}</div>`:''}${k==='hotel'&&!L.length&&t.stops[0]?stayCta(t,t.stops[0]):''}<div class="addr"><input id="add-place-${k}" data-add="place" data-kind="${k}" placeholder="${esc(PKH[k])}" aria-label="Add to ${esc(l)}"><button type="button" class="btn gh sm" data-a="add" data-for="add-place-${k}">Add</button></div></section>`}).join('');
  },
  guides(t){
   const L=S.guides.filter(g=>g.trip===t.id||(g.lat!=null&&t.stops.some(x=>{const d=km(g,x);return d!=null&&d<=40})));
@@ -1145,7 +1262,7 @@ const TT={
  reservations(t){
   const L=t.reservations.slice().sort((a,b)=>((a.date||'9')+(a.time||''))<((b.date||'9')+(b.time||''))?-1:1),tot=L.reduce((a,r)=>a+(+r.cost||0),0);
   return`<section class="card glow tkdz"><div class="hd"><div><h2>Tickets &amp; <em>bookings</em></h2><p class="mut">${plural(L.length,'booking')}${tot?' · '+money(tot)+' total':''}</p></div><div class="tkacts"><button type="button" class="btn gh" data-a="addres">Add by hand</button><button type="button" class="btn" data-a="tkopen">${ico('upload-simple',16)}Import a ticket</button></div></div><p class="tkhint">Drop a Wallet pass, a PDF or a screenshot here, or paste a booking email. It\u2019s read in your browser and never uploaded.</p></section>
-  ${L.map(r=>`<section class="card rs"><div class="rsh"><select class="inl rk" data-l="reservations" data-i="${r.id}" data-k="kind" data-r aria-label="Type">${opts(RK,r.kind)}</select><input id="rs-${r.id}" class="inl big" data-l="reservations" data-i="${r.id}" data-k="title" value="${esc(r.title)}" placeholder="What\u2019s booked" aria-label="Reservation"><button type="button" class="ib" data-a="rm" data-l="reservations" data-i="${r.id}" aria-label="Delete reservation">×</button></div>${passView(t,r)}<div class="f4">${[['date','Date','date'],['time','Time','time'],['provider','Provider','text'],['conf','Confirmation','text']].map(([k,l,ty])=>`<label>${l}<input type="${ty}" data-l="reservations" data-i="${r.id}" data-k="${k}" value="${esc(r[k]??'')}"${ty==='text'?'':' data-r'}${ty==='number'?' inputmode="decimal" min="0"':''}></label>`).join('')}<div class="rcost"><span>Cost</span>${costChip(t,r,'reservations',r.title||'this booking')}</div></div>${rsMore(r)}<label>Notes<input data-l="reservations" data-i="${r.id}" data-k="notes" value="${esc(r.notes||'')}" placeholder="Address, check-in time, seat numbers"></label></section>`).join('')||'<section class="card"><p class="mut">Flights, stays, cars, tours and dinner bookings go here. Import a ticket to fill one in for you.</p></section>'}`;
+  ${L.map(r=>`<section class="card rs"><div class="rsh"><select class="inl rk" data-l="reservations" data-i="${r.id}" data-k="kind" data-r aria-label="Type">${opts(RK,r.kind)}</select><input id="rs-${r.id}" class="inl big" data-l="reservations" data-i="${r.id}" data-k="title" value="${esc(r.title)}" placeholder="What\u2019s booked" aria-label="Reservation"><button type="button" class="ib" data-a="rm" data-l="reservations" data-i="${r.id}" aria-label="Delete reservation">×</button></div>${passView(t,r)}${flRow(t,r)}<div class="f4">${[['date','Date','date'],['time','Time','time'],['provider','Provider','text'],['conf','Confirmation','text']].map(([k,l,ty])=>`<label>${l}<input type="${ty}" data-l="reservations" data-i="${r.id}" data-k="${k}" value="${esc(r[k]??'')}"${ty==='text'?'':' data-r'}${ty==='number'?' inputmode="decimal" min="0"':''}></label>`).join('')}<div class="rcost"><span>Cost</span>${costChip(t,r,'reservations',r.title||'this booking')}</div></div>${rsMore(r)}<label>Notes<input data-l="reservations" data-i="${r.id}" data-k="notes" value="${esc(r.notes||'')}" placeholder="Address, check-in time, seat numbers"></label></section>`).join('')||'<section class="card"><p class="mut">Flights, stays, cars, tours and dinner bookings go here. Import a ticket to fill one in for you.</p></section>'}`;
  },
  packing(t){
   const L=t.packing,d=L.filter(x=>x.done).length,cats=[...new Set([...PCATS,...L.map(x=>x.cat)])];
@@ -1204,7 +1321,7 @@ function pcard(t,p){
  const cst=`<div class="pcost">${costChip(t,p,'places',p.name)}<select class="inl" data-l="places" data-i="${p.id}" data-k="bcat" data-r aria-label="Budget category for ${esc(p.name)}">${opts(CATS,p.bcat||KCAT[p.kind]||'other')}</select></div>${p.kind==='restaurant'?lvlChips(p):''}`;
  const so=t.stops.length>1?stopOf(t,p):null,mv=t.stops.length>1?`<div class="pst"><select class="inl" data-l="places" data-i="${p.id}" data-k="sid" data-r aria-label="Stop for ${esc(p.name)}">${so?'':'<option value="" selected>Pick a stop</option>'}${opts(t.stops.map(x=>[x.id,'In '+x.name]),so?so.id:'')}</select></div>`:'';
  const wh=[p.where,st&&dk!=null?(dk>=1?dist(dk)+' from '+st.name:p.where?'':'In '+st.name):''].filter(Boolean).join(' \u00b7 ')||(p.lat!=null?'On the map':p.img===undefined?'Looking it up\u2026':'No map pin yet');
- return`<article class="pcd${p.done?' isdone':''}${sk&&p.kind!=='hotel'?' idea':''}"><button type="button" class="ph pci phb" data-a="phedit" ${refAttrs(r)} aria-label="Change photo for ${esc(p.name)}" title="Change photo">${phImg(p,p.name)}${p.img===undefined?'<span class="phl">Finding a photo\u2026</span>':''}<span class="phe" aria-hidden="true">${PEN}</span></button><div class="pcb"><div class="pct"><input type="checkbox" data-l="places" data-i="${p.id}" data-k="done" ${p.done?'checked':''} aria-label="Done: ${esc(p.name)}"><input class="inl pnm m${p.done?' done':''}" data-l="places" data-i="${p.id}" data-k="name" value="${esc(p.name)}" aria-label="Name">${p.kind==='hotel'?'':`<button type="button" class="hrt${HP===p.id?' pop':''}" id="hrt-${p.id}" data-a="want" data-i="${p.id}" aria-pressed="${!sk}" aria-label="Want ${esc(p.name)}" title="${sk?'An idea for now. Tap to plan it':'Wanted. Tap to keep it as an idea'}">${ico(sk?'heart':'f-heart',20)}</button>`}</div><div class="fnt pwh">${esc(wh)}</div>${p.kind==='restaurant'?mealChips(p):''}${mv}<input class="inl pno" data-l="places" data-i="${p.id}" data-k="note" value="${esc(p.note||'')}" placeholder="Note: best time, what to order, a link" aria-label="Note for ${esc(p.name)}">${cst}${ctl}${when?`<div class="pwn">${when}</div>`:''}${plkRow(t,p)}<div class="pcf">${credit(p)||'<span></span>'}<span class="sa"><button type="button" class="ib" data-a="newguide" data-s="place" data-pid="${p.id}" aria-label="Guide for ${esc(p.name)}" title="Guide"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 3.2c1.8-.6 3.6-.4 5.5.8v9c-1.9-1.2-3.7-1.4-5.5-.8zM13.5 3.2c-1.8-.6-3.6-.4-5.5.8v9c1.9-1.2 3.7-1.4 5.5-.8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></button><button type="button" class="ib" data-a="rm" data-l="places" data-i="${p.id}" aria-label="Remove ${esc(p.name)}">\u00d7</button></span></div></div></article>`;
+ return`<article class="pcd${p.done?' isdone':''}${sk&&p.kind!=='hotel'?' idea':''}"><button type="button" class="ph pci phb" data-a="phedit" ${refAttrs(r)} aria-label="Change photo for ${esc(p.name)}" title="Change photo">${phImg(p,p.name)}${p.img===undefined?'<span class="phl">Finding a photo\u2026</span>':''}<span class="phe" aria-hidden="true">${PEN}</span></button><div class="pcb"><div class="pct"><input type="checkbox" data-l="places" data-i="${p.id}" data-k="done" ${p.done?'checked':''} aria-label="Done: ${esc(p.name)}"><input class="inl pnm m${p.done?' done':''}" data-l="places" data-i="${p.id}" data-k="name" value="${esc(p.name)}" aria-label="Name">${p.kind==='hotel'?'':`<button type="button" class="hrt${HP===p.id?' pop':''}" id="hrt-${p.id}" data-a="want" data-i="${p.id}" aria-pressed="${!sk}" aria-label="Want ${esc(p.name)}" title="${sk?'An idea for now. Tap to plan it':'Wanted. Tap to keep it as an idea'}">${ico(sk?'heart':'f-heart',20)}</button>`}</div><div class="fnt pwh">${esc(wh)}</div>${p.kind==='restaurant'?mealChips(p):''}${mv}<input class="inl pno" data-l="places" data-i="${p.id}" data-k="note" value="${esc(p.note||'')}" placeholder="Note: best time, what to order, a link" aria-label="Note for ${esc(p.name)}">${cst}${ctl}${when?`<div class="pwn">${when}</div>`:''}${plkRow(t,p)}${gRow(t,p)}${vRow(t,p)}<div class="pcf">${credit(p)||'<span></span>'}<span class="sa"><button type="button" class="ib" data-a="newguide" data-s="place" data-pid="${p.id}" aria-label="Guide for ${esc(p.name)}" title="Guide"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 3.2c1.8-.6 3.6-.4 5.5.8v9c-1.9-1.2-3.7-1.4-5.5-.8zM13.5 3.2c-1.8-.6-3.6-.4-5.5.8v9c1.9-1.2 3.7-1.4 5.5-.8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></button><button type="button" class="ib" data-a="rm" data-l="places" data-i="${p.id}" aria-label="Remove ${esc(p.name)}">\u00d7</button></span></div></div></article>`;
 }
 const KI={transport:'\u2192',food:'\u2022',stay:'\u2302',activity:'\u2022',photo:'\u25ce',note:'\u270e'};
 function planRow(t,x){
@@ -2367,10 +2484,11 @@ function pmCard(t,D,ds){
  const pd=pmData(t),k=new Set(pd.pins.map(p=>p.kind==='restaurant'?'m-'+(p.meal||'x'):p.c)),idea=pd.pins.some(p=>!p.days.length&&p.kind!=='hotel');
  const LG=[['stay','Stay'],['act','Activity'],['evt','Event'],['m-b','Breakfast'],['m-l','Lunch'],['m-d','Dinner'],['m-n','Drinks'],['m-x','Restaurant'],['pho','Photo spot']].filter(([c])=>k.has(c));
  return`<section class="card pmc" aria-labelledby="pm-h"><h2 class="sr" id="pm-h">Trip map</h2><div class="pmh"><button type="button" class="ib" data-a="pmstep" data-v="-1" aria-label="Previous day">${ico('caret-left',18)}</button><select id="pm-day" aria-label="Show on the map">${[`<option value="-1"${UI.pday===-1?' selected':''}>Whole trip</option>`,...D.map((d,i)=>`<option value="${i}"${UI.pday===i?' selected':''}>${esc(dayLbl(t,i))}${(ds[i]||[]).length?' \u00b7 '+esc(ds[i].map(id=>stopName(t,id)).join(' to ')):''}</option>`)].join('')}</select><button type="button" class="ib" data-a="pmstep" data-v="1" aria-label="Next day">${ico('caret-right',18)}</button><button type="button" class="ib" data-a="pmfit" aria-label="Fit the map" title="Fit the map">${ico('corners-out',18)}</button></div>
- <div class="pmw"><p class="pmmsg" id="pm-msg">${PM.err?'The map couldn\u2019t load. Check your connection and open this tab again.':'Loading map\u2026'}</p><div id="pm-slot"></div></div>
+ <div class="pmw"><p class="pmmsg" id="pm-msg">${PM.err?'The map couldn\u2019t load. Check your connection and open this tab again.':'Loading map\u2026'}</p><div id="pm-slot"></div></div>${gdSlot()}
  <div class="pml">${LG.map(([c,l])=>`<span class="lg-${c}"><i aria-hidden="true"></i>${l}</span>`).join('')}${idea?'<span class="lg-idea"><i aria-hidden="true"></i>Not on a day yet</span>':''}</div></section>`;
 }
 function pmMount(){
+ if(gmTake())return;
  const slot=document.getElementById('pm-slot'),live=!!(PM.el&&PM.el.isConnected),t=(slot||live)&&curTrip();
  if(!t){if(PM.el&&PM.el.parentNode)PM.el.remove();if(pmIO)pmIO.disconnect();return}
  if(!PM.el){PM.el=document.createElement('div');PM.el.id='pm'}
@@ -2396,6 +2514,10 @@ function pmMount(){
  }else{PM.map.resize();if(PM.loaded)pmSync(t)}
  pmWatch();
 }
+function pmPinHtml(p){
+ const ml=p.kind==='restaurant'?(p.meal&&p.meal!=='n'?p.meal.toUpperCase():''):'',ic=p.kind==='restaurant'&&p.meal==='n'?'wine':p.ic;
+ return`<button type="button" class="pin ${p.kind==='restaurant'?'food m-'+(p.meal||'x'):p.c}${!p.days.length&&p.kind!=='hotel'?' idea':''}" aria-label="${esc(p.name)}, ${esc(p.lbl)}">${ml?`<span class="pl">${ml}</span>`:ico(p.kind==='hotel'?'f-house':ic,15)}<b hidden></b></button>`;
+}
 function pmClear(){for(const m of[...PM.mk,...PM.cmk,...PM.rl])m.remove();PM.mk=[];PM.cmk=[];PM.rl=[];if(PM.pop){PM.pop.remove();PM.pop=null}}
 function pmSync(t){
  const pd=pmData(t);PM.data=pd;
@@ -2403,14 +2525,14 @@ function pmSync(t){
  if(sig!==PM.sig){PM.sig=sig;pmClear();const mg=window.maplibregl,fresh=!PM.mk.length;
   for(const c of pd.cities){const w=document.createElement('div');w.className='cpinm';w.innerHTML=`<button type="button" class="cpin" data-a="pmcity" data-v="${esc(c.id)}" aria-label="Zoom to ${esc(c.name)}"><i aria-hidden="true"></i>${esc(c.name)}${c.n?`<small>${c.n}</small>`:''}</button>`;PM.cmk.push(new mg.Marker({element:w,anchor:'left',offset:[-6,0]}).setLngLat([c.lng,c.lat]).addTo(PM.map))}
   for(const p of pd.pins){const w=document.createElement('div');w.className='pinm';w.dataset.id=p.id;
-   const ml=p.kind==='restaurant'?(p.meal&&p.meal!=='n'?p.meal.toUpperCase():''):'',ic=p.kind==='restaurant'&&p.meal==='n'?'wine':p.ic;
-   w.innerHTML=`<button type="button" class="pin ${p.kind==='restaurant'?'food m-'+(p.meal||'x'):p.c}${!p.days.length&&p.kind!=='hotel'?' idea':''}" aria-label="${esc(p.name)}, ${esc(p.lbl)}">${ml?`<span class="pl">${ml}</span>`:ico(p.kind==='hotel'?'f-house':ic,15)}<b hidden></b></button>`;
+   w.innerHTML=pmPinHtml(p);
    w.firstChild.addEventListener('click',e=>{e.stopPropagation();pmPop(p.id)});
    PM.mk.push(new mg.Marker({element:w,anchor:'center'}).setLngLat([p.lng,p.lat]).addTo(PM.map))}
  }
  pmShow();
 }
 function pmShow(){
+ if(GM.el&&GM.el.isConnected)return gmShow();
  const pd=PM.data,m=PM.map,t=curTrip();if(!pd||!m||!PM.loaded||!t||t.id!==PM.tid)return;
  const i=UI.pday??-1,dy=i>=0?pd.days[i]:null,on=new Map();
  if(dy){let n=0;for(const q of dy.pts){if(q.role==='stop'&&!on.has(q.id))on.set(q.id,++n);else if(!on.has(q.id))on.set(q.id,0)}}
@@ -2439,19 +2561,24 @@ function pmDay(i,scroll){
  $$('.card.day.pmon').forEach(c=>c.classList.remove('pmon'));
  const c=i>=0&&document.getElementById('day-'+i);if(c){c.classList.add('pmon');if(scroll){PM.hold=Date.now()+1200;c.scrollIntoView({behavior:pmRM()?'auto':'smooth',block:'start'})}}
  if(PM.pop){PM.pop.remove();PM.pop=null}
- pmShow();
+ gmPopClose();pmShow();
 }
 function pmCity(id){
+ if(GM.el&&GM.el.isConnected)return gmCity(id);
  const pd=PM.data,m=PM.map;if(!pd||!m)return;const c=pd.cities.find(x=>x.id===id);if(!c)return;
  const P=pd.pins.filter(p=>p.sid===id);const dur=pmRM()?0:700;PM.fk='';
  if(P.length<2){m.easeTo({center:[c.lng,c.lat],zoom:12,duration:dur});return}
  const bb=new window.maplibregl.LngLatBounds();for(const q of P)bb.extend([q.lng,q.lat]);m.fitBounds(bb,{padding:50,maxZoom:14,duration:dur});
 }
-function pmPop(id){
- const t=curTrip(),pd=PM.data;if(!t||!pd)return;const p=pd.pins.find(x=>x.id===id);if(!p)return;
+function pmPopHtml(pd,id){
+ const t=curTrip();if(!t||!pd)return'';const p=pd.pins.find(x=>x.id===id);if(!p)return'';
  const pl=t.places.find(x=>x.id===id)||{},cur=UI.pday??-1,ds=p.days,go=ds.includes(cur)?cur:ds[0];
  const meal=p.kind==='restaurant'&&p.meal?ML[p.meal]:'';
  const html=`<div class="pmpop"><b>${esc(p.name)}</b><span class="fnt">${esc(meal||p.lbl)}${ds.length?' \u00b7 '+esc(ds.map(i=>dayLbl(t,i)).join(', ')):p.kind==='hotel'?'':' \u00b7 Not on a day yet'}</span><div class="chips">${go!=null&&go!==cur?`<button type="button" class="btn sm" data-a="pmgo" data-v="${go}">Go to ${esc(dayLbl(t,go))}</button>`:''}${go!=null&&go===cur&&pmWide()?`<button type="button" class="btn gh sm" data-a="pmgo" data-v="${go}">Show in the plan</button>`:''}${linkBtns?linkBtns(t,pl):''}</div></div>`;
+ return html;
+}
+function pmPop(id){
+ const pd=PM.data,html=pd&&pmPopHtml(pd,id);if(!html)return;const p=pd.pins.find(x=>x.id===id);
  if(PM.pop)PM.pop.remove();
  PM.pop=new window.maplibregl.Popup({offset:20,maxWidth:'280px',className:'pmp',focusAfterOpen:true}).setLngLat([p.lng,p.lat]).setHTML(html).addTo(PM.map);
 }
@@ -2462,7 +2589,7 @@ function pmWatch(){
  $$('.card.day').forEach(c=>pmIO.observe(c));
 }
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='pm-day')pmDay(+e.target.value,pmWide())});
-matchMedia('(min-width:1100px)').addEventListener('change',()=>{if(PM.el&&PM.el.isConnected)pmWatch()});
+matchMedia('(min-width:1100px)').addEventListener('change',()=>{if((PM.el&&PM.el.isConnected)||(GM.el&&GM.el.isConnected))pmWatch()});
 
 /* ---------- money: statuses, estimates, keypad, local currency ---------- */
 const CCUR=Object.fromEntries('ADEUR AEAED AFAFN AGXCD AIXCD ALALL AMAMD ANANG AOAOA AQUSD ARARS ASUSD ATEUR AUAUD AWAWG AXEUR AZAZN BABAM BBBBD BDBDT BEEUR BFXOF BGEUR BHBHD BIBIF BJXOF BLEUR BMBMD BNBND BOBOB BQUSD BRBRL BSBSD BTBTN BVNOK BWBWP BYBYN BZBZD CACAD CCAUD CDCDF CFXAF CGXAF CHCHF CIXOF CKNZD CLCLP CMXAF CNCNY COCOP CRCRC CUCUP CVCVE CWXCG CXAUD CYEUR CZCZK DEEUR DJDJF DKDKK DMXCD DODOP DZDZD ECUSD EEEUR EGEGP EHMAD ERERN ESEUR ETETB FIEUR FJFJD FKFKP FMUSD FODKK FREUR GAXAF GBGBP GDXCD GEGEL GFEUR GGGBP GHGHS GIGIP GLDKK GMGMD GNGNF GPEUR GQXAF GREUR GSFKP GTGTQ GUUSD GWXOF GYGYD HKHKD HMAUD HNHNL HREUR HTHTG HUHUF IDIDR IEEUR ILILS IMGBP ININR IOUSD IQIQD IRIRR ISISK ITEUR JEGBP JMJMD JOJOD JPJPY KEKES KGKGS KHKHR KIAUD KMKMF KNXCD KPKPW KRKRW KWKWD KYKYD KZKZT LALAK LBLBP LCXCD LICHF LKLKR LRLRD LSLSL LTEUR LUEUR LVEUR LYLYD MAMAD MCEUR MDMDL MEEUR MFEUR MGMGA MHUSD MKMKD MLXOF MMMMK MNMNT MOMOP MPUSD MQEUR MRMRU MSXCD MTEUR MUMUR MVMVR MWMWK MXMXN MYMYR MZMZN NANAD NCXPF NEXOF NFAUD NGNGN NINIO NLEUR NONOK NPNPR NRAUD NUNZD NZNZD OMOMR PAPAB PEPEN PFXPF PGPGK PHPHP PKPKR PLPLN PMEUR PNNZD PRUSD PSILS PTEUR PWUSD PYPYG QAQAR REEUR RORON RSRSD RURUB RWRWF SASAR SBSBD SCSCR SDSDG SESEK SGSGD SHSHP SIEUR SJNOK SKEUR SLSLE SMEUR SNXOF SOSOS SRSRD SSSSP STSTN SVUSD SXXCG SYSYP SZSZL TCUSD TDXAF TFEUR TGXOF THTHB TJTJS TKNZD TLUSD TMTMT TNTND TOTOP TRTRY TTTTD TVAUD TWTWD TZTZS UAUAH UGUGX UMUSD USUSD UYUYU UZUZS VAEUR VCXCD VEVES VGUSD VIUSD VNVND VUVUV WFXPF WSWST XKEUR YEYER YTEUR ZAZAR ZMZMW ZWZWG'.split(' ').map(x=>[x.slice(0,2),x.slice(2)]));
@@ -2851,6 +2978,535 @@ document.addEventListener('dragover',e=>{const z=e.target&&e.target.closest&&e.t
 document.addEventListener('dragleave',e=>{const z=e.target&&e.target.closest&&e.target.closest('.tkdz');if(z&&!z.contains(e.relatedTarget))z.classList.remove('over')});
 document.addEventListener('drop',e=>{const z=e.target&&e.target.closest&&e.target.closest('.tkdz');if(!z||!e.dataTransfer||!e.dataTransfer.files.length)return;e.preventDefault();z.classList.remove('over');const f=e.dataTransfer.files[0];if(!TK)tkOpen();tkFile(f)});
 
+/* ---------- Phase 2: your own key server (Google Places, Viator, FlightAware) ---------- */
+/* The app never holds API keys. It talks to the key server you run on Cloudflare, with a passcode kept only in this browser (never in backups). */
+const SVHELP='https://github.com/ByCre8tion/travel-hq/blob/main/key-server/README.md';
+const svcCfg=()=>{const v=lsGet('svc');return v&&typeof v.u==='string'&&/^(https:\/\/[^\s"'<>]+|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/[^\s"'<>]*)?)$/.test(v.u)&&typeof v.t==='string'&&v.t?v:null};
+let SVS=null,SVP=null,SVB=false,SV=null,SY=null;
+const svcOn=k=>!!(svcCfg()&&SVS&&SVS[k]);
+async function svc(path,body){
+ const c=svcCfg();if(!c){const e=new Error('Connect your key server first.');e.status=0;throw e}
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);
+ try{
+  const r=await fetch(c.u.replace(/\/+$/,'')+'/'+path,{method:'POST',signal:ac.signal,referrerPolicy:'no-referrer',cache:'no-store',credentials:'omit',headers:{'Content-Type':'application/json','X-App-Token':c.t},body:JSON.stringify(body||{})});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok){const e=new Error(j&&typeof j.error==='string'?j.error.slice(0,180):'Your key server didn\u2019t answer.');e.status=r.status;throw e}
+  return j&&typeof j==='object'?j:{};
+ }catch(e){if(e&&e.status!=null)throw e;const x=new Error('Couldn\u2019t reach your key server. Check the address and your connection.');x.status=0;throw x}
+ finally{clearTimeout(tm)}
+}
+function svcStatus(force){
+ if(!svcCfg()){SVS=null;SVP=null;return Promise.resolve(null)}
+ if(SVP&&!force)return SVP;
+ SVP=svc('status').then(j=>{if(j.app!=='tripsextant-keys'){const e=new Error('That address isn\u2019t a Tripsextant key server.');e.status=422;throw e}SVS={google:!!j.google,viator:!!j.viator,flights:!!j.flights,maps:!!j.maps};soon();return SVS},e=>{SVP=null;throw e});
+ return SVP;
+}
+const svcBoot=()=>{if(SVB||!svcCfg())return;SVB=true;svcStatus().catch(()=>{SVS=null})};
+const svHint=()=>svcCfg()?'':`<p class="fnt svh">${ico('star',14)}Ratings, opening hours and tour prices can fill in here. <button type="button" class="lnk" data-a="svc">Connect services</button></p>`;
+
+/* the Connect services sheet */
+function svOpen(){SV={msg:'',busy:false,st:SVS};const d=$('#dlg');d.setAttribute('aria-label','Connect services');svDraw();d.showModal();if(svcCfg()&&!SVS)svcStatus().then(st=>{if(SV&&!SV.busy&&st){SV.st=st;svDraw()}},()=>{});setTimeout(()=>{const x=$('#sv-u');if(x&&!x.value)x.focus()},40)}
+const SVL=[['google','Google Maps','Ratings, opening hours, phone and photos on Things to do'],['maps','Google map and directions','The Plan map, with walk and drive directions for each day'],['viator','Viator','Tours and tickets with \u201cfrom\u201d prices on activities'],['flights','FlightAware','Live status, delays and gates on flight tickets']];
+function svDraw(){
+ const d=$('#dlg');if(!SV)return;const c=svcCfg(),st=SV.st;
+ d.innerHTML=`<form class="dlg sv" id="sv-f" novalidate><div class="hd"><h2>Connect <em>services</em></h2><button type="button" class="ib" data-a="close" aria-label="Close">\u00d7</button></div>
+ <p class="mut">Add Google ratings and hours, a Google map with directions, Viator tours with prices, and live flight status. They run through your own key server, so your API keys never sit in this app or on this website.</p>
+ <label>Key server address<input id="sv-u" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://tripsextant-keys.you.workers.dev" value="${esc(SV.u!=null?SV.u:c?c.u:'')}"></label>
+ <label>Passcode<input id="sv-t" type="password" value="${esc(SV.t||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${c?'Saved. Type a new one to change it':'The APP_TOKEN you set on the key server'}"></label>
+ <p class="svm" id="sv-msg" role="status" aria-live="polite">${esc(SV.msg)}</p>
+ ${st?`<ul class="svl">${SVL.map(([k,n,w])=>`<li><div><b>${n}</b><span class="fnt">${w}</span></div><span class="svs${st[k]?' on':''}">${st[k]?ico('check',14)+'Connected':'No key yet'}</span></li>`).join('')}</ul>`:''}
+ <div class="svf">${c?'<button type="button" class="btn gh" data-a="svoff">Disconnect</button>':''}<a class="lnk" href="${SVHELP}" target="_blank" rel="noopener noreferrer">How to set it up</a><button type="submit" class="btn"${SV.busy?' disabled':''}>${SV.busy?'Checking\u2026':c?'Save and check':'Connect'}</button></div></form>`;
+}
+async function svSave(){
+ if(!SV||SV.busy)return;const c=svcCfg(),ui=$('#sv-u'),ti=$('#sv-t');let u=(ui&&ui.value||'').trim();const t0=ti&&ti.value||'';SV.u=u;SV.t=t0;
+ if(u&&!/^https?:\/\//i.test(u))u='https://'+u;
+ let ok=false;try{const x=new URL(u);ok=x.protocol==='https:'||(x.protocol==='http:'&&/^(localhost|127\.0\.0\.1)$/.test(x.hostname));u=(x.origin+x.pathname).replace(/\/+$/,'')}catch(e){}
+ if(!ok){SV.msg='Type the address Cloudflare gave your key server. It starts with https://';svDraw();$('#sv-u')?.focus();return}
+ const tok=t0||(c?c.t:'');if(!tok){SV.msg='Type the passcode you set as APP_TOKEN.';svDraw();$('#sv-t')?.focus();return}
+ const prev=c,prevS=SVS;lsSet('svc',{u,t:tok});SV.busy=true;SV.msg='';svDraw();
+ try{const st=await svcStatus(true);SV.st=st;const n=SVL.filter(([k])=>st[k]).map(x=>x[1]);SV.u=null;SV.t='';SV.msg=n.length?`Connected: ${listTxt(n)}.`:'Connected, but no service keys are on your key server yet.';SVB=true;needRender=true}
+ catch(e){if(prev)lsSet('svc',prev);else{try{localStorage.removeItem(LSK+'svc')}catch(x){}}SVS=prevS;SVP=null;if(e.status===401)SV.t='';SV.msg=e.status===401?'That passcode doesn\u2019t match the APP_TOKEN on your key server.':e.status===403?'Your key server doesn\u2019t allow this website. Check ALLOWED_ORIGINS.':e.message}
+ SV.busy=false;svDraw();
+}
+
+/* ---------- Google Maps details on Things to do (loaded when tapped; only the place ID is kept) ---------- */
+const GDC=new Map(),GPH=new Map();
+const GPL={PRICE_LEVEL_FREE:'Free',PRICE_LEVEL_INEXPENSIVE:'$',PRICE_LEVEL_MODERATE:'$$',PRICE_LEVEL_EXPENSIVE:'$$$',PRICE_LEVEL_VERY_EXPENSIVE:'$$$$'};
+function gLabel(p){const c=GDC.get(p.id),d=c&&c.d;return UI.gd===p.id?'Hide Google details':d&&d.rating!=null?`${d.rating.toFixed(1)} on Google Maps`:'Rating and hours'}
+function gRow(t,p){
+ if(!svcOn('google')||!p.name)return'';const open=UI.gd===p.id;
+ return`<div class="gdr"><button type="button" class="lnk gbt" id="gd-${p.id}" data-a="gd" data-i="${p.id}" aria-expanded="${open}" aria-controls="gpx-${p.id}">${ico('star',14)}<span class="gbl">${esc(gLabel(p))}</span></button></div>${open?`<div class="gpx" id="gpx-${p.id}" aria-live="polite">${gBody(t,p)}</div>`:''}`;
+}
+const gT=(iso,utc)=>{const ms=Date.parse(iso||'');if(!isFinite(ms)||utc==null)return'';const d=new Date(ms+utc*6e4),m=d.getUTCHours()*60+d.getUTCMinutes();return tfmt(m)};
+const gDay=(iso,utc)=>{const ms=Date.parse(iso||'');if(!isFinite(ms)||utc==null)return'';const d=new Date(ms+utc*6e4),now=new Date(Date.now()+utc*6e4);return d.getUTCDate()===now.getUTCDate()?'':d.toLocaleDateString(undefined,{weekday:'short',timeZone:'UTC'})+' '};
+function gBody(t,p){
+ const c=GDC.get(p.id);
+ if(!c||c.busy)return'<p class="fnt">Looking it up on Google Maps\u2026</p>';
+ if(c.err)return`<p class="fnt">${esc(c.err)} <button type="button" class="lnk" data-a="gd" data-i="${p.id}" data-v="retry">Try again</button></p>`;
+ const d=c.d,ph=(d.photos||[]).slice(0,2);
+ const open=d.status==='CLOSED_PERMANENTLY'?'<b class="gcl">Closed for good</b>':d.status==='CLOSED_TEMPORARILY'?'<b class="gcl">Closed for now</b>':d.open===true?`<b class="gop">Open now</b>${d.nextClose?' \u00b7 closes '+esc(gDay(d.nextClose,d.utc)+gT(d.nextClose,d.utc)):''}`:d.open===false?`<b class="gcl">Closed now</b>${d.nextOpen?' \u00b7 opens '+esc(gDay(d.nextOpen,d.utc)+gT(d.nextOpen,d.utc)):''}`:'';
+ const today=d.utc!=null&&d.hours&&d.hours.length===7?(new Date(Date.now()+d.utc*6e4).getUTCDay()+6)%7:-1;
+ const L=[d.phone?`<a class="btn gh sm" href="tel:${esc(d.phone.replace(/[^\d+]/g,''))}">${ico('phone',15)}${esc(d.phone)}</a>`:'',safeUrl(d.web)?`<a class="btn gh sm" href="${esc(safeUrl(d.web))}" target="_blank" rel="noopener noreferrer">${ico('globe',15)}Website</a>`:'',safeUrl(d.maps)?`<a class="btn gh sm" href="${esc(safeUrl(d.maps))}" target="_blank" rel="noopener noreferrer">${ico('map-pin',15)}Open in Google Maps</a>`:''].filter(Boolean).join('');
+ return`${ph.length?`<div class="gph">${ph.map(x=>{const u=GPH.get(x.name),by=x.by&&x.by[0],bu=by&&safeUrl(by.uri);return`<figure>${u&&u!=='x'?`<img src="${esc(u)}" alt="Photo of ${esc(d.name||p.name)}" loading="lazy" referrerpolicy="no-referrer">`:`<span class="gpl">${u==='x'?'No photo':''}</span>`}${by&&by.name?`<figcaption>${bu?`<a href="${esc(bu)}" target="_blank" rel="noopener noreferrer">${esc(by.name)}</a>`:esc(by.name)}</figcaption>`:''}</figure>`}).join('')}</div>`:''}
+ <div class="gnm"><b>${esc(d.name||p.name)}</b>${d.rating!=null?`<span class="grt">${ico('f-star',14)}${d.rating.toFixed(1)}</span><span class="fnt">${(d.n||0).toLocaleString()} ${d.n===1?'review':'reviews'}</span>`:'<span class="fnt">No rating yet</span>'}${GPL[d.price]?`<span class="fnt">\u00b7 ${GPL[d.price]}</span>`:''}</div>
+ ${open?`<div class="gln">${ico('clock',15)}<span>${open}</span></div>`:''}
+ ${d.hours&&d.hours.length?`<details class="ghr"><summary>Opening hours</summary><ul>${d.hours.map((h,i)=>`<li${i===today?' class="on"':''}>${esc(h)}</li>`).join('')}</ul></details>`:''}
+ ${L?`<div class="glk">${L}</div>`:''}
+ <div class="gft"><span class="gattr" aria-label="From Google Maps">Google Maps</span><button type="button" class="lnk" data-a="gx" data-i="${p.id}">Not this place?</button></div>
+ ${UI.gfix===p.id?`<div class="gfx"><label>Paste a Google Maps link for ${esc(p.name)}<input id="gfx-${p.id}" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://maps.app.goo.gl/\u2026"></label><button type="button" class="btn sm" data-a="gfix" data-i="${p.id}">Use this place</button></div>`:''}`;
+}
+function gPaint(pid){const t=curTrip(),p=t&&t.places.find(x=>x.id===pid);if(!p)return;const el=document.getElementById('gpx-'+pid);if(el){const k=document.activeElement&&el.contains(document.activeElement)?document.activeElement.id:'';el.innerHTML=gBody(t,p);if(k)document.getElementById(k)?.focus()}const b=document.querySelector(`#gd-${CSS.escape(pid)} .gbl`);if(b)b.textContent=gLabel(p)}
+async function gLoad(tid,pid,force){
+ const T=()=>S.trips.find(x=>x.id===tid),P=()=>{const t=T();return t&&t.places.find(x=>x.id===pid)};
+ let p=P();if(!p)return;const c0=GDC.get(pid);
+ if(!force&&c0&&(c0.busy||(c0.d&&c0.gp===p.gp)))return gPh(pid);
+ GDC.set(pid,{busy:true});gPaint(pid);
+ try{
+  let gp=p.gp;
+  if(!gp){const t=T(),st=stopOf(t,p),pin=p.lat!=null?p:st&&st.lat!=null?st:null,q=[p.name,st&&fold(st.name)!==fold(p.name)?st.name:'',st&&CBY[st.cc]?CBY[st.cc].name:''].filter(Boolean).join(', ');
+   const r=await svc('g/find',{q,...(pin?{lat:+pin.lat,lng:+pin.lng}:{})});
+   if(!r.id){GDC.set(pid,{err:'Google Maps didn\u2019t find this place. Paste its Google Maps link with \u201cNot this place?\u201d'});UI.gfix=pid;gPaint(pid);return}
+   gp=r.id;p=P();if(!p)return;p.gp=gp;saveTrip(T())}
+  const d=await svc('g/details',{id:gp});
+  GDC.set(pid,{gp,d});gPaint(pid);gPh(pid);
+ }catch(e){GDC.set(pid,{err:e.status===404?'Google Maps has no details for this place.':e.message});gPaint(pid)}
+}
+async function gPh(pid){
+ const c=GDC.get(pid);if(!c||!c.d)return;
+ for(const x of(c.d.photos||[]).slice(0,2)){if(GPH.has(x.name))continue;GPH.set(x.name,'');
+  try{const r=await svc('g/photo',{name:x.name,w:480});GPH.set(x.name,safeUrl(r.uri)&&/^https:/i.test(r.uri)?r.uri:'x')}catch(e){GPH.set(x.name,'x')}
+  gPaint(pid)}
+}
+async function gFix(pid){
+ const t=curTrip(),p=t&&t.places.find(x=>x.id===pid),inp=$('#gfx-'+pid);if(!p||!inp)return;const u=inp.value.trim();
+ if(!/^https:\/\/(maps\.app\.goo\.gl|goo\.gl|(www\.|maps\.)?google\.[a-z.]{2,6})\//i.test(u)){toast('Paste a link from Google Maps. Use Share, then Copy link');inp.focus();return}
+ GDC.set(pid,{busy:true});UI.gfix=null;gPaint(pid);
+ try{const g=await svc('g/link',{u}),q=g.name||p.name,r=await svc('g/find',{q,...(g.lat!=null&&g.lng!=null?{lat:g.lat,lng:g.lng}:{})});
+  if(!r.id){GDC.set(pid,{err:'Google Maps didn\u2019t find the place in that link.'});gPaint(pid);return}
+  p.gp=r.id;if(p.lat==null&&g.lat!=null&&g.lng!=null){p.lat=g.lat;p.lng=g.lng}saveTrip(t);GDC.delete(pid);await gLoad(t.id,pid,true);toast(`Matched ${p.name} to the place in your link`);
+ }catch(e){GDC.set(pid,{err:e.message});gPaint(pid)}
+}
+
+/* ---------- Viator tours with "from" prices on activities ---------- */
+const VK=new Set(['activity','event','photo']);
+const VCUR='AED ARS AUD BRL CAD CHF CLP CNY COP DKK EUR FJD GBP HKD IDR ILS INR ISK JPY KRW MXN MYR NOK NZD PEN PHP PLN SEK SGD THB TRY TWD USD VND ZAR'.split(' ');
+const vOk=u=>{try{const x=new URL(u);return x.protocol==='https:'&&/(^|\.)viator\.com$/i.test(x.hostname)?x.href:''}catch(e){return''}};
+const vImg=u=>{try{const x=new URL(u);return x.protocol==='https:'&&/(^|\.)(tripadvisor\.com|viator\.com)$/i.test(x.hostname)?x.href:''}catch(e){return''}};
+const vtHome=x=>x.cur===cur()?+x.from:toHome(+x.from,x.cur);
+const vMoney=x=>{const h=vtHome(x);return h!=null?money(h):lmoney(+x.from,x.cur)};
+const vMins=x=>x.minsTo&&x.minsTo>x.mins?`${fmtDur(x.mins)} to ${fmtDur(x.minsTo)}`:x.mins?fmtDur(x.mins):'';
+function vRow(t,p){
+ const v=p.vt;if(!VK.has(p.kind)||!v||!Array.isArray(v.r))return'';
+ const L=v.r.filter(x=>x&&vOk(x.url)&&+x.from>0&&/^[A-Z]{3}$/.test(x.cur||''));if(!L.length)return'';
+ fx();const lo=L.reduce((a,x)=>{const h=vtHome(x);return h!=null&&(a==null||h<a.h)?{h,x}:a},null),open=UI.vt===p.id;
+ return`<div class="vtr"><button type="button" class="lnk vbt" id="vt-${p.id}" data-a="vt" data-i="${p.id}" aria-expanded="${open}" aria-controls="vtl-${p.id}">${ico('ticket',15)}${open?'Hide tours':`Tours from ${lo?money(lo.h):vMoney(L[0])} on Viator`}</button></div>${open?`<ul class="vtl" id="vtl-${p.id}">${L.map((x,i)=>`<li>${vImg(x.img)?`<img src="${esc(vImg(x.img))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<div class="vtx"><a href="${esc(vOk(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a><span class="fnt">${[x.rating?`\u2605 ${(+x.rating).toFixed(1)}${x.n?' ('+(+x.n).toLocaleString()+')':''}`:'',vMins(x),x.free?'Free cancellation':''].filter(Boolean).map(esc).join(' \u00b7 ')}</span></div><div class="vtp"><b class="num">${esc(vMoney(x))}</b><small>from, per person</small><button type="button" class="btn gh sm" data-a="vtuse" data-i="${p.id}" data-v="${i}" aria-label="Use ${esc(vMoney(x))} per person as the cost of ${esc(p.name)}">Use as cost</button></div></li>`).join('')}</ul><p class="fnt vtn">Prices and booking from Viator. Opens viator.com.</p>`:''}`;
+}
+let VTB=false,VTT=0;
+const vtSoon=()=>{if(!svcOn('viator'))return;clearTimeout(VTT);VTT=setTimeout(vtRun,1200)};
+async function vtRun(){
+ if(VTB||navigator.onLine===false||!svcOn('viator'))return;const t=curTrip();if(!t)return;
+ const C=t.places.filter(p=>VK.has(p.kind)&&p.name&&(!p.vt||!p.vt.at||p.vt.q!==p.name||Date.now()-p.vt.at>14*864e5)).slice(0,12);if(!C.length)return;
+ VTB=true;const c=VCUR.includes(cur())?cur():'USD';let n=0;
+ try{for(const p of C){
+  const st=stopOf(t,p);
+  if(st&&st.vd===undefined){try{const r=await svc('v/dest',{q:[st.name,CBY[st.cc]?.name].filter(Boolean).join(', ')});st.vd=/^\d{1,9}$/.test(r.id||'')?r.id:''}catch(e){if(e.status!==404)throw e;st.vd=''}}
+  const r=await svc('v/search',{q:p.name,dest:st&&st.vd||'',cur:c});
+  p.vt={at:Date.now(),q:p.name,r:(Array.isArray(r.results)?r.results:[]).slice(0,3).map(x=>({code:str(x.code,30),title:str(x.title,160),from:+x.from||0,cur:/^[A-Z]{3}$/.test(x.cur||'')?x.cur:c,url:vOk(x.url),rating:+x.rating||0,n:+x.n||0,mins:+x.mins||0,minsTo:+x.minsTo||0,img:vImg(x.img),free:!!x.free})).filter(x=>x.url&&x.title)};
+  n++;await sleep(700)}
+ }catch(e){}finally{VTB=false;if(n){saveTrip(t);soon()}}
+}
+function vtUse(pid,i){
+ const t=curTrip(),p=t&&t.places.find(x=>x.id===pid),x=p&&p.vt&&p.vt.r&&p.vt.r[+i];if(!x)return;
+ const h=vtHome(x);if(h==null){toast('Couldn\u2019t convert that price yet. Try again in a moment');fx();return}
+ const snap=JSON.stringify({cost:p.cost,pp:p.pp,cs:p.cs,lc:p.lc,la:p.la,vtc:p.vtc}),n=members(t).length;
+ p.cost=Math.round(h*(n>1?n:1)*100)/100;if(n>1)p.pp=n;else delete p.pp;delete p.cs;delete p.lc;delete p.la;p.vtc=x.code;
+ saveTrip(t);render();
+ toast(`${p.name}: ${money(h)} per person${n>1?' \u00d7 '+n:''}, as an estimate`,()=>{const o=JSON.parse(snap);for(const k of['cost','pp','cs','lc','la','vtc']){if(o[k]===undefined)delete p[k];else p[k]=o[k]}saveTrip(t);render()});
+}
+
+/* ---------- FlightAware live status on flight tickets ---------- */
+const FLE={},FLB=new Set();
+const flKey=r=>String(r.fno||'').toUpperCase().replace(/\s+/g,'')+'|'+r.date;
+const flT=(iso,tz)=>{const ms=Date.parse(iso||'');if(!isFinite(ms))return'';try{return new Date(ms).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit',timeZone:tz||undefined})}catch(e){return new Date(ms).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}};
+function flRow(t,r){
+ if(r.kind!=='flight'||!r.fno||!isD(r.date))return'';
+ const days=diffD(TODAY(),r.date);
+ if(!svcCfg())return days>=-1&&days<=14?`<p class="fnt flh">${ico('airplane-tilt',14)}Live status and gate changes need FlightAware. <button type="button" class="lnk" data-a="svc">Connect services</button></p>`:'';
+ svcBoot();if(!svcOn('flights')||days<-1)return'';
+ if(days>2)return`<p class="fnt flh">${ico('airplane-tilt',14)}Live status from FlightAware starts ${days===3?'tomorrow':esc(fmt(addD(r.date,-2),{weekday:'short',month:'short',day:'numeric'}))}.</p>`;
+ const all=lsGet('fl'),c=all[r.id]&&all[r.id].k===flKey(r)?all[r.id]:null,e=FLE[r.id];
+ if((!c||Date.now()-c.at>10*6e4)&&!FLB.has(r.id)&&!(e&&Date.now()-e.at<5*6e4))setTimeout(()=>flGet(r.id),60);
+ if(!c)return`<p class="fnt flh" aria-live="polite">${ico('airplane-tilt',14)}${FLB.has(r.id)||!e?'Checking live status\u2026':esc(e.msg)+' <button type="button" class="lnk" data-a="flr" data-i="'+r.id+'">Try again</button>'}</p>`;
+ return flView(r,c);
+}
+function flView(r,c){
+ const d=c.d||{};
+ if(d.none)return`<p class="fnt flh">${ico('airplane-tilt',14)}FlightAware has no ${esc(r.fno)} on this day. Check the flight number. <button type="button" class="lnk" data-a="flr" data-i="${r.id}">Check again</button></p>`;
+ if(d.later||d.past||!d.dep)return'';
+ const late=Math.round((d.depDelay||0)/60),A=d.arr||{},D=d.dep;
+ const st=d.cancelled?['bad','Cancelled']:d.diverted?['bad','Diverted']:A.act?['ok','Landed']:D.act?['ok','In the air']:late>=15?['warn',`Delayed ${late} min`]:['ok','On time'];
+ const moved=e=>e.sched&&(e.act||e.est)&&Math.abs(Date.parse(e.act||e.est)-Date.parse(e.sched))>=5*6e4;
+ const tm=(e,l)=>`${l} <b>${esc(flT(e.act||e.est||e.sched,e.tz))}</b>${moved(e)?` <s aria-label="was ${esc(flT(e.sched,e.tz))}">${esc(flT(e.sched,e.tz))}</s>`:''}`;
+ const dx=[D.term?'Terminal '+D.term:'',D.gate?'Gate '+D.gate:''].filter(Boolean).map(esc).join(' \u00b7 '),ax=[A.term?'Terminal '+A.term:'',A.gate?'Gate '+A.gate:'',A.bag?'Bags at belt '+A.bag:''].filter(Boolean).map(esc).join(' \u00b7 ');
+ const ago=Math.round((Date.now()-c.at)/6e4);
+ return`<div class="fls ${st[0]}" aria-live="polite"><span class="flp">${st[0]==='bad'?ico('warning',14):ico('airplane-tilt',14)}${esc(st[1])}</span>${d.cancelled?'':`<span>${tm(D,'Departs')}${dx?' \u00b7 '+dx:''}</span><span>${tm(A,'Arrives')}${ax?' \u00b7 '+ax:''}</span>`}<span class="fnt">From FlightAware \u00b7 ${ago<1?'just now':ago+' min ago'} <button type="button" class="lnk" data-a="flr" data-i="${r.id}"${FLB.has(r.id)?' disabled':''}>${FLB.has(r.id)?'Checking\u2026':'Refresh'}</button></span></div>`;
+}
+async function flGet(rid,force){
+ if(FLB.has(rid))return;const t=curTrip(),r=t&&t.reservations.find(x=>x.id===rid);if(!r||r.kind!=='flight'||!r.fno||!isD(r.date))return;
+ const all=lsGet('fl'),c=all[rid];if(!force&&c&&c.k===flKey(r)&&Date.now()-c.at<10*6e4)return;
+ FLB.add(rid);if(force)soon();
+ try{const d=await svc('f/flight',{ident:r.fno,date:r.date,from:/^[A-Z]{3}$/.test(r.from||'')?r.from:''});delete FLE[rid];
+  const A=lsGet('fl');A[rid]={at:Date.now(),k:flKey(r),d};for(const k of Object.keys(A).sort((a,b)=>A[b].at-A[a].at).slice(20))delete A[k];lsSet('fl',A);
+ }catch(e){FLE[rid]={at:Date.now(),msg:e.message}}
+ finally{FLB.delete(rid);soon()}
+}
+
+/* ---------- Find a stay: hand off to Airbnb or Booking.com, then take the link back ---------- */
+function syInfo(t,sid){
+ const D=planDays(t),ds=dsC(t),n=ds.length;let a=-1,b=-1;ds.forEach((L,i)=>{if(i<n-1&&L[L.length-1]===sid){if(a<0)a=i;b=i}});
+ const st=t.stops.find(s=>s.id===sid),cn=st&&CBY[st.cc]?CBY[st.cc].name:'',g=members(t).length;
+ const ci=a>=0&&isD(D[a])?D[a]:'',co=b>=0&&isD(D[b+1])?D[b+1]:'';
+ return{st,cn,g,ci,co,nights:ci&&co?diffD(ci,co):0};
+}
+const stayCta=(t,x)=>`<div class="fsy"><span class="fnt">${ico('bed',15)}No place to stay in ${esc(x.name)} yet.</span><button type="button" class="btn gh sm" data-a="stay" data-sid="${esc(x.id)}">Find a stay</button></div>`;
+function syOpen(sid){const t=curTrip(),st=t&&t.stops.find(s=>s.id===sid);if(!st)return;SY={tid:t.id,sid,msg:''};const d=$('#dlg');d.setAttribute('aria-label','Find a stay in '+st.name);syDraw();d.showModal()}
+function syDraw(){
+ const d=$('#dlg');if(!SY)return;const t=S.trips.find(x=>x.id===SY.tid);if(!t)return;const I=syInfo(t,SY.sid);if(!I.st)return;
+ const where=[I.st.name,I.cn&&fold(I.cn)!==fold(I.st.name)?I.cn:''].filter(Boolean);
+ const ab='https://www.airbnb.com/s/'+encodeURIComponent(where.map(x=>x.replace(/\s+/g,'-')).join('--'))+'/homes?'+new URLSearchParams({...(I.ci&&I.co?{checkin:I.ci,checkout:I.co}:{}),adults:String(I.g)});
+ const bk='https://www.booking.com/searchresults.html?'+new URLSearchParams({ss:where.join(', '),...(I.ci&&I.co?{checkin:I.ci,checkout:I.co}:{}),group_adults:String(I.g),no_rooms:'1',group_children:'0'});
+ const when=I.ci&&I.co?`${fmt(I.ci,{weekday:'short',month:'short',day:'numeric'})} to ${fmt(I.co,{weekday:'short',month:'short',day:'numeric'})} \u00b7 ${plural(I.nights,'night')} \u00b7 ${plural(I.g,'guest')}`:`${plural(I.g,'guest')}. Add trip dates and the check-in and check-out dates fill in too.`;
+ d.innerHTML=`<form class="dlg sy" id="sy-f" novalidate><div class="hd"><h2>Find a stay in <em>${esc(I.st.name)}</em></h2><button type="button" class="ib" data-a="close" aria-label="Close">\u00d7</button></div>
+ <p class="mut">${esc(when)}</p>
+ <div class="syb"><a class="btn" href="${esc(ab)}" target="_blank" rel="noopener noreferrer">Search Airbnb</a><a class="btn" href="${esc(bk)}" target="_blank" rel="noopener noreferrer">Search Booking.com</a></div>
+ <p class="fnt">These open the site with ${I.ci?'your dates, ':''}the city and the number of guests filled in. Nothing else is sent.</p>
+ <label>Found one? Paste its link<input id="sy-u" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://www.airbnb.com/rooms/\u2026"></label>
+ <p class="svm" id="sy-msg" role="status" aria-live="polite">${esc(SY.msg)}</p>
+ <div class="svf"><button type="submit" class="btn">Add as my stay</button></div></form>`;
+}
+const tCase=s=>s.split(/\s+/).filter(Boolean).map(w=>w.length>2||/^[a-z]/i.test(w)&&w.length>1?w[0].toUpperCase()+w.slice(1):w).join(' ');
+function stayName(u,st){
+ try{const x=new URL(u),h=x.hostname.replace(/^www\./,'').toLowerCase(),seg=x.pathname.split('/').filter(Boolean).map(s=>{try{return decodeURIComponent(s)}catch(e){return s}});
+  if(/(^|\.)booking\.com$/.test(h)&&seg[0]==='hotel'&&seg[2])return tCase(seg[2].replace(/(\.[a-z]{2}(-[a-z]{2})?)?\.html?$/i,'').replace(/[-_]+/g,' ')).slice(0,90);
+  if(/(^|\.)airbnb\./.test(h))return'Airbnb';
+  if(/(^|\.)tripadvisor\./.test(h)){const m=x.pathname.match(/-Reviews-([^-]+)-/);if(m)return m[1].replace(/_/g,' ').slice(0,90)}
+  if(/(^|\.)vrbo\.com$/.test(h))return'Vrbo';
+  return'Place to stay';
+ }catch(e){return''}
+}
+function sySave(){
+ if(!SY)return;const t=S.trips.find(x=>x.id===SY.tid),st=t&&t.stops.find(s=>s.id===SY.sid);if(!st)return;const inp=$('#sy-u'),v=(inp&&inp.value||'').trim(),u=/^https?:\/\//i.test(v)?v:v?'https://'+v:'';
+ let ok=false;try{const x=new URL(u);ok=x.protocol==='https:'&&!!x.hostname.includes('.')}catch(e){}
+ if(!ok||!safeUrl(u)){SY.msg='Paste the link from Airbnb, Booking.com or any other site. It starts with https://';syDraw();$('#sy-u')?.focus();return}
+ const id=uid(),name=stayName(u,st);t.places.push({id,kind:'hotel',name,note:'',web:u,done:false,sid:st.id});saveTrip(t);SY=null;$('#dlg').close();render();
+ toast(`Added ${name} as your stay in ${st.name}`,()=>{t.places=t.places.filter(x=>x.id!==id);saveTrip(t);render()});
+}
+
+/* ---------- pasting a link into "Add something" ---------- */
+function mapsUrl(u){
+ let x;try{x=new URL(u)}catch(e){return null}if(!/^(www\.|maps\.)?google\.[a-z.]{2,6}$/i.test(x.hostname)||!/^\/maps/.test(x.pathname))return null;
+ const path=(()=>{try{return decodeURIComponent(x.pathname.replace(/\+/g,' '))}catch(e){return x.pathname}})(),m=path.match(/\/maps\/place\/([^/]+)/),d=u.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/)||path.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
+ const q=x.searchParams.get('query')||x.searchParams.get('q')||'',name=m?m[1]:q&&!/^-?[\d.]+,\s*-?[\d.]+$/.test(q)?q:'',lat=d?+d[1]:null,lng=d?+d[2]:null;
+ return{name:str(name,90),lat:lat!=null&&Math.abs(lat)<=90?lat:null,lng:lng!=null&&Math.abs(lng)<=180?lng:null};
+}
+function linkThing(v,base,t){
+ if(!/^https?:\/\/\S+$/i.test(v)||!safeUrl(v))return null;let x;try{x=new URL(v)}catch(e){return null}const h=x.hostname.replace(/^www\./,'').toLowerCase(),st=base.sid&&t.stops.find(s=>s.id===base.sid)||(t.stops.length===1?t.stops[0]:null);
+ const g=mapsUrl(v);if(g){const p={...base,name:g.name||'Place from Google Maps',note:''};if(g.lat!=null&&g.lng!=null){p.lat=g.lat;p.lng=g.lng}return p}
+ if(/(^|\.)viator\.com$/.test(h)){const seg=x.pathname.split('/').filter(Boolean),i=seg.findIndex(s=>/^d\d+-[\dA-Z]+$/i.test(s)),nm=i>0?seg[i-1]:seg[seg.length-1]||'';return{...base,kind:VK.has(base.kind)?base.kind:'activity',name:str(nm.replace(/[-_]+/g,' '),90)||'Viator tour',note:v}}
+ if(/(^|\.)tripadvisor\./.test(h)){const m=x.pathname.match(/\/(Attraction|Restaurant|Hotel)_Review-.*?-Reviews-([^-]+)-/i);if(m){const k=/restaurant/i.test(m[1])?'restaurant':/hotel/i.test(m[1])?'hotel':VK.has(base.kind)?base.kind:'activity',nm=str(m[2].replace(/_/g,' '),90);return k==='hotel'?{...base,kind:k,name:nm,web:v}:{...base,kind:k,name:nm,note:v}}}
+ if(/(^|\.)airbnb\./.test(h)||/(^|\.)booking\.com$/.test(h)||/(^|\.)vrbo\.com$/.test(h))return{...base,kind:'hotel',name:st?stayName(v,st):'Place to stay',web:v};
+ return null;
+}
+async function glAdd(t,inp,base,v){
+ inp.value='';toast('Reading the Google Maps link\u2026');let p={...base,name:'Place from Google Maps',note:v};
+ try{const g=await svc('g/link',{u:v});if(g.name)p={...base,name:str(g.name,90),note:''};if(g.lat!=null&&g.lng!=null){p.lat=+g.lat;p.lng=+g.lng}}catch(e){}
+ const T=S.trips.find(x=>x.id===t.id);if(!T)return;T.places.push(p);saveTrip(T);render();toast(p.note?'Added the link. Rename the place, since the link couldn\u2019t be read':`Added ${p.name}`,()=>{T.places=T.places.filter(x=>x.id!==p.id);saveTrip(T);render()});
+}
+
+const SVA={
+ svc:()=>svOpen(),
+ svoff:()=>{try{localStorage.removeItem(LSK+'svc');localStorage.removeItem(LSK+'fl')}catch(e){}SVS=null;SVP=null;SVB=false;if(SV){SV.st=null;SV.msg='Disconnected. The address and passcode are gone from this browser.';svDraw()}needRender=true},
+ gd:el=>{const t=curTrip(),p=t&&t.places.find(x=>x.id===el.dataset.i);if(!p)return;if(el.dataset.v==='retry'){GDC.delete(p.id);gLoad(t.id,p.id,true);return}UI.gd=UI.gd===p.id?null:p.id;UI.gfix=null;FOCUS='gd-'+p.id;render();if(UI.gd)gLoad(t.id,p.id)},
+ gx:el=>{const i=el.dataset.i;UI.gfix=UI.gfix===i?null:i;gPaint(i);setTimeout(()=>$('#gfx-'+i)?.focus(),20)},
+ gfix:el=>gFix(el.dataset.i),
+ vt:el=>{const i=el.dataset.i;UI.vt=UI.vt===i?null:i;FOCUS='vt-'+i;render()},
+ vtuse:el=>vtUse(el.dataset.i,el.dataset.v),
+ flr:el=>{delete FLE[el.dataset.i];flGet(el.dataset.i,true)},
+ stay:el=>syOpen(el.dataset.sid),
+};
+addEventListener('submit',e=>{const id=e.target&&e.target.id;if(id==='sv-f'){e.preventDefault();svSave()}else if(id==='sy-f'){e.preventDefault();sySave()}});
+addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&/^gfx-/.test(e.target.id||'')){e.preventDefault();gFix(e.target.id.slice(4))}});
+
+/* ---------- Google map and directions on the Plan tab (Phase 2) ---------- */
+// Used only when the key server has a map key (MAPS_BROWSER_KEY). Otherwise the free MapLibre map stays.
+// Google's terms: Google directions show only on this Google map, nothing from Google is saved
+// (it lives in memory for this visit), and live turn-by-turn GPS hands off to the Google Maps app.
+const GM={live:false,fail:false,st:false,wait:false,el:null,map:null,tid:null,sig:'',fk:'',mk:[],cmk:[],ov:[],ln:[],pop:null,data:null};
+const GDL=new Map(),GDB=new Set(),GDE=new Map();let GMP=null,GMO=null,GDT=null;
+const gmAct=()=>GM.live&&!GM.fail&&svcOn('maps');
+const GMSTY=[
+ {elementType:'geometry',stylers:[{color:'#17181d'}]},
+ {elementType:'labels.text.fill',stylers:[{color:'#8d909a'}]},
+ {elementType:'labels.text.stroke',stylers:[{color:'#0b0c10'}]},
+ {featureType:'administrative',elementType:'geometry.stroke',stylers:[{color:'#30323a'}]},
+ {featureType:'administrative.country',elementType:'labels.text.fill',stylers:[{color:'#b4b6be'}]},
+ {featureType:'administrative.locality',elementType:'labels.text.fill',stylers:[{color:'#d2d3d8'}]},
+ {featureType:'landscape.natural',elementType:'geometry',stylers:[{color:'#1a1b20'}]},
+ {featureType:'poi',elementType:'geometry',stylers:[{color:'#1c1d23'}]},
+ {featureType:'poi',elementType:'labels.icon',stylers:[{saturation:-100},{lightness:-25}]},
+ {featureType:'poi',elementType:'labels.text.fill',stylers:[{color:'#75777f'}]},
+ {featureType:'poi.park',elementType:'geometry',stylers:[{color:'#15231d'}]},
+ {featureType:'road',elementType:'geometry',stylers:[{color:'#2a2c33'}]},
+ {featureType:'road',elementType:'geometry.stroke',stylers:[{color:'#1b1c21'}]},
+ {featureType:'road',elementType:'labels.text.fill',stylers:[{color:'#868892'}]},
+ {featureType:'road.highway',elementType:'geometry',stylers:[{color:'#383a43'}]},
+ {featureType:'transit',elementType:'geometry',stylers:[{color:'#202228'}]},
+ {featureType:'water',elementType:'geometry',stylers:[{color:'#0b1622'}]},
+ {featureType:'water',elementType:'labels.text.fill',stylers:[{color:'#40536d'}]}
+];
+
+// Called first thing in pmMount: true when the Google map takes the Plan map's place.
+function gmTake(){
+ const slot=document.getElementById('pm-slot'),live=!!(GM.el&&GM.el.isConnected);
+ if(!slot&&!live)return false;
+ if(GM.fail||!svcCfg()){gmDrop();return false}
+ if(!SVS){
+  if(GM.st){gmDrop();return false}
+  if(!GM.wait){GM.wait=true;svcStatus().catch(()=>{}).then(()=>{GM.wait=false;GM.st=true;pmMount()})}
+  return true;
+ }
+ if(!SVS.maps){gmDrop();return false}
+ gmMount();return true;
+}
+function gmDrop(){
+ GM.live=false;gmPopClose();
+ if(GM.el&&GM.el.isConnected){const s=document.createElement('div');s.id='pm-slot';GM.el.replaceWith(s)}
+}
+function gmMount(){
+ const slot=document.getElementById('pm-slot'),t=curTrip();if(!t)return;
+ if(!GM.el){GM.el=document.createElement('div');GM.el.id='pm';GM.el.className='gm'}
+ if(PM.el&&PM.el!==GM.el&&PM.el.isConnected)PM.el.replaceWith(GM.el);else if(slot)slot.replaceWith(GM.el);
+ if(PM.map){try{PM.map.remove()}catch(e){}PM.map=null;PM.loaded=false;PM.mk=[];PM.cmk=[];PM.rl=[];PM.pop=null;PM.sig='';PM.fk='';PM.tid=null;PM.el=null}
+ GM.live=true;
+ if(GM.tid!==t.id){gmClear();GM.tid=t.id;GM.sig='';GM.fk=''}
+ if(!(window.google&&google.maps&&google.maps.Map&&google.maps.OverlayView)){
+  gmLoad().then(()=>{if(GM.el&&GM.el.isConnected)pmMount()},e=>gmFail(e&&e.message?e.message:'The Google map couldn\u2019t load.'));
+  return;
+ }
+ if(!GM.map)gmNew(t);else gmSync(t);
+ pmWatch();
+}
+const gmLoad=()=>GMP||(GMP=(async()=>{
+ const r=await svc('g/mapkey',{}),k=String(r&&r.key||'');
+ if(!/^[A-Za-z0-9_-]{20,80}$/.test(k))throw new Error('Your key server sent a map key that doesn\u2019t look right.');
+ await new Promise((ok,no)=>{
+  const to=setTimeout(()=>no(new Error('The Google map took too long to load.')),20000);
+  window.gm_authFailure=()=>gmFail('Google turned down the map key. Check that it allows this website and the Maps JavaScript API.');
+  window.__tsGmReady=()=>{Promise.all([google.maps.importLibrary('maps'),google.maps.importLibrary('core')]).then(()=>{clearTimeout(to);ok()},e=>{clearTimeout(to);no(e)})};
+  const sc=document.createElement('script');sc.async=true;
+  sc.src=`https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(k)}&v=weekly&loading=async&language=en&callback=__tsGmReady`;
+  sc.onerror=()=>{clearTimeout(to);sc.remove();no(new Error('The Google map couldn\u2019t load. Check your connection.'))};
+  document.head.appendChild(sc);
+ });
+})().catch(e=>{GMP=null;throw e}));
+function gmFail(msg){
+ if(GM.fail)return;GM.fail=true;
+ try{gmClear()}catch(e){}
+ gmDrop();GM.el=null;GM.map=null;
+ toast(msg+' The free map is showing instead.');
+ needRender=true;soon();
+}
+function gmNew(t){
+ const g=google.maps,pd=pmData(t),c=pd.cities[0]||pd.pins[0]||{lat:20,lng:0};
+ GM.map=new g.Map(GM.el,{center:{lat:+c.lat,lng:+c.lng},zoom:5,styles:GMSTY,backgroundColor:'#0b0c10',disableDefaultUI:true,zoomControl:true,clickableIcons:false,keyboardShortcuts:true,gestureHandling:matchMedia('(pointer:coarse)').matches?'cooperative':'greedy',isFractionalZoomEnabled:true});
+ GM.map.addListener('zoom_changed',()=>{if(GM.el)GM.el.classList.toggle('pm-far',GM.map.getZoom()<9)});
+ GM.map.addListener('click',gmPopClose);
+ GM.el.classList.add('pm-far');
+ gmSync(t);
+}
+function gmOv(){
+ if(GMO)return GMO;const g=google.maps;
+ GMO=class extends g.OverlayView{
+  constructor(at,el,pane){super();this.at=new g.LatLng(+at.lat,+at.lng);this.el=el;this.pane=pane||'overlayLayer';
+   if(this.pane!=='overlayLayer')g.OverlayView.preventMapHitsAndGesturesFrom(el);this.setMap(GM.map)}
+  onAdd(){const p=this.getPanes();if(p&&p[this.pane])p[this.pane].appendChild(this.el)}
+  draw(){const pr=this.getProjection(),p=pr&&pr.fromLatLngToDivPixel(this.at);if(p){this.el.style.left=p.x+'px';this.el.style.top=p.y+'px'}}
+  onRemove(){this.el.remove()}
+ };
+ return GMO;
+}
+function gmClear(){
+ for(const o of[...GM.mk,...GM.cmk,...GM.ov,...GM.ln])o.setMap(null);
+ GM.mk=[];GM.cmk=[];GM.ov=[];GM.ln=[];gmPopClose();
+}
+function gmSync(t){
+ const pd=pmData(t);GM.data=pd;
+ const sig=JSON.stringify([pd.pins.map(p=>[p.id,p.lat,p.lng,p.c,p.name,p.meal,p.days.join()]),pd.cities.map(c=>[c.id,c.lat,c.lng,c.name,c.n])]);
+ if(sig!==GM.sig){GM.sig=sig;gmClear();const O=gmOv();
+  for(const c of pd.cities){const w=document.createElement('div');w.className='cpinm gmk l';w.innerHTML=`<button type="button" class="cpin" data-a="pmcity" data-v="${esc(c.id)}" aria-label="Zoom to ${esc(c.name)}"><i aria-hidden="true"></i>${esc(c.name)}${c.n?`<small>${c.n}</small>`:''}</button>`;GM.cmk.push(new O(c,w,'overlayMouseTarget'))}
+  for(const p of pd.pins){const w=document.createElement('div');w.className='pinm gmk';w.dataset.id=p.id;w.innerHTML=pmPinHtml(p);
+   w.firstChild.addEventListener('click',e=>{e.stopPropagation();gmPop(p.id)});GM.mk.push(new O(p,w,'overlayMouseTarget'))}
+ }
+ gmShow();
+}
+function gmShow(){
+ const pd=GM.data,m=GM.map,t=curTrip();if(!pd||!m||!t||t.id!==GM.tid)return;
+ const i=UI.pday??-1,dy=i>=0?pd.days[i]:null,on=new Map();
+ if(dy){let n=0;for(const q of dy.pts){if(q.role==='stop'&&!on.has(q.id))on.set(q.id,++n);else if(!on.has(q.id))on.set(q.id,0)}}
+ for(const o of GM.mk){const w=o.el,id=w.dataset.id,b=w.querySelector('b'),sel=on.has(id);
+  w.classList.toggle('sel',sel);w.classList.toggle('dim',!!dy&&!sel);w.style.zIndex=sel?3:1;
+  const sl=dy&&dy.pts.find(q=>q.id===id&&q.sl);if(sl){const pin=w.firstChild;pin.className=pin.className.replace(/\bm-\w/,'m-'+sl.sl);const pl=pin.querySelector('.pl');if(pl&&sl.sl!=='n')pl.textContent=sl.sl.toUpperCase()}
+  const n=on.get(id);if(n){b.hidden=false;b.textContent=n}else b.hidden=true}
+ gmLines(pd,dy);gdPaint();
+ if(dy&&gdNeed(i,dy)){clearTimeout(GDT);GDT=setTimeout(()=>{if((UI.pday??-1)===i)gdLoad(i)},700)}
+ const fk=GM.tid+':'+i;if(fk===GM.fk)return;GM.fk=fk;
+ const P=dy?(dy.pts.length?dy.pts:dy.stop?[dy.stop]:[]):[...pd.cities,...pd.pins];
+ if(P.length)gmFit(P,dy&&!dy.pts.length?11:13,dy?14.5:11);
+}
+function gmFit(P,z1,mz){
+ const m=GM.map,g=google.maps;if(!m)return;
+ if(P.length===1){m.panTo({lat:+P[0].lat,lng:+P[0].lng});m.setZoom(z1);return}
+ const bb=new g.LatLngBounds();for(const q of P)bb.extend({lat:+q.lat,lng:+q.lng});
+ m.fitBounds(bb,{top:56,bottom:40,left:44,right:56});
+ g.event.addListenerOnce(m,'idle',()=>{if(m.getZoom()>mz)m.setZoom(mz)});
+}
+function gmLines(pd,dy){
+ const g=google.maps,m=GM.map,O=gmOv();
+ for(const o of[...GM.ln,...GM.ov])o.setMap(null);GM.ln=[];GM.ov=[];
+ const pts=dy?dy.pts:pd.path,sk=dy&&gdLegs(dy).some(l=>l.K===UI.gdl)?UI.gdl:null;
+ const dash=(path,color,op)=>new g.Polyline({map:m,path,geodesic:true,clickable:false,strokeOpacity:0,zIndex:2,icons:[{icon:{path:'M 0,-1 0,1',strokeColor:color,strokeOpacity:op,scale:2},offset:'0',repeat:'10px'}]});
+ for(let k=1;k<pts.length;k++){
+  const a=pts[k-1],b=pts[k],d=km(a,b)||0;if(d<.05)continue;
+  const A={lat:+a.lat,lng:+a.lng},B={lat:+b.lat,lng:+b.lng};
+  if(!dy||d>120){GM.ln.push(dash([A,B],dy?'#80b9ff':'#f3f2ee',dy?.7:.45));continue}
+  const K=gdK(a,b),md=gdMode(a,b),r=GDL.get(K+':'+md),walk=md==='walk',sel=sk===K,op=sk&&!sel?.4:1;
+  let top;
+  if(!r||r.none||!r.poly){top=dash([A,B],walk?'#4fd1c5':'#80b9ff',.6*op);top.setOptions({clickable:true})}
+  else{
+   const path=gdDec(r.poly);
+   if(walk)top=new g.Polyline({map:m,path,strokeOpacity:0,zIndex:sel?6:4,icons:[{icon:{path:g.SymbolPath.CIRCLE,fillColor:'#4fd1c5',fillOpacity:op,strokeOpacity:0,scale:sel?3.2:2.4},offset:'0',repeat:'8px'}]});
+   else{GM.ln.push(new g.Polyline({map:m,path,clickable:false,strokeColor:'#07080a',strokeOpacity:.85*op,strokeWeight:sel?10:7,zIndex:sel?5:3}));top=new g.Polyline({map:m,path,strokeColor:'#80b9ff',strokeOpacity:op,strokeWeight:sel?6:3.5,zIndex:sel?6:4})}
+   const min=Math.max(1,Math.round(r.s/60));
+   if(min>=2){const e=document.createElement('div');e.className='lgml gmk'+(walk?' wk':'');e.innerHTML=`${ico(walk?'person-simple-walk':'car-profile',12)}${esc(durTxt(min))}`;GM.ov.push(new O(path[Math.floor(path.length/2)],e))}
+  }
+  top.addListener('click',()=>gdOpen(K,(UI.pday??-1),true));GM.ln.push(top);
+ }
+ const h=dy&&dy.hotel;
+ if(h)for(const[r,l,f]of[[1.2,'15 min walk',.06],[6,'15 min drive',0]]){
+  GM.ln.push(new g.Circle({map:m,center:{lat:+h.lat,lng:+h.lng},radius:r*1000,clickable:false,strokeColor:'#f3f2ee',strokeOpacity:.32,strokeWeight:1.2,fillColor:'#4fd1c5',fillOpacity:f,zIndex:1}));
+  const e=document.createElement('div');e.className='rrl gmk b';e.textContent=l;GM.ov.push(new O({lat:+h.lat+r/111.32,lng:+h.lng},e));
+ }
+}
+function gmCity(id){
+ const pd=GM.data;if(!pd||!GM.map)return;const c=pd.cities.find(x=>x.id===id);if(!c)return;
+ const P=pd.pins.filter(p=>p.sid===id);GM.fk='';
+ if(P.length<2){GM.map.panTo({lat:+c.lat,lng:+c.lng});GM.map.setZoom(12);return}
+ gmFit(P,12,14);
+}
+function gmPop(id){
+ const pd=GM.data,html=pd&&pmPopHtml(pd,id);if(!html)return;const p=pd.pins.find(x=>x.id===id);gmPopClose();
+ const e=document.createElement('div');e.className='gmk gpop';e.setAttribute('role','dialog');e.setAttribute('aria-label',p.name);
+ e.innerHTML=`<div class="gpc">${html}<button type="button" class="gpx" aria-label="Close">\u00d7</button></div>`;
+ e.querySelector('.gpx').addEventListener('click',()=>{gmPopClose();const b=GM.el&&GM.el.querySelector(`.pinm[data-id="${CSS.escape(id)}"] .pin`);if(b)b.focus()});
+ e.addEventListener('keydown',ev=>{if(ev.key==='Escape'){ev.stopPropagation();e.querySelector('.gpx').click()}});
+ GM.pop=new(gmOv())(p,e,'floatPane');
+ setTimeout(()=>{if(!e.isConnected||!GM.el)return;const r=e.getBoundingClientRect(),R=GM.el.getBoundingClientRect();let dx=0,dy=0;
+  if(r.top<R.top+8)dy=r.top-R.top-8;if(r.left<R.left+8)dx=r.left-R.left-8;else if(r.right>R.right-8)dx=r.right-R.right+8;
+  if(dx||dy)GM.map.panBy(dx,dy);const f=e.querySelector('.chips button,.chips a')||e.querySelector('.gpx');if(f)f.focus({preventScroll:true})},40);
+}
+function gmPopClose(){if(GM.pop){GM.pop.setMap(null);GM.pop=null}}
+
+/* directions panel under the Google map */
+const gdK=(a,b)=>`${(+a.lat).toFixed(5)},${(+a.lng).toFixed(5)}>${(+b.lat).toFixed(5)},${(+b.lng).toFixed(5)}`;
+const gdLL=p=>`${(+p.lat).toFixed(6)},${(+p.lng).toFixed(6)}`;
+const gdMode=(a,b)=>{const u=UI.gdm&&UI.gdm[gdK(a,b)];return u||(legGet(a,b,false,true).walk?'walk':'drive')};
+function gdLegs(dy){const L=[];for(let k=1;k<dy.pts.length;k++){const a=dy.pts[k-1],b=dy.pts[k],d=km(a,b)||0;if(d>=.05&&d<=120)L.push({a,b,K:gdK(a,b)})}return L}
+const gdNeed=(i,dy)=>!GDB.has(GM.tid+':'+i)&&!GDE.has(GM.tid+':'+i)&&gdLegs(dy).some(l=>!GDL.has(l.K+':walk')||!GDL.has(l.K+':drive'));
+function gdDec(s){
+ const o=[];let i=0,la=0,lg=0;
+ while(i<s.length){for(const w of[0,1]){let r=0,sh=0,c;do{c=s.charCodeAt(i++)-63;r|=(c&31)<<sh;sh+=5}while(c>=32&&i<s.length);const v=r&1?~(r>>1):r>>1;if(w)lg+=v;else la+=v}o.push({lat:la/1e5,lng:lg/1e5})}
+ return o.length>1?o:[];
+}
+async function gdLoad(i){
+ const t=curTrip(),pd=GM.data,dy=pd&&pd.days[i],dk=GM.tid+':'+i;if(!t||!dy||!gmAct()||GDB.has(dk))return;
+ const todo=gdLegs(dy).filter(l=>!GDL.has(l.K+':walk')||!GDL.has(l.K+':drive'));if(!todo.length)return;
+ const ch=[];for(const l of todo){const c=ch[ch.length-1];if(c&&c[c.length-1].b===l.a&&c.length<11)c.push(l);else ch.push([l])}
+ GDB.add(dk);GDE.delete(dk);gdPaint();
+ try{
+  for(const c of ch)for(const md of['drive','walk']){
+   const pts=[c[0].a,...c.map(l=>l.b)].map(p=>({lat:+(+p.lat).toFixed(6),lng:+(+p.lng).toFixed(6)}));
+   try{const r=await svc('g/route',{mode:md,pts,mi:MI});
+    c.forEach((l,j)=>{const x=r&&Array.isArray(r.legs)?r.legs[j]:null;GDL.set(l.K+':'+md,x?{s:+x.s||0,m:+x.m||0,poly:typeof x.poly==='string'?x.poly:'',steps:Array.isArray(x.steps)?x.steps.slice(0,150):[],warn:md==='walk'&&Array.isArray(r.warn)?r.warn.slice(0,4):[]}:{none:true})})}
+   catch(e){if(e.status===404)c.forEach(l=>GDL.set(l.K+':'+md,{none:true}));else throw e}
+  }
+ }catch(e){GDE.set(dk,e&&e.message?e.message:'Couldn\u2019t get directions.')}
+ GDB.delete(dk);
+ if(GM.tid===t.id&&GM.map){gmShow();gdRows(t,i)}
+}
+function gdRows(t,i){
+ const c=document.getElementById('day-'+i);if(!c)return;
+ c.querySelectorAll('.lgc').forEach(el=>{if(el.contains(document.activeElement))return;const a=t.places.find(p=>p.id===el.dataset.la),b=t.places.find(p=>p.id===el.dataset.lb);if(a&&b)el.outerHTML=legRow(t,a,b,el.dataset.lw||'')});
+}
+const gdSlot=()=>svcOn('maps')&&!GM.fail?`<div class="gdp" id="gdp">${gdHtml()}</div>`:'';
+function gdPaint(){
+ const el=document.getElementById('gdp');if(!el)return;
+ const f=document.activeElement,key=f&&el.contains(f)&&f.dataset?[f.dataset.a,f.dataset.k,f.dataset.v].join('|'):null;
+ el.innerHTML=gdHtml();
+ if(key){const n=[...el.querySelectorAll('[data-a]')].find(x=>[x.dataset.a,x.dataset.k,x.dataset.v].join('|')===key);if(n)n.focus({preventScroll:true})}
+}
+const GDRT={TURN_SLIGHT_LEFT:-45,TURN_LEFT:-90,TURN_SHARP_LEFT:-135,UTURN_LEFT:-180,RAMP_LEFT:-30,FORK_LEFT:-30,TURN_SLIGHT_RIGHT:45,TURN_RIGHT:90,TURN_SHARP_RIGHT:135,UTURN_RIGHT:180,RAMP_RIGHT:30,FORK_RIGHT:30};
+const gdIco=k=>/ROUNDABOUT/.test(k)
+ ?'<svg viewBox="0 0 16 16" width="15" height="15"><path d="M8 3.2a4.8 4.8 0 1 1-4.5 3.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M1.8 4.3l1.7 2.1 2.3-1.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+ :`<svg viewBox="0 0 16 16" width="15" height="15" style="transform:rotate(${GDRT[k]||0}deg)"><path d="M8 13.5V3M3.8 7.2 8 3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function gdUrl(pts){
+ const P=pts.filter((p,k)=>!k||gdLL(p)!==gdLL(pts[k-1]));if(P.length<2)return'';
+ const mid=P.slice(1,-1).slice(0,9).map(gdLL).join('|');
+ return`https://www.google.com/maps/dir/?api=1&origin=${gdLL(P[0])}&destination=${gdLL(P[P.length-1])}${mid?'&waypoints='+encodeURIComponent(mid):''}&travelmode=driving`;
+}
+function gdHtml(){
+ const t=curTrip(),pd=GM.data,i=UI.pday??-1;if(!t)return'';
+ if(i<0||!pd)return`<p class="gdh0">${ico('navigation-arrow',15)}Pick a day to get walking and driving directions between its stops.</p>`;
+ const dy=pd.days[i],L=dy?gdLegs(dy):[];
+ if(!L.length)return`<p class="gdh0">${ico('navigation-arrow',15)}${dy&&dy.pts.length?'Add another stop with a map pin to this day for directions.':'No stops with map pins on this day yet.'}</p>`;
+ const dk=GM.tid+':'+i,busy=GDB.has(dk),err=GDE.get(dk),nm=id=>{const p=t.places.find(x=>x.id===id);return p?p.name:'Stop'};
+ const tm=(K,md)=>{const r=GDL.get(K+':'+md);return!r?'\u2026':r.none?'No route':`${durTxt(Math.max(1,Math.round(r.s/60)))} \u00b7 ${ldist(r.m/1000)}`};
+ const rows=L.map(l=>{const open=UI.gdl===l.K,md=gdMode(l.a,l.b);
+  return`<li class="gdi${open?' on':''}"><button type="button" class="gdb" data-a="gdleg" data-k="${esc(l.K)}" aria-expanded="${open}"><span class="gdt"><b>${esc(nm(l.a.id))}</b> <span class="fnt">to</span> <b>${esc(nm(l.b.id))}</b></span><span class="gdm"><span class="w${md==='walk'?' on':''}"><span class="sr">Walk </span>${ico('person-simple-walk',13)}${esc(tm(l.K,'walk'))}</span><span class="d${md==='drive'?' on':''}"><span class="sr">Drive </span>${ico('car-profile',13)}${esc(tm(l.K,'drive'))}</span></span>${ico('caret-down',16)}</button>${open?gdSteps(l,md):''}</li>`}).join('');
+ const all=gdUrl(dy.pts);
+ return`<div class="gdh"><h3>Directions</h3><span class="fnt" aria-live="polite">${busy?'Getting directions from Google Maps\u2026':'From Google Maps \u00b7 no live traffic'}</span></div>${err?`<p class="gde" role="alert">${esc(err)} <button type="button" class="lnk" data-a="gdretry">Try again</button></p>`:''}<ol class="gdl">${rows}</ol>${all?`<a class="lnk gdall" href="${esc(all)}" target="_blank" rel="noopener noreferrer">Open the whole day in Google Maps</a>`:''}`;
+}
+function gdSteps(l,md){
+ const r=GDL.get(l.K+':'+md),tm=md==='walk'?'walking':'driving';
+ const go=`https://www.google.com/maps/dir/?api=1&destination=${gdLL(l.b)}&travelmode=${tm}&dir_action=navigate`;
+ const pv=`https://www.google.com/maps/dir/?api=1&origin=${gdLL(l.a)}&destination=${gdLL(l.b)}&travelmode=${tm}`;
+ const seg=`<div class="seg gdseg" role="group" aria-label="Directions by">${[['walk','Walk','person-simple-walk'],['drive','Drive','car-profile']].map(([v,n,ic])=>`<button type="button" data-a="gdmode" data-k="${esc(l.K)}" data-v="${v}" aria-pressed="${md===v}">${ico(ic,14)}${n}</button>`).join('')}</div>`;
+ const body=!r?`<p class="fnt gdx0">Getting directions\u2026</p>`
+  :r.none?`<p class="fnt gdx0">Google Maps has no ${tm} route between these two.</p>`
+  :`<ol class="gds">${r.steps.filter(s=>s&&s.t).map(s=>`<li><i class="gdv" aria-hidden="true">${gdIco(String(s.k||''))}</i><span>${esc(String(s.t)).replace(/\n/g,'<br>')}</span><span class="fnt">${s.m?esc(ldist(s.m/1000)):''}</span></li>`).join('')}</ol>${(r.warn||[]).map(w=>`<p class="gdw">${ico('warning',14)}<span>${esc(String(w))}</span></p>`).join('')}`;
+ return`<div class="gdx">${seg}${body}<div class="chips gdgo"><a class="btn sm" href="${esc(go)}" target="_blank" rel="noopener noreferrer">${ico('navigation-arrow',15)}Start GPS in Google Maps</a><a class="btn gh sm" href="${esc(pv)}" target="_blank" rel="noopener noreferrer">See this route there</a></div><p class="fnt gdn">GPS starts from where you are. Live turn-by-turn guidance runs in the Google Maps app.</p></div>`;
+}
+function gdOpen(K,i,fromMap){
+ if(i!==(UI.pday??-1))pmDay(i,false);
+ UI.gdl=K;gmShow();gdFocus(K);
+ const it=document.querySelector('.gdi.on');
+ if(it)it.scrollIntoView({behavior:pmRM()?'auto':'smooth',block:'nearest'});
+ if(!fromMap&&!pmWide()){const c=$('.pmc');if(c)c.scrollIntoView({behavior:pmRM()?'auto':'smooth',block:'start'})}
+}
+function gdFocus(K){
+ const dy=GM.data&&GM.data.days[UI.pday??-1],l=dy&&gdLegs(dy).find(x=>x.K===K);if(!l||!GM.map)return;
+ const r=GDL.get(K+':'+gdMode(l.a,l.b)),P=r&&r.poly?gdDec(r.poly):[l.a,l.b];
+ gmFit(P,15,16);
+}
+const GDA={
+ gdleg:el=>{
+  const K=el.dataset.k;if(!K)return;
+  if(el.closest('#gdp')){if(UI.gdl===K){UI.gdl=null;gmShow()}else gdOpen(K,UI.pday??-1,true);return}
+  const c=el.closest('.card.day'),i=c?+c.id.slice(4):(UI.pday??-1);gdOpen(K,i,false);
+ },
+ gdmode:el=>{UI.gdm=UI.gdm||{};UI.gdm[el.dataset.k]=el.dataset.v;UI.gdl=el.dataset.k;gmShow()},
+ gdretry:()=>{const i=UI.pday??-1;GDE.delete(GM.tid+':'+i);gdLoad(i)},
+};
+
 /* ---------- legs: drive and walk times (FOSSGIS OSRM) ---------- */
 const ldist=k=>{if(MI){const m=k*.621;return m<10?m.toFixed(1)+' mi':Math.round(m)+' mi'}return k<1?Math.max(10,Math.round(k*100)*10)+' m':(k<10?k.toFixed(1):Math.round(k))+' km'};
 let LEGC=null,LEGT=null;
@@ -2895,11 +3551,11 @@ function fareTxt(t,p,k){
  return lo===hi?`Taxi about ${money(lo)}`:`Taxi about ${money(lo)}\u2013${money(hi).replace(/^[^\d]*/,'')}`;
 }
 function legRow(t,a,b,kd){
- const g=legGet(a,b),tx=`${g.est?'About ':''}${durTxt(g.min)} ${g.walk?'walk':'drive'}`;
+ const g0=legGet(a,b),gg=gmAct()&&GDL.get(gdK(a,b)+':'+(g0.walk?'walk':'drive')),g=gg&&!gg.none?{...g0,min:Math.max(1,Math.round(gg.s/60)),km:gg.m/1000,est:false,goo:true}:g0,tx=`${g.est?'About ':''}${durTxt(g.min)} ${g.walk?'walk':'drive'}`;
  const fare=!g.walk&&g.km>=1?fareTxt(t,b,g.km):'';
  const lbl=kd==='from'?'From '+a.name:kd==='back'?'Back to '+b.name:'';
  const dir=`https://www.google.com/maps/dir/?api=1&origin=${(+a.lat).toFixed(5)},${(+a.lng).toFixed(5)}&destination=${(+b.lat).toFixed(5)},${(+b.lng).toFixed(5)}&travelmode=${g.walk?'walking':'driving'}`;
- return`<div class="lgc${g.walk?' wk':''}" data-lk="${esc(g.k)}" data-la="${esc(a.id)}" data-lb="${esc(b.id)}" data-lw="${kd||''}"><span class="lgi">${ico(g.walk?'person-simple-walk':'car-profile',15)}</span><span class="lgt"><b title="${g.walk?'Walking time':'Driving time without traffic'}${g.est?', a rough guess until the route loads':', from OpenStreetMap'}">${esc(tx)}</b> \u00b7 ${esc(ldist(g.km))}${lbl?` \u00b7 ${esc(lbl)}`:''}${fare?`<span class="lgf" title="Rough estimate from typical local taxi prices"> \u00b7 ${esc(fare)}</span>`:''}</span><a class="ib lk" href="${esc(dir)}" target="_blank" rel="noopener noreferrer" aria-label="Directions in Google Maps" title="Directions">${ico('navigation-arrow',16)}</a></div>`;
+ return`<div class="lgc${g.walk?' wk':''}" data-lk="${esc(g.k)}" data-la="${esc(a.id)}" data-lb="${esc(b.id)}" data-lw="${kd||''}"><span class="lgi">${ico(g.walk?'person-simple-walk':'car-profile',15)}</span><span class="lgt"><b title="${g.walk?'Walking time':'Driving time without traffic'}${g.goo?', from Google Maps':g.est?', a rough guess until the route loads':', from OpenStreetMap'}">${esc(tx)}</b> \u00b7 ${esc(ldist(g.km))}${lbl?` \u00b7 ${esc(lbl)}`:''}${fare?`<span class="lgf" title="Rough estimate from typical local taxi prices"> \u00b7 ${esc(fare)}</span>`:''}</span>${gmAct()?`<button type="button" class="ib lk" data-a="gdleg" data-k="${esc(gdK(a,b))}" aria-label="Directions from ${esc(a.name)} to ${esc(b.name)}" title="Directions">${ico('navigation-arrow',16)}</button>`:`<a class="ib lk" href="${esc(dir)}" target="_blank" rel="noopener noreferrer" aria-label="Directions in Google Maps" title="Directions">${ico('navigation-arrow',16)}</a>`}</div>`;
 }
 function withLegs(t,D,i,R,h0,h1){
  const out=[];let prev=h0&&h0.lat!=null?h0:null,fromH=!!prev,any=false;
@@ -3069,7 +3725,7 @@ function addItem(inp){
  if(k==='friend'){const n=str(v,60);if(S.friends.some(f=>fold(f.name)===fold(n))){toast(`${n} is already on your list`);return}const f=normFriend({id:uid(),name:n,created:Date.now()});S.friends.push(f);put('friends',f.id);FOCUS=inp.id;render();return}
  const t=curTrip();if(!t)return;
  if(k==='itin'){const p=t.places.find(z=>z.kind!=='hotel'&&fold(z.name).trim()===fold(v));if(p){inp.value='';addThing(t,inp.dataset.date,p);FOCUS=inp.id;render();return}quickAdd(t,inp.dataset.date,v)}
- else if(k==='place'){const ks=inp.dataset.ksel&&document.getElementById(inp.dataset.ksel),kind=inp.dataset.kind||(ks&&ks.value)||'activity';if(ks)UI.tk=kind;t.places.push({id:uid(),kind,name:v,note:'',done:false,...(inp.dataset.sid?{sid:inp.dataset.sid}:{})})}
+ else if(k==='place'){const ks=inp.dataset.ksel&&document.getElementById(inp.dataset.ksel),kind=inp.dataset.kind||(ks&&ks.value)||'activity';if(ks)UI.tk=kind;const base={id:uid(),kind,name:v,note:'',done:false,...(inp.dataset.sid?{sid:inp.dataset.sid}:{})};if(/^https:\/\/(maps\.app\.goo\.gl|goo\.gl)\//i.test(v)&&svcCfg()){glAdd(t,inp,base,v);return}t.places.push(linkThing(v,base,t)||base)}
  else if(k==='clothes'){const nm=$('#add-cl').value.trim(),lk=normUrl($('#cl-url').value);if(!nm&&!lk){$('#add-cl').focus();return}if($('#cl-url').value.trim()&&!lk){toast('Paste a link that starts with https://');return}const pr=parseFloat($('#cl-pr').value),x={id:uid(),item:str(nm,90),url:lk,cat:$('#cl-cat').value,status:$('#cl-st').value,price:isFinite(pr)?pr:null,done:false};t.clothes.push(x);if(lk)setTimeout(()=>clPreview(t.id,x.id));FOCUS='add-cl'}
  else if(k==='pack')t.packing.push({id:uid(),item:v,cat:$('#pk-cat').value,done:false});
  else if(k==='doc')t.documents.push({id:uid(),name:v,kind:/passport/i.test(v)?'passport':'other',expires:'',where:'',ready:false});
@@ -3119,6 +3775,8 @@ const recBy=id=>(S.meta.recs?.items||[]).find(x=>x.id===id);
 const A={
  ...KPA,
  ...TKA,
+ ...SVA,
+ ...GDA,
  newtrip:()=>openTrip(null),
  edit:()=>{const t=curTrip();t&&openTrip(t)},
  close:()=>$('#dlg').close(),
@@ -3130,7 +3788,7 @@ const A={
  pmday:el=>{pmDay(+el.dataset.v,false);if(!pmWide()){const c=$('.pmc');if(c)c.scrollIntoView({behavior:pmRM()?'auto':'smooth',block:'center'})}},
  pmstep:el=>{const t=curTrip();if(!t)return;const n=planDays(t).length;let i=(UI.pday??-1)+(+el.dataset.v);if(i<-1)i=n-1;if(i>=n)i=-1;pmDay(i,pmWide())},
  pmgo:el=>{const i=+el.dataset.v;pmDay(i,true)},
- pmfit:()=>{PM.fk='';pmShow()},
+ pmfit:()=>{PM.fk='';GM.fk='';pmShow()},
  pmcity:el=>{pmCity(el.dataset.v)},
  ts:el=>{UI.ts=el.dataset.v;FOCUS='ts-'+UI.ts;render()},
  tf:el=>{UI.tf=el.dataset.v;render()},
@@ -3279,7 +3937,7 @@ document.addEventListener('keydown',e=>{
  if(el.closest&&el.closest('.psl')&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();const b=e.key==='ArrowDown'?el.nextElementSibling:el.previousElementSibling;(b||el.closest('.ps').querySelector('input')).focus()}
 });
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='tform')saveDraft();else if(e.target.id==='phform'){if(document.activeElement&&document.activeElement.id==='ph-url')useLink();else pkSearch(($('#ph-q')?.value||'').trim())}});
-$('#dlg').addEventListener('close',()=>{$('#dlg').setAttribute('aria-label','Trip details');$('#dlg').classList.remove('wide','sheet');KP=null;TK=null;PKT++;if(needRender)render()});
+$('#dlg').addEventListener('close',()=>{$('#dlg').setAttribute('aria-label','Trip details');$('#dlg').classList.remove('wide','sheet');KP=null;TK=null;SV=null;SY=null;PKT++;if(needRender)render()});
 addEventListener('hashchange',()=>{closePS();render();scrollTo(0,0)});
 document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='eat')UI.eat=e.target.open},true);
 document.addEventListener('focusin',e=>{const el=e.target;if(el&&el.dataset&&el.dataset.pp!=null)ppInput(el)});

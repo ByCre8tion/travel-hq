@@ -1,0 +1,11 @@
+# Tripsextant key server. Deploy with: npx wrangler deploy
+# Add secrets with `npx wrangler secret put APP_TOKEN` (and GOOGLE_KEY, MAPS_BROWSER_KEY,
+# VIATOR_KEY, AEROAPI_KEY) or in the Cloudflare dashboard. Never write keys in this file.
+name = "tripsextant-keys"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+
+# Optional plain settings. Remove the # to use them.
+# [vars]
+# ALLOWED_ORIGINS = "https://bycre8tion.github.io"
+# VIATOR_BASE = "https://api.sandbox.viator.com/partner"
