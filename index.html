@@ -4016,7 +4016,7 @@ function gwPaint(w,o,P){
  }).catch(()=>{});
  if(w.route){w.route.setMap(null);w.route=null}
  if(o.route&&P.length>1)w.route=new g.Polyline({map:m,path:P.map(p=>({lat:+p.lat,lng:+p.lng})),geodesic:true,clickable:false,strokeOpacity:0,zIndex:3,icons:[{icon:{path:'M 0,-1 0,1',strokeColor:'#ffffff',strokeOpacity:.75,scale:2},offset:'0',repeat:'10px'}]});
- w.layer.set(P,w);
+ w.layer.put(P,w);
 }
 function gwFit(w,o,P){
  const g=google.maps,m=w.map,us=o.kind==='us';
@@ -4036,7 +4036,7 @@ function gwLayer(){
  if(GWL)return GWL;const g=google.maps;
  GWL=class extends g.OverlayView{
   constructor(map){super();this.box=document.createElement('div');this.box.className='gwl';this.P=[];g.OverlayView.preventMapHitsAndGesturesFrom(this.box);this.setMap(map)}
-  set(P,w){
+  put(P,w){
    this.P=P;this.box.innerHTML=P.map((p,i)=>{const c=['past','now','up','dream','rec'].includes(p.c)?p.c:'past',lab=p.lab?`<span>${esc(p.label||'')}</span>`:'';
     return p.href?`<a class="gwp ${c}" href="#${esc(p.href)}" data-i="${i}" aria-label="${esc(p.tip||p.label||'Open trip')}"><i></i>${lab}</a>`:`<span class="gwp ${c}" data-i="${i}" role="img" aria-label="${esc(p.tip||p.label||'Place')}"><i></i>${lab}</span>`}).join('');
    this.els=[...this.box.children];
