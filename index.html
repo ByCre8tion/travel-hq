@@ -1300,6 +1300,10 @@ dialog.wz:has(.ps){overflow:visible}
 .wzz{display:grid;place-items:center;min-height:160px;text-align:center}
 @media(max-width:560px){.wzo{grid-template-columns:minmax(0,1fr)}.wzo .wzb{grid-template-columns:auto minmax(0,1fr);align-items:center}.wzx{padding:12px 18px 20px}.wzd li{grid-template-columns:28px minmax(0,1fr) auto}.wzd .wzm{display:none}.wzx .dact .btn{flex:1}}
 
+.ph .pi3.phi{inset:0;margin:auto;width:34%;height:66%;max-width:104px;object-fit:contain}
+.ql>.ph .pi3.phi{width:38px;height:38px}
+.phg .phn{grid-column:1/-1}
+.dts .lnk{font-size:inherit}
 @media(prefers-reduced-motion:reduce){#det[open],.mnu{animation:none}.wzh .tr i{transition:none}}
 /* print */
 #prn{display:none}
@@ -2062,6 +2066,51 @@ function picked(el,p){
 }
 const closePS=()=>$$('.psl').forEach(b=>b.hidden=true);
 
+/* ---------- what may leave the browser: names of places, never contact details or reminders ---------- */
+// pubQ takes phone numbers, emails, links, handles and booking codes out of any text before it goes to a search.
+const pubQ=s=>String(s??'')
+ .replace(/(?:https?:\/\/|www\.|\b(?:wa|t|ig)\.me\/)\S+/gi,' ')
+ .replace(/[^\s@<>()]+@[^\s@<>()]+\.[^\s@<>()]+/g,' ')
+ .replace(/(^|[^\p{L}\p{N}])@[\p{L}\p{N}_.]{2,}/gu,'$1 ')
+ .replace(/(?<![\p{L}\p{N}])(?:\+|\()?\p{Nd}(?:[\s().\/\-\u2010-\u2015]*\p{Nd}){6,}(?![\p{L}\p{N}])/gu,m=>/^\s*[12]\d{3}\s*[-\u2010-\u2015\/]\s*[12]\d{3}\s*$/.test(m)?m:' ')
+ .replace(/(\b(?:tel|telephone|phone|whats ?app|mobile|cell|call|sms|text|fax)\b[^\p{L}\p{N}]{0,4})\+?\p{Nd}(?:[\s().\-]*\p{Nd}){3,}/giu,'$1 ')
+ .replace(/\b(?:conf(?:irmation)?|booking|reservation|ref(?:erence)?|pnr|passport|visa|ticket|order|record locator)\b\s*(?:(?:no|number|code|id|ref)\b\.?)?\s*[:#]?\s*(?=[A-Z\d-]*\d)[A-Z\d][A-Z\d-]{4,}\b/gi,' ')
+ .replace(/\s+/g,' ').replace(/^[\s,;:\u00b7|\-\u2013\u2014]+|[\s,;:\u00b7|\-\u2013\u2014]+$/g,'').replace(/\((?:tel|telephone|phone|ph|mobile|cell|whats ?app)?[\s:.]*\)/gi,'').trim();
+const NPX=/^(?:(?:please|pls|remember to|remember|don'?t forget to|need to|have to|must|todo|to do|reminder)\b[\s:,-]*)+/;
+// talking to someone: the name in it is a person, so nothing is looked up
+const NPC=/^(?:message|msg|text|call|phone|e-?mail|whats ?app|contact|ask(?! italian)|remind|reply|follow up)\b(?! of\b| in a\b)|^(?:tell|ring|dm|mail) (?:the|my|our|your|a|him|her|them|us|up|to)\b|^(?:speak|talk|write) (?:to|with)\b|\bwhats ?app\b|\b(?:on|via|through|over|by) (?:instagram|telegram|signal|messenger|facebook|wechat|sms|e-?mail|text|phone)\b/;
+const NPD="(?:the|a|an|my|our|your|some|any|all|more|extra|if|that|for|up|out|in|into|on|off|with|to|from|by|at|before|after|\\d+)";
+const NPT=new RegExp('^(?:'+[
+ // errands that never start a place's name
+ "(?:buy|bring|grab|get|pay|confirm|submit|send|download|withdraw|unpack|arrive|arrival|arriving|depart|departing|leave|leaving|meet|meet up|remember|double[ -]check|make sure|sort out|figure out|look up|sign (?:up|in)|fill (?:in|out|up)|set (?:up|an?)|wake up|get up|pick(?:ing)? up|drop(?:ping)? off|check(?:ing)?[ -]?(?:in|out|into)|hand in|top up|take out|do (?:laundry|the laundry|washing)|go (?:home|back|to (?:bed|sleep))|head (?:home|back|out|to)|back (?:to|at)|return (?:to|home|the)|be (?:at|in|on|back|ready|outside|there)|sleep(?:ing)?(?: (?:in|at|on|overnight|early|late|well))?$|sleep(?:ing)? (?:in|at|on|overnight)|stay(?:ing)? (?:in|at|with|overnight|the night)|spend the night|overnight (?:in|at|on|stay)|rest (?:in|at|day|and|up)|(?:relax|nap|chill)(?: out)?(?:$| (?:at|in|on|by|and|before|after))|free (?:time|day|morning|afternoon|evening)|travel (?:day|to|from|back)|transit day)\\b",
+ // words that also start real names (Book Soup, Pack Square, Exchange Place): only as an errand
+ "(?:pack|print|book|reserve|check|charge|exchange|apply|renew|order|find|set|clean|wash|finish|start|return|hire|change|save|plan|collect|bring|rent|fix|update|activate|register|cancel|keep|put|try to) (?:"+NPD+"\\b|(?:e-?visas?|visas?|passports?|sims?|e-?sims?|tickets?|money|cash|currency|bags?|luggage|clothes|snacks|water|insurance|flights?|hotels?|train|bus|taxi|car|driver|guide|euros?|dollars?|copies|documents|phones?|chargers?|batteries)\\b)",
+ "(?:take|catch) (?:(?:a|the|an|our|my) )?(?:nap|shower|taxi|cab|uber|bus|train|flight|shuttle|rest|break)\\b",
+ // getting there
+ "(?:(?:overnight|night|early|late|morning|afternoon|evening|red[ -]?eye|direct|connecting|domestic|international|return|private|airport) )*(?:flight|fly|flying|layover|connection|connecting flight|transfer|airport transfer|boarding)(?:$|[ :,-]+(?:to|from|back|home|at|in|out|via|with|for|lands|leaves|departs|arrives|(?:[a-z]{2} ?)?\\d+ (?:to|from|at)))",
+ "(?:(?:overnight|night|early|late|morning|afternoon|evening|the) )*(?:bus|train|taxi|cab|uber|shuttle|ferry|drive|ride|car|driver|pick-?up|drop-?off)(?:$|[ :,-]+(?:back|home|from|leaves|departs|arrives|collects|picks))",
+ // amounts: "2 printed copies", "13 to 14 hours on the wagons"
+ "\\d+(?:[.,]\\d+)?(?: ?(?:to|or|-|\\u2013) ?\\d+)? ?(?:x )?(?:printed|spare|extra|copy|copies|hours?|hrs?|h|minutes?|mins?|nights?|passports?|passport photos?|photos of|pairs?|litres?|liters?|bottles?|usd|eur|gbp|mad|mro|mru|euros?|dollars?|pounds?|ouguiyas?|dirhams?)\\b"
+].join('|')+')');
+const NPG=new Set('flight hotel hostel evisa visa sim esim card insurance passport passports printed print copy copies cash money currency atm laundry packing pack rest relax free time breakfast lunch dinner brunch coffee snack snacks drinks drink meal food sleep shower nap luggage bag bags taxi uber cab bus train car driver rental rent hire transfer check checkin checkout boarding gate layover overnight early late morning afternoon evening night day travel transit local guide meeting point call ticket tickets reservation booking confirmation document documents photo photos copies adapter charger powerbank medicine vaccine vaccination sunscreen water groceries supplies station office border embassy reception lobby terminal room bed home house apartment beach pool gym alarm start arrival departure arrive depart pickup dropoff tbd tba todo misc buffer spare extra one two three some e and or the a an to of for at in on my our your with from by back again'.split(' '));
+const npBare=x=>!x.split(/[^\p{L}\p{N}]+/u).some(w=>w&&!/^\p{Nd}+$/u.test(w)&&!NPG.has(w));
+const NPM=new Map();
+/* the part of a saved thing's name that is a place to look up, or '' when it isn't one */
+function placeOf(p){
+ const raw=String(p&&(p.name||p.title)||''),k=raw+'|'+(p&&p.kind||'')+'|'+(p&&p.look?1:0);if(NPM.has(k))return NPM.get(k);
+ const L=s=>fold(s).replace(/[^\p{L}\p{N}]/gu,''),q=pubQ(raw).slice(0,120),x=fold(q).replace(/[\u2018\u2019]/g,"'").replace(/^[^\p{L}\p{N}]+/u,'').replace(NPX,'');
+ let r=q;
+ if(L(q).length<2)r='';
+ else if(p&&p.look);
+ else if(NPC.test(x)||(L(q)!==L(raw)&&!['restaurant','hotel'].includes(p&&p.kind)))r='';
+ else if(NPT.test(x)){
+  // "Check in at Riad Kniza", "Be at the Supratours office": keep only what comes after "at"
+  const m=/\sat\s+(?:the\s+|our\s+|my\s+)?(\p{L}[\s\S]*)$/iu.exec(q),y=m&&m[1].replace(/\s+(?:at|by|before|around|from|for|on|with|to)\s[\s\S]*$/i,'').trim()||'';
+  r=y&&!/^(?:noon|midnight|night|sunrise|sunset|dawn|dusk|least|once|first|last|home|work|sea|all|same|start|end)\b/i.test(y)&&!npBare(fold(y).replace(/\bairport\b/,''))?y:'';
+ }else if(npBare(x))r='';
+ if(NPM.size>3000)NPM.clear();NPM.set(k,r);return r;
+}
+
 /* ---------- photos and places from the web ---------- */
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)),NEXT={},HOLD={};
 async function jget(u,tries=0){
@@ -2088,10 +2137,12 @@ const midOf=a=>a.length?{lat:a.reduce((v,p)=>v+p.lat,0)/a.length,lng:a.reduce((v
 const tcov=t=>t.img&&t.img.by==='you'?(t.img.url?t:null):t.stops.find(x=>x.img&&x.img.url)||null;
 const safeUrl=u=>/^https?:\/\/[^\s"'<>]+$/i.test(String(u||'').trim())?String(u).trim():'';
 async function wiki(q){
+ q=pubQ(q);if(q.length<2)return[];
  const r=await jget('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&generator=search&gsrlimit=6&prop=pageimages|coordinates|description|info&inprop=url&piprop=thumbnail&pithumbsize=1000&gsrsearch='+encodeURIComponent(q));
  return Object.values(r&&r.query&&r.query.pages||{}).sort((a,b)=>a.index-b.index).filter(p=>!/disambiguation|same term|^list of/i.test((p.description||'')+' '+p.title)).map(p=>{const c=p.coordinates&&p.coordinates[0],u=p.thumbnail&&p.thumbnail.source||'';return{title:p.title,desc:p.description||'',url:NOTPHOTO.test(decodeURIComponent(u.split('?')[0].split('/').pop()))?'':u,lat:c?c.lat:null,lng:c?c.lon:null,link:p.fullurl||'https://en.wikipedia.org/wiki/'+encodeURIComponent(p.title.replace(/ /g,'_')),credit:'Wikipedia'}});
 }
 async function cq(q,n=10){
+ q=pubQ(q);if(q.length<2)return[];
  const r=await jget('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit='+n+'&prop=imageinfo|coordinates&colimit=max&iiprop=url|size|extmetadata&iiurlwidth=960&iiextmetadatafilter=Artist|LicenseShortName&gsrsearch='+encodeURIComponent(q+' filetype:bitmap'));
  return cmap(r).sort((a,b)=>a.ix-b.ix);
 }
@@ -2109,6 +2160,7 @@ async function commons(kw,city,named){
  return{r:[],full:0};
 }
 async function photon(q,near){
+ q=pubQ(q);if(q.length<2)return[];
  let u='https://photon.komoot.io/api/?limit=6&lang=en&q='+encodeURIComponent(q);if(near&&near.lat!=null)u+='&lat='+(+near.lat).toFixed(3)+'&lon='+(+near.lng).toFixed(3);
  const r=await jget(u);
  return(r&&r.features||[]).map(f=>{const p=f.properties||{},c=f.geometry&&f.geometry.coordinates||[],cc=String(p.countrycode||'').toUpperCase(),name=p.name||p.street||q,city=p.city||p.town||p.village||p.county||'';
@@ -2124,21 +2176,20 @@ async function photoCands(q,x){
  const co=needC?await commons(kw,x.city,x.kind==='restaurant'||x.kind==='hotel').catch(()=>null):{r:[],full:1},o=co&&co.r;
  if(w==null&&co==null)throw new Error('offline');
  const LT=new Set([...toks(x.city||''),...(x.cc&&CBY[x.cc]?toks(CBY[x.cc].name):[])]),strict=!['stop','banner','clothes','person'].includes(x.kind)&&LT.size>0&&!!(ref||(x.stops||[]).length),here=(p,t)=>!strict||p.lat!=null||toks(t).some(w=>LT.has(w));
- const share=(a,b)=>{if(!a.length)return 0;const B=new Set(b);return a.filter(t=>B.has(t)).length/a.length},lim=x.near||!ref?(x.kind==='stop'?150:90):2500,b0=qt.length?qt:toks(nm),b1=b0.filter(w=>!GEN.test(w)),base=b1.length?b1:b0,isA=x.kind==='stop';
+ const share=(a,b)=>{if(!a.length)return 0;const B=new Set(b);return a.filter(t=>B.has(t)).length/a.length},lim=x.near||!ref?(x.kind==='stop'?150:90):2500,b0=qt.length?qt:toks(nm),b1=b0.filter(w=>!GEN.test(w)),base=b1.length?b1:b0,isA=x.kind==='stop',kb=isA?[]:base.filter(w=>!NPG.has(w)),hit=T=>!kb.length||kb.some(w=>T.includes(w));
  const dTo=p=>p.lat==null?null:ref?km(p,ref):(x.stops||[]).length?Math.min(...x.stops.map(s=>km(p,s))):null;
- const W=(w||[]).filter(p=>!/^\d{4}\b|crash|disaster|attack|bombing|massacre|shooting|earthquake|fire\b/i.test(p.title)&&!PERSON.test(p.desc)&&!(isA&&/\b(species|genus|subspecies)\b/i.test(p.desc))).map(p=>{const tt=toks(p.title),sh=share(base,tt.concat(toks(p.desc)));return{...p,sh,fit:share(tt,base),strong:!!base.length&&tt.includes(base[0])&&sh>=.6,d:dTo(p)}}).filter(p=>(p.d==null?!(isA&&ref):p.d<=lim||(!isA&&p.strong&&p.d<=400))&&(p.strong||p.sh>0||isA)&&here(p,p.title+' '+p.desc));
+ const W=(w||[]).filter(p=>!/^\d{4}\b|crash|disaster|attack|bombing|massacre|shooting|earthquake|fire\b/i.test(p.title)&&!PERSON.test(p.desc)&&!(isA&&/\b(species|genus|subspecies)\b/i.test(p.desc))).map(p=>{const tt=toks(p.title),sh=share(base,tt.concat(toks(p.desc)));return{...p,sh,fit:share(tt,base),strong:!!base.length&&tt.includes(base[0])&&sh>=.6,d:dTo(p)}}).filter(p=>(p.d==null?!(isA&&ref):p.d<=lim||(!isA&&p.strong&&p.d<=400))&&(p.strong||p.sh>0&&hit(toks(p.title+' '+p.desc))||isA)&&here(p,p.title+' '+p.desc));
  const g=await pG,far=p=>{const d=dTo(p);return d!=null&&d>lim};
- const O=(o||[]).filter(p=>!far(p)&&here(p,p.title)).map((p,i)=>({...p,sc:(co&&co.full?2:0)+share(base,toks(p.title))+(p.lat!=null&&ref?.4:0)-i*.01}));
- const G=(g||[]).map((p,i)=>{const sh=share(base,toks(p.title));return{...p,sc:sh>0?2.6+sh-i*.005:nb?-9:.3-i*.01}}).filter(p=>p.sc>-1);
+ const O=(o||[]).filter(p=>!far(p)&&here(p,p.title)&&hit(toks(p.title))).map((p,i)=>({...p,sc:(co&&co.full?2:0)+share(base,toks(p.title))+(p.lat!=null&&ref?.4:0)-i*.01}));
+ const G=(g||[]).map((p,i)=>{const sh=share(base,toks(p.title));return{...p,sc:sh>0&&hit(toks(p.title))?2.6+sh-i*.005:nb||p.d>(x.kind==='photo'?.4:.12)?-9:.3-i*.01}}).filter(p=>p.sc>-1);
  const all=[...W.filter(p=>p.url).map(p=>({...p,sc:(p.strong?3+p.fit:isA?1.5+p.sh:p.sh*1.5)-(isA&&p.lat==null?2:0)})),...O,...G].sort((a,b)=>b.sc-a.sc);
  const seen=new Set();let list=all.filter(p=>{if(seen.has(p.url))return false;seen.add(p.url);return true}).slice(0,12).map(p=>({url:p.url,big:p.big||'',link:p.link,credit:p.credit,v:4}));
- if(!list.length&&strict){const c=x.stop&&x.stop.lat!=null?x.stop:own?x.near:null;if(c){const gg=await cgeo(c,own&&c===x.near?1000:1500).catch(()=>null);for(const p of gg||[])if(list.length<8&&!seen.has(p.url)){seen.add(p.url);list.push({url:p.url,big:'',link:p.link,credit:p.credit,v:4})}}}
  const wl=[...W.filter(p=>p.strong),...W.filter(p=>!p.strong)].find(p=>p.lat!=null&&(ref?p.d!=null:true));
  return PH[key]={list,wloc:wl?{lat:wl.lat,lng:wl.lng}:null};
 }
 async function locate(q,stops){
  if(!stops.length){const p=(await photon(q))[0];return p?{lat:p.lat,lng:p.lng,cc:p.cc,st:p.st,where:p.sub}:null}
- const qt=toks(q),ov=p=>{const n=new Set(toks(p.name));return qt.length?qt.filter(x=>n.has(x)).length/qt.length:0};
+ const qt=toks(q),qk=qt.filter(w=>!NPG.has(w)),ov=p=>{const n=new Set(toks(p.name));if(qk.length&&!qk.some(w=>n.has(w)))return 0;return qt.length?qt.filter(x=>n.has(x)).length/qt.length:0};
  const best=r=>{let b=null;for(const p of r){const o=ov(p);if(!o)continue;for(const s of stops){const d=km(p,s);if(d!=null&&d<=90){const sc=o-d/900;if(!b||sc>b.sc)b={p,s,d,sc}}}}return b},more=(b,b2)=>b2&&(!b||b2.sc>b.sc)?b2:b,ok=b=>b&&b.sc>=.5;
  let b=best(await photon(q));
  if(!ok(b))b=more(b,best(await photon(q,stops[0])));
@@ -2179,7 +2230,7 @@ function ctxOf(r,o){
  const nq=(n,x)=>[n,x].filter(Boolean).filter((v,i,a)=>i===0||!fold(a[0]).includes(fold(v))).join(' ');
  if(r.c==='trips'&&r.l==='stops'){const t=S.trips.find(x=>x.id===r.id),oth=(t?t.stops:[]).filter(x=>x.id!==o.id&&x.lat!=null),hc=o.cc||topCC(oth);return{guess:!o.cc,st:o.st||'',name:o.name,q:nq(o.name,hc==='US'?(o.cc?SBY[o.st]?.name:''):CBY[hc]?.name),kind:'stop',stops:[],near:o.lat!=null?o:null,bias:o.lat!=null?o:midOf(oth),cc:hc,city:''}}
  if(r.c==='trips'&&!r.l){const st=o.stops.find(x=>x.lat!=null)||o.stops[0];return{name:st?st.name:o.name,q:st?nq(st.name,st.cc==='US'?SBY[st.st]?.name:CBY[st.cc]?.name):o.name,kind:'stop',stops:[],near:st&&st.lat!=null?st:null,city:''}}
- if(r.c==='trips'){const t=S.trips.find(x=>x.id===r.id),ps=pinned(t),st=o.sid&&ps.find(s=>s.id===o.sid)||(ps.length===1?ps[0]:null);return{q:o.name||o.title||'',kind:o.kind,stops:o.sid&&st&&o.lat==null?[st]:ps,np:ps.length,near:o.lat!=null?o:st,own:o.lat!=null,city:st?st.name:'',cc:st?st.cc||'':topCC(ps),stop:st}}
+ if(r.c==='trips'){const t=S.trips.find(x=>x.id===r.id),ps=pinned(t),st=o.sid&&ps.find(s=>s.id===o.sid)||(ps.length===1?ps[0]:null);return{q:placeOf(o),kind:o.kind,stops:o.sid&&st&&o.lat==null?[st]:ps,np:ps.length,near:o.lat!=null?o:st,own:o.lat!=null,city:st?st.name:'',cc:st?st.cc||'':topCC(ps),stop:st}}
  if(r.c==='bucket')return{st:o.st||'',name:o.name,q:[o.name,where(o)].filter(Boolean).join(' '),kind:'stop',stops:[],near:o.lat!=null?o:null,bias:o.lat!=null?o:null,cc:o.cc||'',city:''};
  const t=o.trip&&S.trips.find(x=>x.id===o.trip),ps=pinned(t),q=o.scope==='trip'&&t?(t.stops[0]?.name||t.name):(o.place||o.city||o.title);
  return{q,kind:o.scope==='city'||o.scope==='trip'?'stop':'place',stops:o.lat!=null?[]:ps,near:o.lat!=null?o:ps[0]||null,own:o.lat!=null,city:o.scope==='place'||o.scope==='event'?(o.city||ps[0]?.name||''):''};
@@ -2192,8 +2243,11 @@ async function enrich(r,mode){
  let o=getRef(r);const m0=mode||'',fail=()=>PDONE.delete(refKey(r)+m0);if(!o)return;
  if(mode&&mode.startsWith('loc'))mode='loc';
  if(!mode&&o.img!==undefined)return;
+ const c=ctxOf(r,o);
+ // a reminder or a message to someone, not a place: nothing is sent, and it shows its icon
+ if(!c.q&&r.c==='trips'&&r.l==='places'){let ch=0;if(o.img===undefined){o.img=null;ch=1}if((o.lk||0)<(c.np||0)){o.lk=c.np;ch=1}if(ch)saveRef(r);return}
+ if(!c.q||c.q.length<2)return;
  if(navigator.onLine===false){fail();return}
- const c=ctxOf(r,o);if(!c.q||c.q.length<2)return;
  const area=r.l==='stops'||r.c==='bucket',needLoc=o.lat==null&&r.l!=='itinerary',old=o.img===undefined||o.img===null||(o.img.by!=='you'&&!o.img.v);
  let loc=null,netErr=false;
  if(needLoc)loc=await(area?locArea(c):locate(c.q,c.stops)).catch(()=>{netErr=true;return null});
@@ -2212,7 +2266,7 @@ async function enrich(r,mode){
  saveRef(r);photoRender();
 }
 async function nextPhoto(r){
- const o=getRef(r);if(!o)return;const c=ctxOf(r,o);let pc;
+ const o=getRef(r);if(!o)return;const c=ctxOf(r,o);let pc;if(!c.q){openPicker(r);return}
  try{pc=await photoCands(c.q,{name:c.name,near:c.near,own:c.own,bias:c.bias,kind:c.kind,city:c.city,stops:c.stops,cc:c.cc,stop:c.stop})}catch(e){toast('Couldn\u2019t reach the photo search. Check your connection.');return}
  const L=pc.list,cur=getRef(r);if(!cur)return;
  if(!L.length||(L.length===1&&cur.img&&cur.img.url===L[0].url)){toast('No other photos found for this one');return}
@@ -2250,7 +2304,7 @@ function openPicker(r){
  const d=$('#dlg');d.setAttribute('aria-label','Change photo');
  d.innerHTML=`<form id="phform" class="dlg"><div class="hd"><h2>${r.c==='banner'?`${esc(BNAME[r.id]||'Page')} <em>banner</em>`:`Photo for <em>${esc(pkName(r,o))}</em>`}</h2><button type="button" class="ib" data-a="close" aria-label="Close">\u00d7</button></div>
  <div class="phq"><input id="ph-q" value="${esc(c.q||'')}" aria-label="Search for photos" placeholder="Search for photos" autocomplete="off"><button type="submit" class="btn sm">Search</button></div>
- <div id="ph-grid" class="phg" aria-live="polite"></div>
+ <div id="ph-grid" class="phg" aria-live="polite">${c.q?'':'<p class="fnt phn">Type what to look for, like a place and its city, or add your own photo below.</p>'}</div>
  <p id="ph-msg" class="fnt phm" role="status"></p>
  <div class="phx"><label class="btn gh sm phu">Upload your own<input type="file" id="ph-file" accept="image/*"></label><button type="button" class="btn gh sm" data-a="phlink">Paste a link</button>${o.img&&o.img.url?`<button type="button" class="btn gh sm" data-a="phnone">${r.c==='banner'?'Use the default':'No photo'}</button>`:''}</div>
  <div id="ph-lk" class="phq" hidden><input id="ph-url" inputmode="url" placeholder="https://\u2026 link to an image" aria-label="Image link"><button type="button" class="btn sm" data-a="phurl">Use link</button></div></form>`;
@@ -2536,8 +2590,8 @@ function plinks(t,p){
  if(safeUrl(web))L.push(['web','Website',safeUrl(web)]);
  if(safeUrl(ig))L.push(['ig','Instagram',safeUrl(ig)]);
  {const wl=wikiLink(p);if(wl)L.push(['wiki','Wikipedia',wl])}
- const st=stopOf(t,p),q=[p.name,st&&fold(st.name)!==fold(p.name)?st.name:'',st&&CBY[st.cc]?CBY[st.cc].name:''].filter(Boolean).join(', ');
- if(p.name){L.push(['map','Google Maps','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)]);L.push(['amap','Apple Maps',amPlace(q,p)])}
+ const nm=placeOf(p)||(p.lat!=null?pubQ(p.name):''),st=stopOf(t,p),q=[nm,st&&fold(st.name)!==fold(nm)?st.name:'',st&&CBY[st.cc]?CBY[st.cc].name:''].filter(Boolean).join(', ');
+ if(nm){L.push(['map','Google Maps','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)]);L.push(['amap','Apple Maps',amPlace(q,p)])}
  return L;
 }
 const linkBtns=(t,p)=>{const L=plinks(t,p);return L.length?`<span class="lks">${L.map(([k,l,u])=>`<a class="ib lk" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(l)}: ${esc(p.name)} (opens a new tab)" title="${esc(l)}">${k==='map'?MAPI:k==='amap'?ico('map-trifold',18):k==='wiki'?ico('book-open-text',18):SOCI[k]}</a>`).join('')}</span>`:''};
@@ -3434,7 +3488,7 @@ const GDC=new Map(),GPH=new Map();
 const GPL={PRICE_LEVEL_FREE:'Free',PRICE_LEVEL_INEXPENSIVE:'$',PRICE_LEVEL_MODERATE:'$$',PRICE_LEVEL_EXPENSIVE:'$$$',PRICE_LEVEL_VERY_EXPENSIVE:'$$$$'};
 function gLabel(p){const c=GDC.get(p.id),d=c&&c.d;return UI.gd===p.id?'Hide Google details':d&&d.rating!=null?`${d.rating.toFixed(1)} on Google Maps`:'Rating and hours'}
 function gRow(t,p){
- if(!svcOn('google')||!p.name)return'';const open=UI.gd===p.id;
+ if(!svcOn('google')||!p.gp&&!placeOf(p))return'';const open=UI.gd===p.id;
  return`<div class="gdr"><button type="button" class="lnk gbt" id="gd-${p.id}" data-a="gd" data-i="${p.id}" aria-expanded="${open}" aria-controls="gpx-${p.id}">${ico('star',14)}<span class="gbl">${esc(gLabel(p))}</span></button></div>${open?`<div class="gpx" id="gpx-${p.id}" aria-live="polite">${gBody(t,p)}</div>`:''}`;
 }
 const gT=(iso,utc)=>{const ms=Date.parse(iso||'');if(!isFinite(ms)||utc==null)return'';const d=new Date(ms+utc*6e4),m=d.getUTCHours()*60+d.getUTCMinutes();return tfmt(m)};
@@ -3463,7 +3517,7 @@ async function gLoad(tid,pid,force){
  GDC.set(pid,{busy:true});gPaint(pid);
  try{
   let gp=p.gp;
-  if(!gp){const t=T(),st=stopOf(t,p),pin=p.lat!=null?p:st&&st.lat!=null?st:null,q=[p.name,st&&fold(st.name)!==fold(p.name)?st.name:'',st&&CBY[st.cc]?CBY[st.cc].name:''].filter(Boolean).join(', ');
+  if(!gp){const t=T(),st=stopOf(t,p),pin=p.lat!=null?p:st&&st.lat!=null?st:null,nm=placeOf(p)||pubQ(p.name),q=[nm,st&&fold(st.name)!==fold(nm)?st.name:'',st&&CBY[st.cc]?CBY[st.cc].name:''].filter(Boolean).join(', ');
    const r=await svc('g/find',{q,...(pin?{lat:+pin.lat,lng:+pin.lng}:{})});
    if(!r.id){GDC.set(pid,{err:'Google Maps didn\u2019t find this place. Paste its Google Maps link with \u201cNot this place?\u201d'});UI.gfix=pid;gPaint(pid);return}
    gp=r.id;p=P();if(!p)return;p.gp=gp;saveTrip(T())}
@@ -3481,7 +3535,7 @@ async function gFix(pid){
  const t=curTrip(),p=t&&t.places.find(x=>x.id===pid),inp=$('#gfx-'+pid);if(!p||!inp)return;const u=inp.value.trim();
  if(!/^https:\/\/(maps\.app\.goo\.gl|goo\.gl|(www\.|maps\.)?google\.[a-z.]{2,6})\//i.test(u)){toast('Paste a link from Google Maps. Use Share, then Copy link');inp.focus();return}
  GDC.set(pid,{busy:true});UI.gfix=null;gPaint(pid);
- try{const g=await svc('g/link',{u}),q=g.name||p.name,r=await svc('g/find',{q,...(g.lat!=null&&g.lng!=null?{lat:g.lat,lng:g.lng}:{})});
+ try{const g=await svc('g/link',{u}),q=g.name||pubQ(p.name),r=await svc('g/find',{q,...(g.lat!=null&&g.lng!=null?{lat:g.lat,lng:g.lng}:{})});
   if(!r.id){GDC.set(pid,{err:'Google Maps didn\u2019t find the place in that link.'});gPaint(pid);return}
   p.gp=r.id;if(p.lat==null&&g.lat!=null&&g.lng!=null){p.lat=g.lat;p.lng=g.lng}saveTrip(t);GDC.delete(pid);await gLoad(t.id,pid,true);toast(`Matched ${p.name} to the place in your link`);
  }catch(e){GDC.set(pid,{err:e.message});gPaint(pid)}
@@ -3496,7 +3550,7 @@ const vtHome=x=>x.cur===cur()?+x.from:toHome(+x.from,x.cur);
 const vMoney=x=>{const h=vtHome(x);return h!=null?money(h):lmoney(+x.from,x.cur)};
 const vMins=x=>x.minsTo&&x.minsTo>x.mins?`${fmtDur(x.mins)} to ${fmtDur(x.minsTo)}`:x.mins?fmtDur(x.mins):'';
 function vRow(t,p){
- const v=p.vt;if(!VK.has(p.kind)||!v||!Array.isArray(v.r))return'';
+ const v=p.vt;if(!VK.has(p.kind)||!placeOf(p)||!v||!Array.isArray(v.r))return'';
  const L=v.r.filter(x=>x&&vOk(x.url)&&+x.from>0&&/^[A-Z]{3}$/.test(x.cur||''));if(!L.length)return'';
  fx();const lo=L.reduce((a,x)=>{const h=vtHome(x);return h!=null&&(a==null||h<a.h)?{h,x}:a},null),open=UI.vt===p.id;
  return`<div class="vtr"><button type="button" class="lnk vbt" id="vt-${p.id}" data-a="vt" data-i="${p.id}" aria-expanded="${open}" aria-controls="vtl-${p.id}">${ico('ticket',15)}${open?'Hide tours':`Tours from ${lo?money(lo.h):vMoney(L[0])} on Viator`}</button></div>${open?`<ul class="vtl" id="vtl-${p.id}">${L.map((x,i)=>`<li>${vImg(x.img)?`<img src="${esc(vImg(x.img))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<div class="vtx"><a href="${esc(vOk(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a><span class="fnt">${[x.rating?`\u2605 ${(+x.rating).toFixed(1)}${x.n?' ('+(+x.n).toLocaleString()+')':''}`:'',vMins(x),x.free?'Free cancellation':''].filter(Boolean).map(esc).join(' \u00b7 ')}</span></div><div class="vtp"><b class="num">${esc(vMoney(x))}</b><small>from, per person</small><button type="button" class="btn gh sm" data-a="vtuse" data-i="${p.id}" data-v="${i}" aria-label="Use ${esc(vMoney(x))} per person as the cost of ${esc(p.name)}">Use as cost</button></div></li>`).join('')}</ul><p class="fnt vtn">Prices and booking from Viator. Opens viator.com.</p>`:''}`;
@@ -3505,13 +3559,13 @@ let VTB=false,VTT=0;
 const vtSoon=()=>{if(!svcOn('viator'))return;clearTimeout(VTT);VTT=setTimeout(vtRun,1200)};
 async function vtRun(){
  if(VTB||navigator.onLine===false||!svcOn('viator'))return;const t=curTrip();if(!t)return;
- const C=t.places.filter(p=>VK.has(p.kind)&&p.name&&(!p.vt||!p.vt.at||p.vt.q!==p.name||Date.now()-p.vt.at>14*864e5)).slice(0,12);if(!C.length)return;
+ const C=t.places.filter(p=>VK.has(p.kind)&&placeOf(p)&&(!p.vt||!p.vt.at||p.vt.q!==placeOf(p)||Date.now()-p.vt.at>14*864e5)).slice(0,12);if(!C.length)return;
  VTB=true;const c=VCUR.includes(cur())?cur():'USD';let n=0;
  try{for(const p of C){
   const st=stopOf(t,p);
   if(st&&st.vd===undefined){try{const r=await svc('v/dest',{q:[st.name,CBY[st.cc]?.name].filter(Boolean).join(', ')});st.vd=/^\d{1,9}$/.test(r.id||'')?r.id:''}catch(e){if(e.status!==404)throw e;st.vd=''}}
-  const r=await svc('v/search',{q:p.name,dest:st&&st.vd||'',cur:c});
-  p.vt={at:Date.now(),q:p.name,r:(Array.isArray(r.results)?r.results:[]).slice(0,3).map(x=>({code:str(x.code,30),title:str(x.title,160),from:+x.from||0,cur:/^[A-Z]{3}$/.test(x.cur||'')?x.cur:c,url:vOk(x.url),rating:+x.rating||0,n:+x.n||0,mins:+x.mins||0,minsTo:+x.minsTo||0,img:vImg(x.img),free:!!x.free})).filter(x=>x.url&&x.title)};
+  const vq=placeOf(p),r=await svc('v/search',{q:vq,dest:st&&st.vd||'',cur:c});
+  p.vt={at:Date.now(),q:vq,r:(Array.isArray(r.results)?r.results:[]).slice(0,3).map(x=>({code:str(x.code,30),title:str(x.title,160),from:+x.from||0,cur:/^[A-Z]{3}$/.test(x.cur||'')?x.cur:c,url:vOk(x.url),rating:+x.rating||0,n:+x.n||0,mins:+x.mins||0,minsTo:+x.minsTo||0,img:vImg(x.img),free:!!x.free})).filter(x=>x.url&&x.title)};
   n++;await sleep(700)}
  }catch(e){}finally{VTB=false;if(n){saveTrip(t);soon()}}
 }
@@ -4355,7 +4409,7 @@ function gwLayer(){
 // Nothing is sent until you tap one: then Uber or Apple gets the two places' map points and names.
 const hoLL=p=>p&&p.lat!=null&&p.lng!=null&&isFinite(+p.lat)&&isFinite(+p.lng);
 const hoXY=p=>`${(+p.lat).toFixed(5)},${(+p.lng).toFixed(5)}`;
-const hoName=p=>p&&(p.name||(((curTrip()||{}).places||[]).find(x=>x.id===p.id)||{}).name)||'';
+const hoName=p=>pubQ(p&&(p.name||(((curTrip()||{}).places||[]).find(x=>x.id===p.id)||{}).name)||'');
 function uberUrl(a,b){
  const n=x=>encodeURIComponent(str(x||'',60)),q=['action=setPickup'];a=a&&{...a,name:hoName(a)};b={...b,name:hoName(b)};
  if(hoLL(a)){q.push(`pickup[latitude]=${(+a.lat).toFixed(5)}`,`pickup[longitude]=${(+a.lng).toFixed(5)}`);if(a.name)q.push(`pickup[nickname]=${n(a.name)}`)}else q.push('pickup=my_location');
@@ -4422,8 +4476,10 @@ function detDraw(force){
 const fr=(l,c,id)=>`<div class="fld">${id?`<label class="frl" for="${id}">${l}</label>`:`<span class="frl">${l}</span>`}<div class="frc">${c}</div></div>`;
 const detTop=(txt,back)=>`<div class="dtb">${back?`<button type="button" class="ib" data-a="detback" id="det-bk" aria-label="Back">${ico('arrow-left',18)}</button>`:''}<span class="fnt">${txt}</span><button type="button" class="ib" id="det-x" data-a="detx" aria-label="Close">\u00d7</button></div>`;
 const lnkPills=(t,p)=>plinks(t,p).map(([k,l,u])=>`<a class="btn gh sm" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(l)}: ${esc(p.name)} (opens a new tab)">${k==='map'?MAPI:k==='amap'?ico('map-trifold',16):k==='wiki'?ico('book-open-text',16):SOCI[k]}${esc(l)}</a>`).join('');
-const detPhoto=(t,p)=>{const im=phImg(p,p.name);return`<button type="button" class="ph dtp phb" data-a="phedit" ${refAttrs({c:'trips',id:t.id,l:'places',i:p.id})} aria-label="Change photo for ${esc(p.name)}">${im}${p.img===undefined?'<span class="phl">Finding a photo\u2026</span>':''}<span class="phe" aria-hidden="true">${PEN}</span></button>`};
-const whereTxt=(t,p)=>{const st=p.sid&&t.stops.find(s=>s.id===p.sid),dk=st&&km(p,st);return[p.where,st&&dk!=null?(dk>=1?dist(dk)+' from '+st.name:p.where?'':'In '+st.name):''].filter(Boolean).join(' \u00b7 ')||(p.lat!=null?'On the map':p.img===undefined?'Looking it up\u2026':'No map pin yet')};
+const seek=p=>p.img===undefined&&!!placeOf(p);
+const phIco=(t,p)=>piImg(piKey(t,{title:p.name,note:p.note,pid:p.id}),'phi').replace(/ alt="[^"]*"/,' alt=""');
+const detPhoto=(t,p)=>{const im=phImg(p,p.name);return`<button type="button" class="ph dtp phb" data-a="phedit" ${refAttrs({c:'trips',id:t.id,l:'places',i:p.id})} aria-label="${im?'Change photo':'Add a photo'} for ${esc(p.name)}">${im||(seek(p)?'<span class="phl">Finding a photo\u2026</span>':phIco(t,p))}<span class="phe" aria-hidden="true">${PEN}</span></button>`};
+const whereTxt=(t,p)=>{const st=p.sid&&t.stops.find(s=>s.id===p.sid),dk=st&&km(p,st);return[p.where,st&&dk!=null?(dk>=1?dist(dk)+' from '+st.name:p.where?'':'In '+st.name):''].filter(Boolean).join(' \u00b7 ')||(p.lat!=null?'On the map':!placeOf(p)?'No map pin':p.img===undefined?'Looking it up\u2026':'No map pin yet')};
 /* where a saved thing stands: on a day, an idea, or not placed */
 function whenOf(t,p){
  const D=planDays(t),L=t.itinerary.filter(x=>x.pid===p.id&&D.includes(x.date)),ix=[...new Set(L.map(x=>D.indexOf(x.date)))].sort((a,b)=>a-b),sk=(t.planSkip||[]).includes(p.id);
@@ -4440,7 +4496,7 @@ function detIt(t){
  const p=x.pid&&t.places.find(z=>z.id===x.pid)||null,leg=x.kind==='transport',D=planDays(t),i=D.indexOf(x.date),md=!!(x.allday&&p&&p.kind!=='restaurant'&&p.kind!=='hotel'),nm=md?p.name:x.title;
  const MD=md?t.itinerary.filter(z=>z.allday&&z.pid===p.id):[],o=mvOpts(t),d=i>=0?D[i]:x.date;
  const ttl=md?`<textarea class="inl dtn" id="dt-n" rows="1" data-l="places" data-i="${p.id}" data-k="name" aria-label="Name">${esc(p.name)}</textarea>`:`<textarea class="inl dtn" id="dt-n" rows="1" data-l="itinerary" data-i="${x.id}" data-k="title" aria-label="${leg?'Travel':'Plan'}">${esc(x.title)}</textarea>`;
- const to=leg&&x.to&&!modesOf(x).includes('flight')&&!/^(?:your|my|our|back|home)\b/i.test(x.to)?x.to+(x.sid?', '+stopName(t,x.sid):''):'';
+ const to=leg&&x.to&&!modesOf(x).includes('flight')&&!/^(?:your|my|our|back|home)\b/i.test(x.to)?pubQ(x.to)+(x.sid?', '+stopName(t,x.sid):''):'';
  const cost=x.part&&p?'':fr('Cost',costChip(t,p||x,p?'places':'itinerary',nm));
  return detTop(esc([i>=0?dayLbl(t,i):'Not on a day',isD(d)?fmt(d,{weekday:'short',month:'short',day:'numeric'}):''].filter(Boolean).join(' \u00b7 ')))+
  `${p&&!leg&&p.img&&p.img.url?detPhoto(t,p):''}<div class="dth">${piBtn(t,x,'')}<div class="dthx">${ttl}<div class="fnt dts">${[x.kind==='food'&&slotOf(x)?ML[slotOf(x)]:leg?modeName(x.mode||'drive'):'',MD.length>1?`${MD.length} days`:'',x.auto&&!x.pin?'Suggested for you':'',p?esc(whereTxt(t,p)):''].filter(Boolean).join(' \u00b7 ')}</div></div></div>
@@ -4458,7 +4514,7 @@ function detPl(t){
  const D=planDays(t),sk=(t.planSkip||[]).includes(p.id),w=whenOf(t,p),md=ndays(p)>1&&p.kind!=='restaurant',so=t.stops.length>1?stopOf(t,p):null,hot=p.kind==='hotel';
  const own=!!(p.web||p.ig);
  return detTop(esc((PK.find(k=>k[0]===p.kind)||[,'Place'])[1]),DT.from)+detPhoto(t,p)+
- `<div class="dth"><div class="dthx"><textarea class="inl dtn" id="dt-n" rows="1" data-l="places" data-i="${p.id}" data-k="name" aria-label="Name">${esc(p.name)}</textarea><div class="fnt dts">${esc(whereTxt(t,p))}</div></div>${hot?'':`<button type="button" class="hrt${HP===p.id?' pop':''}" id="hrt-${p.id}" data-a="want" data-i="${p.id}" aria-pressed="${!sk}" aria-label="Want ${esc(p.name)}" title="${sk?'An idea for now. Tap to plan it':'Wanted. Tap to keep it as an idea'}">${ico(sk?'heart':'f-heart',22)}</button>`}</div>
+ `<div class="dth"><div class="dthx"><textarea class="inl dtn" id="dt-n" rows="1" data-l="places" data-i="${p.id}" data-k="name" aria-label="Name">${esc(p.name)}</textarea><div class="fnt dts">${esc(whereTxt(t,p))}${p.lat==null&&!placeOf(p)&&placeOf({...p,look:1})?` \u00b7 <button type="button" class="lnk" id="dt-lk" data-a="lookup" data-i="${p.id}">Look it up on the map</button>`:''}</div></div>${hot?'':`<button type="button" class="hrt${HP===p.id?' pop':''}" id="hrt-${p.id}" data-a="want" data-i="${p.id}" aria-pressed="${!sk}" aria-label="Want ${esc(p.name)}" title="${sk?'An idea for now. Tap to plan it':'Wanted. Tap to keep it as an idea'}">${ico(sk?'heart':'f-heart',22)}</button>`}</div>
  <p class="dtw ${w.c}">${w.c==='on'&&w.i!=null?`<button type="button" class="lnk" data-a="goday" data-v="${w.i}">On ${esc(w.s)}</button>`:esc(w.c==='idea'?'An idea for now. Tap the heart to plan it.':w.c==='no'?'Didn\u2019t fit in the plan. Pick a day, or shorten the time it needs.':w.s)}</p>
  <div class="frs">${hot||!D.length?'':fr(md?'First day':'Day',`<select id="dt-fd" data-l="places" data-i="${p.id}" data-k="fday" data-r>${opts([['',md?'Starts any day':'Any day'],...D.map((d,i)=>[d,dayLbl(t,i)+(isD(d)?' \u00b7 '+fmt(d,{weekday:'short',month:'short',day:'numeric'}):'')])],p.fday||'')}</select>`,'dt-fd')+(md?'':fr('Set time',`<input type="time" id="dt-ft" data-l="places" data-i="${p.id}" data-k="ftime" data-r value="${esc(p.ftime||'')}">`,'dt-ft'))+fr('Time needed',`<select id="dt-du" data-l="places" data-i="${p.id}" data-k="dur" data-r>${opts([['','About '+fmtDur(durOf({...p,dur:0}))],...DUR.map(([v,l])=>[String(v),l]),...(p.kind==='restaurant'?[]:MDAYS)],md?'d'+ndays(p):String(p.dur||''))}</select>`,'dt-du')}
  ${t.stops.length>1?fr('Stop',`<select id="dt-st" data-l="places" data-i="${p.id}" data-k="sid" data-r>${so?'':'<option value="" selected>Pick a stop</option>'}${opts(t.stops.map(x=>[x.id,x.name]),so?so.id:'')}</select>`,'dt-st'):''}
@@ -4502,7 +4558,7 @@ function pcard(t,p){
  const heart=hot?'':`<button type="button" class="hrt${HP===p.id?' pop':''}" id="hrt-${p.id}" data-a="want" data-i="${p.id}" aria-pressed="${!sk}" aria-label="Want ${esc(p.name)}" title="${sk?'An idea for now. Tap to plan it':'Wanted. Tap to keep it as an idea'}">${ico(sk?'heart':'f-heart',20)}</button>`;
  const chk=`<input type="checkbox" data-l="places" data-i="${p.id}" data-k="done" data-r ${p.done?'checked':''} aria-label="Done: ${esc(p.name)}">`;
  const tx=`<button type="button" class="qb" id="pc-${p.id}" data-a="dt" data-l="places" data-i="${p.id}"><b class="prn">${esc(p.name)}</b><span class="qs"><span class="qw ${w.c}">${esc(w.s)}</span>${meals}${list?`<span class="qn">${esc(wt)}</span>`:''}</span>${list?'':`<span class="fnt qwh">${esc(wt)}</span>`}</button>`;
- const pic=`<div class="ph">${phImg(p,'')}${p.img===undefined?'<span class="phl">Finding a photo\u2026</span>':''}</div>`,cst=costTxt(t,p,'places');
+ const pic=`<div class="ph">${phImg(p,'')||(seek(p)?'<span class="phl">Finding a photo\u2026</span>':phIco(t,p))}</div>`,cst=costTxt(t,p,'places');
  return list?`<article class="ql${p.done?' isdone':''}${sk&&!hot?' idea':''}">${pic}${tx}<span class="qx">${cst}${heart}${chk}</span></article>`
  :`<article class="pcd qp${p.done?' isdone':''}${sk&&!hot?' idea':''}">${pic}${tx}<span class="qx">${chk}${cst||'<span></span>'}${heart}</span></article>`;
 }
@@ -4785,6 +4841,7 @@ const BPA={
  dt:el=>detOpen(el.dataset.l==='itinerary'?'it':'pl',el.dataset.i,el.dataset.v||(DT?DT.from:null)),
  detx:()=>detClose(),
  detback:()=>{if(DT&&DT.from)detOpen('it',DT.from)},
+ lookup:el=>{const t=curTrip(),p=t&&t.places.find(x=>x.id===el.dataset.i);if(!p)return;p.look=1;p.lk=0;if(!(p.img&&p.img.by==='you')){delete p.img;delete p.imgI}const k=refKey({c:'trips',id:t.id,l:'places',i:p.id});PNULL.delete(k);for(const d of[...PDONE])if(d.startsWith(k))PDONE.delete(d);saveTrip(t);render();$('#det-x')?.focus()},
  detmap:el=>{const i=+el.dataset.v,t=curTrip(),x=DT&&t&&t.itinerary.find(z=>z.id===DT.id),pid=x?x.pid:null;detClose(()=>{UI.tt='itinerary';UI.mapo=true;render();pmDay(i,pmWide());dbOn(i);if(!pmWide()){const c=$('.pmc');if(c)c.scrollIntoView({behavior:pmRM()?'auto':'smooth',block:'center'})}if(pid)setTimeout(()=>{try{if(GM.el&&GM.el.isConnected)gmPop(pid);else if(PM.map)pmPop(pid)}catch(e){}},900)})},
  goday:el=>{const i=+el.dataset.v;detClose(()=>goDay(i))},
  fold:el=>{const t=curTrip();if(!t)return;const d=planDays(t)[+el.dataset.v];(UI.fold=UI.fold||{})[fkey(t,d)]=!folded(t,d);FOCUS=el.id;render()},
@@ -5231,7 +5288,7 @@ document.addEventListener('change',e=>{const el=e.target;if(!el.matches)return;
  if(el.dataset.tp){const t=curTrip(),p=t&&el.value&&t.places.find(z=>z.id===el.value);if(p){const d=el.dataset.tp;addThing(t,d,p);const n=document.querySelector(`[data-tp="${d}"]`);if(n)n.focus()}return}
  if(el.id==='ex-rc'){const f=el.files&&el.files[0];el.value='';scanReceipt(f);return}
  if(el.dataset.exs){const t=curTrip(),e=t&&t.expenses.find(x=>x.id===el.dataset.exs);if(e){if(el.value==='all')e.split=members(t);else if(el.value==='mine')delete e.split;saveTrip(t);soon()}return}
- if(el.matches('[data-l="places"][data-k="name"],[data-l="itinerary"][data-k="title"]')){const t=curTrip(),it=t&&t[el.dataset.l].find(x=>x.id===el.dataset.i);if(it){const mine=!!(it.img&&it.img.by==='you'),rk=refKey({c:'trips',id:t.id,l:el.dataset.l,i:it.id});if(!mine&&it.img!==undefined){delete it.img;delete it.imgI}if(el.dataset.l==='places'){it.lat=null;it.lng=null;it.where='';it.lk=0}for(const k of[...PDONE])if(k.startsWith(rk)&&/^(loc\d*|photo|fix)?$/.test(k.slice(rk.length)))PDONE.delete(k);saveTrip(t);soon()}}
+ if(el.matches('[data-l="places"][data-k="name"],[data-l="itinerary"][data-k="title"]')){const t=curTrip(),it=t&&t[el.dataset.l].find(x=>x.id===el.dataset.i);if(it){const mine=!!(it.img&&it.img.by==='you'),rk=refKey({c:'trips',id:t.id,l:el.dataset.l,i:it.id});if(!mine&&it.img!==undefined){delete it.img;delete it.imgI}if(el.dataset.l==='places'){it.lat=null;it.lng=null;it.where='';it.lk=0;delete it.look}for(const k of[...PDONE])if(k.startsWith(rk)&&/^(loc\d*|photo|fix)?$/.test(k.slice(rk.length)))PDONE.delete(k);saveTrip(t);soon()}}
  if(el.matches('[data-gb="name"]')){const g=curGuide(),n=fold(el.value.trim()),o=g&&n&&S.guides.find(x=>x!==g&&x.by&&fold(x.by.name||'')===n);if(o){const b=g.by||(g.by={});let ch=0;for(const k of['img','ig','tt','yt','web'])if(!b[k]&&o.by[k]){b[k]=o.by[k];ch=1}if(ch){put('guides',g.id);soon()}}}
  if(el.matches('[data-l="clothes"][data-k="url"]')){const t=curTrip(),x=t&&t.clothes.find(z=>z.id===el.dataset.i);if(x){if(!normUrl(x.url)&&x.img&&x.img.by==='link'){delete x.img;saveTrip(t)}if(normUrl(x.url))clPreview(t.id,x.id);soon()}}
  if(el.matches('[data-l="places"][data-k="sid"]')){const t=curTrip(),p=t&&t.places.find(x=>x.id===el.dataset.i),x=p&&t.stops.find(z=>z.id===p.sid),d=p&&x?km(p,x):null;if(d!=null&&d>150){p.lat=null;p.lng=null;p.where='';p.lk=0;if(!(p.img&&p.img.by==='you'))delete p.img;PDONE.delete(refKey({c:'trips',id:t.id,l:'places',i:p.id}));saveTrip(t)}}
