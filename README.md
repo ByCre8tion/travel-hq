@@ -2,6 +2,7 @@
 
 A personal travel tracker: trips, a world and US map, a travel calendar, countries and states visited, and per-trip itineraries, budgets, packing lists, clothes lists and reservations.
 
+- **Five trip tabs:** each trip opens on Overview, Plan, Things, Money and Tickets. Packing, clothes and documents sit under **Get ready** on Overview, and guides sit beside Things to do. On a phone the tabs move to a bar at the bottom of the screen.
 - **Things to do by stop:** on a trip with several stops, activities, restaurants and places to stay are grouped under each city, each with its own add box.
 - **Days needed:** the Itinerary tab works out about how many days each city needs from what you add there, plus travel between them. Leave the dates empty and it plans around that estimate, or type your own number of days.
 - **Budget that fills itself in:** add a cost to a hotel, restaurant, activity, plan or reservation and it is added to the right budget category (stay, food, activities, transport, shopping, cash on hand). Type your own number in a category to override it.
@@ -28,6 +29,7 @@ What the app sends to other services:
 - To find photos and locations, it sends the names of the places, plans and guides you add, with the trip's rough area (not your notes), to Wikipedia, Wikimedia Commons and Photon (an OpenStreetMap search by Komoot). Photo credits are shown under each photo.
 - When you paste a shop link on the Clothes tab, it sends that link to r.jina.ai (by Jina AI) to read the item's photo, name and price.
 - Map buttons open Google Maps with the place's name and city, only when you click one. Website and Instagram buttons open the link you saved.
+- Each page load gets its fonts from Google Fonts and the map drawing code (d3, TopoJSON) from cdnjs. Icons are [Phosphor Icons](https://phosphoricons.com) (MIT licence), built into the page.
 - The first time you scan a receipt, it downloads the Tesseract.js text reader from jsDelivr. The receipt photo itself is not sent anywhere.
 
 Use **Back up** (in the banner at the top) to download a copy of your trips, guides and friends, and **Restore** to load that file in another browser or after clearing browser data. Restoring adds what's in the file and keeps what's already there.
