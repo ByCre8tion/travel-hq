@@ -758,6 +758,27 @@ button.bt:active{transform:scale(.97)}
 .wxd small{color:var(--fnt)}
 .wxd .wxp{color:var(--sky)}
 @media(prefers-reduced-motion:reduce){.bt{transition:none}button.bt:active{transform:none}}
+.tkacts{display:flex;gap:8px;flex-wrap:wrap}
+.tkdrop{display:grid;justify-items:center;gap:6px;padding:28px 16px;border:1.5px dashed var(--line2);border-radius:18px;text-align:center;color:var(--ink);cursor:pointer;transition:background-color .15s,border-color .15s}
+.tkdrop b{font-weight:600;font-size:16px}
+.tkdrop:hover,.tkdz.over{background:rgba(128,185,255,.07);border-color:var(--sky)}
+.tkdrop:focus-within{outline:2px solid var(--sky);outline-offset:2px}
+.tkhint{margin:10px 0 0;font-size:13.5px;color:var(--fnt)}
+.card.tkdz{transition:background-color .15s,box-shadow .15s}
+.card.tkdz.over{box-shadow:inset 0 0 0 1.5px var(--sky)}
+.tpx{display:grid;gap:8px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,rgba(128,185,255,.13),rgba(128,185,255,.03));border:1px solid rgba(128,185,255,.22)}
+.tp-h{font-size:13px;color:var(--mut)}
+.tp-r{display:grid;grid-template-columns:auto minmax(24px,1fr) auto;align-items:center;gap:12px}
+.tp-r b{font:700 34px/1 var(--wide);font-stretch:125%;letter-spacing:.01em;overflow-wrap:anywhere}
+.tp-l{display:flex;align-items:center;gap:8px;color:var(--sky)}
+.tp-l::before,.tp-l::after{content:"";flex:1;border-top:1.5px dashed rgba(128,185,255,.45)}
+.tp-t{display:flex;justify-content:space-between;font:600 15px/1 var(--wide);font-stretch:112%;color:var(--ink)}
+.tp-c{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--mut)}
+.tp-c b{font:650 15px/1 var(--wide);font-stretch:112%;color:var(--ink);margin-left:3px}
+.rsx summary{cursor:pointer;color:var(--mut);font-size:14px;padding:4px 0;min-height:32px;display:flex;align-items:center}
+.rsx[open] summary{margin-bottom:8px}
+@media(max-width:640px){.tp-r b{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.tkdrop,.card.tkdz{transition:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1123,8 +1144,8 @@ const TT={
  },
  reservations(t){
   const L=t.reservations.slice().sort((a,b)=>((a.date||'9')+(a.time||''))<((b.date||'9')+(b.time||''))?-1:1),tot=L.reduce((a,r)=>a+(+r.cost||0),0);
-  return`<section class="card glow"><div class="hd"><div><h2>Reservations</h2><p class="mut">${plural(L.length,'booking')}${tot?' · '+money(tot)+' total':''}</p></div><button type="button" class="btn" data-a="addres">Add reservation</button></div></section>
-  ${L.map(r=>`<section class="card rs"><div class="rsh"><select class="inl rk" data-l="reservations" data-i="${r.id}" data-k="kind" data-r aria-label="Type">${opts(RK,r.kind)}</select><input id="rs-${r.id}" class="inl big" data-l="reservations" data-i="${r.id}" data-k="title" value="${esc(r.title)}" placeholder="What\u2019s booked" aria-label="Reservation"><button type="button" class="ib" data-a="rm" data-l="reservations" data-i="${r.id}" aria-label="Delete reservation">×</button></div><div class="f4">${[['date','Date','date'],['time','Time','time'],['provider','Provider','text'],['conf','Confirmation','text']].map(([k,l,ty])=>`<label>${l}<input type="${ty}" data-l="reservations" data-i="${r.id}" data-k="${k}" value="${esc(r[k]??'')}"${ty==='text'?'':' data-r'}${ty==='number'?' inputmode="decimal" min="0"':''}></label>`).join('')}<div class="rcost"><span>Cost</span>${costChip(t,r,'reservations',r.title||'this booking')}</div></div><label>Notes<input data-l="reservations" data-i="${r.id}" data-k="notes" value="${esc(r.notes||'')}" placeholder="Address, check-in time, seat numbers"></label></section>`).join('')||'<section class="card"><p class="mut">Flights, stays, cars, tours and dinner bookings go here.</p></section>'}`;
+  return`<section class="card glow tkdz"><div class="hd"><div><h2>Tickets &amp; <em>bookings</em></h2><p class="mut">${plural(L.length,'booking')}${tot?' · '+money(tot)+' total':''}</p></div><div class="tkacts"><button type="button" class="btn gh" data-a="addres">Add by hand</button><button type="button" class="btn" data-a="tkopen">${ico('upload-simple',16)}Import a ticket</button></div></div><p class="tkhint">Drop a Wallet pass, a PDF or a screenshot here, or paste a booking email. It\u2019s read in your browser and never uploaded.</p></section>
+  ${L.map(r=>`<section class="card rs"><div class="rsh"><select class="inl rk" data-l="reservations" data-i="${r.id}" data-k="kind" data-r aria-label="Type">${opts(RK,r.kind)}</select><input id="rs-${r.id}" class="inl big" data-l="reservations" data-i="${r.id}" data-k="title" value="${esc(r.title)}" placeholder="What\u2019s booked" aria-label="Reservation"><button type="button" class="ib" data-a="rm" data-l="reservations" data-i="${r.id}" aria-label="Delete reservation">×</button></div>${passView(t,r)}<div class="f4">${[['date','Date','date'],['time','Time','time'],['provider','Provider','text'],['conf','Confirmation','text']].map(([k,l,ty])=>`<label>${l}<input type="${ty}" data-l="reservations" data-i="${r.id}" data-k="${k}" value="${esc(r[k]??'')}"${ty==='text'?'':' data-r'}${ty==='number'?' inputmode="decimal" min="0"':''}></label>`).join('')}<div class="rcost"><span>Cost</span>${costChip(t,r,'reservations',r.title||'this booking')}</div></div>${rsMore(r)}<label>Notes<input data-l="reservations" data-i="${r.id}" data-k="notes" value="${esc(r.notes||'')}" placeholder="Address, check-in time, seat numbers"></label></section>`).join('')||'<section class="card"><p class="mut">Flights, stays, cars, tours and dinner bookings go here. Import a ticket to fill one in for you.</p></section>'}`;
  },
  packing(t){
   const L=t.packing,d=L.filter(x=>x.done).length,cats=[...new Set([...PCATS,...L.map(x=>x.cat)])];
@@ -2688,6 +2709,148 @@ async function wdRun(){
 }
 const wdSoon=()=>{clearTimeout(WDT);WDT=setTimeout(wdRun,1500)};
 
+/* ---------- ticket import: Wallet passes, PDFs, screenshots, pasted emails (all read in the browser) ---------- */
+const LIBS={
+ zip:{src:'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',sri:'sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG',g:'JSZip'},
+ pdf:{src:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',sri:'sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e',g:'pdfjsLib'}
+};
+const PDFW={src:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js',sri:'sha384-SnzOobpRMLXZ52iJvZm/C0fYw0OQemTXzTjIsdsfMcrCtCEe9qgzxTd3RSklO5x2'};
+const LIBP={};
+const loadLib=k=>LIBP[k]||(LIBP[k]=new Promise((res,rej)=>{const L=LIBS[k];if(window[L.g])return res(window[L.g]);const sc=document.createElement('script');sc.src=L.src;sc.integrity=L.sri;sc.crossOrigin='anonymous';sc.referrerPolicy='no-referrer';sc.onload=()=>window[L.g]?res(window[L.g]):rej(new Error('load'));sc.onerror=()=>rej(new Error('load'));document.head.appendChild(sc)}).catch(e=>{LIBP[k]=null;throw e}));
+let PDFWP=null;
+async function pdfText(buf){
+ const lib=await loadLib('pdf');
+ if(!PDFWP)PDFWP=fetch(PDFW.src,{integrity:PDFW.sri,referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw new Error('load');return r.blob()}).then(b=>{lib.GlobalWorkerOptions.workerPort=new Worker(URL.createObjectURL(new Blob([b],{type:'text/javascript'})));return true}).catch(e=>{PDFWP=null;throw e});
+ await PDFWP;
+ const doc=await lib.getDocument({data:new Uint8Array(buf),isEvalSupported:false,disableAutoFetch:true}).promise;let out='';
+ try{for(let i=1;i<=Math.min(4,doc.numPages);i++){const tc=await(await doc.getPage(i)).getTextContent();out+=tc.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('')+'\n'}}finally{doc.destroy()}
+ return out;
+}
+/* text helpers */
+const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12,january:1,february:2,march:3,april:4,june:6,july:7,august:8,september:9,october:10,november:11,december:12};
+const p2=n=>String(n).padStart(2,'0');
+function tkDates(txt){
+ const out=[],ok=(y,m,d)=>y>=2000&&y<=2100&&m>=1&&m<=12&&d>=1&&d<=31,add=(i,y,m,d)=>{if(y<100)y+=2000;if(ok(y,m,d))out.push([i,`${y}-${p2(m)}-${p2(d)}`])};
+ const us=/^en-(US|PH)$/i.test(navigator.language||'');let m;
+ const R=[[/\b(20\d\d)-(\d{1,2})-(\d{1,2})\b/g,x=>[+x[1],+x[2],+x[3]]],
+  [/\b(\d{1,2})(?:st|nd|rd|th)?[ \-.]?(jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*\.?,?[ \-.]?(\d{2,4})\b/gi,x=>[+x[3],MON[x[2].toLowerCase()],+x[1]]],
+  [/\b(jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?,? (\d{4})\b/gi,x=>[+x[3],MON[x[1].toLowerCase()],+x[2]]],
+  [/\b(\d{1,2})[\/.](\d{1,2})[\/.](\d{2,4})\b/g,x=>{let a=+x[1],b=+x[2];const dm=a>12||(!us&&b<=12);return dm?[+x[3],b,a]:[+x[3],a,b]}]];
+ for(const[re,f]of R){re.lastIndex=0;while((m=re.exec(txt))){const[y,mo,d]=f(m);add(m.index,y,mo,d)}}
+ return out.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).filter((v,i,a)=>a.indexOf(v)===i);
+}
+const tkTime=s=>{const m=/(\d{1,2})[:.h](\d{2})\s*([ap])?\.?m?\.?/i.exec(s||'');if(!m)return'';let h=+m[1];const mi=+m[2];if(m[3]){const pm=/p/i.test(m[3]);if(h===12)h=pm?12:0;else if(pm)h+=12}return h<24&&mi<60?`${p2(h)}:${p2(mi)}`:''};
+const AIRL=Object.fromEntries('AA American Airlines|DL Delta|UA United|WN Southwest|AS Alaska Airlines|B6 JetBlue|NK Spirit|F9 Frontier|HA Hawaiian Airlines|AC Air Canada|WS WestJet|BA British Airways|VS Virgin Atlantic|AF Air France|KL KLM|LH Lufthansa|LX SWISS|OS Austrian|SN Brussels Airlines|IB Iberia|VY Vueling|FR Ryanair|U2 easyJet|W6 Wizz Air|TP TAP Air Portugal|AZ ITA Airways|SK SAS|AY Finnair|EI Aer Lingus|A3 Aegean|TK Turkish Airlines|PC Pegasus|MS EgyptAir|NP Nile Air|EK Emirates|EY Etihad|QR Qatar Airways|SV Saudia|GF Gulf Air|WY Oman Air|RJ Royal Jordanian|ME Middle East Airlines|FZ flydubai|G9 Air Arabia|ET Ethiopian Airlines|KQ Kenya Airways|SA South African Airways|AT Royal Air Maroc|QF Qantas|VA Virgin Australia|NZ Air New Zealand|SQ Singapore Airlines|CX Cathay Pacific|JL Japan Airlines|NH ANA|KE Korean Air|OZ Asiana|CI China Airlines|BR EVA Air|TG Thai Airways|MH Malaysia Airlines|GA Garuda Indonesia|PR Philippine Airlines|VN Vietnam Airlines|AI Air India|6E IndiGo|CA Air China|MU China Eastern|CZ China Southern|AM Aeromexico|AV Avianca|LA LATAM|CM Copa Airlines|AR Aerolineas Argentinas|G3 GOL|AD Azul'.split('|').map(x=>[x.slice(0,2),x.slice(3)]));
+const NOTIATA=new Set('THE AND FOR YOU ARE NOT PNR VIP USD EUR GBP EGP AED SAR GMT UTC CET EET PST EST MST CST REF NON END TAX FEE ALL VAT PDF ETA ETD AIR BAG SEQ ROW DEP ARR GRP ONE TWO NEW OLD MRS MR DR'.split(' '));
+function parseTicket(txt){
+ txt=String(txt||'').replace(/\r/g,'');const T=txt.replace(/[ \t]+/g,' '),low=T.toLowerCase(),g=re=>{const m=re.exec(T);return m?m[1].trim():''};
+ const r={kind:'other',title:'',date:'',time:'',arr:'',from:'',to:'',fno:'',term:'',gate:'',seat:'',board:'',provider:'',conf:'',notes:''};
+ // route
+ let m=/\b([A-Z]{3})\s*(?:→|->|—|–|-|>|✈|\bto\b)\s*([A-Z]{3})\b/.exec(T);
+ if(m&&!NOTIATA.has(m[1])&&!NOTIATA.has(m[2])&&m[1]!==m[2]){r.from=m[1];r.to=m[2]}
+ else{const c=[...T.matchAll(/\(([A-Z]{3})\)/g)].map(x=>x[1]).filter(x=>!NOTIATA.has(x));if(c.length>=2&&c[0]!==c[1]){r.from=c[0];r.to=c[1]}}
+ r.fno=g(/\bflight(?:\s*(?:no\.?|number|#))?\s*:?\s*([A-Z0-9]{2}\s?\d{1,4}[A-Z]?)\b/i).replace(/\s+/g,' ').toUpperCase();
+ if(!r.fno&&r.from){const f=/\b((?:[A-Z]{2}|[A-Z]\d|\d[A-Z]))\s?(\d{2,4})\b/.exec(T);if(f&&!NOTIATA.has(f[1]))r.fno=f[1]+' '+f[2]}
+ r.seat=g(/\bseat(?:\s*(?:no\.?|number))?\s*:?\s*(\d{1,2}[A-K])\b/i).toUpperCase();
+ r.gate=g(/\bgate\s*:?\s*([A-Z]?\d{1,3}[A-Z]?)\b/i).toUpperCase();
+ r.term=g(/\bterminal\s*:?\s*([A-Z0-9]{1,2})\b/i).toUpperCase();
+ r.board=tkTime(g(/\bboard(?:ing)?(?:\s*time)?\s*:?\s*(\d{1,2}[:.h]\d{2}\s*(?:[ap]\.?m\.?)?)/i));
+ r.conf=([...T.matchAll(/\b(?:booking|confirmation|reservation|PNR)[ \t]*(?:reference|ref\.?|code|number|no\.?|#)?[ \t]*:?[ \t]*([A-Z0-9]{5,12})\b/gi)].map(x=>x[1]).find(c=>/\d/.test(c)||/^[A-Z]{5,8}$/.test(c))||'');
+ // kind
+ r.kind=r.from&&(r.fno||/flight|boarding|airline|airways|\bair\b/.test(low))?'flight':/check-?in date|check-?out|\bhotel\b|\bresort\b|\bnights?\b|airbnb|guest house/.test(low)?'stay':/\btrain\b|\brail|\bcoach\b|carriage|platform|\bbus\b/.test(low)?'train':/car rental|rental car|pick-?up location|drop-?off location/.test(low)?'car':/table for|restaurant|dinner|lunch|brunch/.test(low)?'dining':/\btour\b|ticket|admission|entry|excursion|museum|tickets?/.test(low)?'tour':'other';
+ // dates and times
+ const D=tkDates(T);
+ if(r.kind==='stay'){const ci=tkDates(g(/check-?in(?:\s*date)?\s*:?\s*([^\n]{0,40})/i))[0],co=tkDates(g(/check-?out(?:\s*date)?\s*:?\s*([^\n]{0,40})/i))[0];r.date=ci||D[0]||'';if(co&&co!==r.date)r.notes=`Check-out ${co}`}else r.date=D[0]||'';
+ const TM=[...T.matchAll(/\b([01]?\d|2[0-3])[:.]([0-5]\d)(?:\s*([ap])\.?m\.?)?(?![\d:])/gi)].map(x=>tkTime(x[0])).filter(Boolean).filter(x=>x!==r.board);
+ r.time=TM[0]||'';if(r.kind==='flight'||r.kind==='train')r.arr=TM.find(x=>x!==r.time)||'';
+ // who
+ const LN=T.split('\n').map(l=>l.trim()).filter(Boolean),pv=/\b((?:[A-Z][\p{L}&'.]*[ ]){0,3}(?:Air(?:lines|ways)?|Airlines|Hotels?|Resorts?|Rail(?:ways)?|Tours?|Travel|Cruises?|Express))\b/u.exec(T);
+ r.provider=(r.kind==='flight'&&AIRL[(r.fno||'').slice(0,2)])||(pv?pv[1].trim().slice(0,40):'')||g(/\b([A-Z][a-z]+Air)\b/);
+ if(r.kind==='stay'){const hn=LN.find(l=>l.length<=70&&/hotel|resort|\binn\b|palace|suites|lodge|hostel|riad|\bcamp\b|villa|guest ?house|sofitel|marriott|hilton|hyatt|four seasons|kempinski|steigenberger|m[o\u00f6]venpick|novotel|ibis|radisson|sheraton|westin|intercontinental|ritz|fairmont|accor/i.test(l)&&!/reservation|confirm|booking|dear|thank|check|receipt|invoice|nights?\b/i.test(l));if(hn)r.provider=hn.slice(0,60)}
+ r.title=r.kind==='flight'?[r.fno||'Flight',r.from&&r.to?`${r.from} \u2192 ${r.to}`:''].filter(Boolean).join(' '):r.kind==='stay'?(r.provider||'Stay'):r.provider||'';
+ return r;
+}
+function parsePass(pj){
+ const st=['boardingPass','eventTicket','generic','coupon','storeCard'].find(k=>pj[k])||'generic',P=pj[st]||{},F=['headerFields','primaryFields','secondaryFields','auxiliaryFields','backFields'].flatMap(k=>(P[k]||[]).map(f=>({...f,_g:k}))),val=f=>f&&f.value!=null?String(f.value).trim():'';
+ const find=re=>F.find(f=>re.test(String(f.key||''))||re.test(String(f.label||'')));
+ const tt=P.transitType||'',r={kind:st==='boardingPass'?(/Air/.test(tt)?'flight':/Train|Bus/.test(tt)?'train':'other'):st==='eventTicket'?'tour':'other',title:'',date:'',time:'',arr:'',from:'',to:'',fno:'',term:'',gate:'',seat:'',board:'',provider:String(pj.organizationName||'').slice(0,40),conf:'',notes:''};
+ const iso=s=>{const m=/^(\d{4}-\d\d-\d\d)T(\d\d:\d\d)/.exec(String(s||''));return m?[m[1],m[2]]:null};
+ if(st==='boardingPass'){const pr=(P.primaryFields||[]);r.from=val(pr[0]).slice(0,40);r.to=val(pr[1]).slice(0,40)}
+ r.fno=val(find(/flight|train|service|^fl/i)).slice(0,12);
+ r.gate=val(find(/gate/i)).slice(0,8);r.seat=val(find(/seat/i)).slice(0,8);r.term=val(find(/term/i)).slice(0,8);
+ const bf=find(/board/i);r.board=iso(val(bf))?iso(val(bf))[1]:tkTime(val(bf));
+ r.conf=val(find(/conf|pnr|booking|record|reservation|locator/i)).replace(/[^\w-]/g,'').slice(0,12);
+ const dt=iso(pj.relevantDate)||iso(val(F.find(f=>f.dateStyle&&iso(f.value)&&!/board|arriv/i.test((f.key||'')+(f.label||'')))));
+ if(dt){r.date=dt[0];r.time=dt[1]}
+ const af=F.find(f=>/arriv/i.test((f.key||'')+' '+(f.label||'')));if(af)r.arr=iso(val(af))?iso(val(af))[1]:tkTime(val(af));
+ if(!r.date){const t2=parseTicket(F.map(f=>`${f.label||''} ${val(f)}`).join('\n'));r.date=t2.date;r.time=r.time||t2.time}
+ if(!r.provider&&r.kind==='flight')r.provider=AIRL[r.fno.replace(/\s/g,'').slice(0,2)]||'';
+ r.title=String(pj.description||'').slice(0,80)||[r.provider,r.fno].filter(Boolean).join(' ');
+ if(r.kind==='flight'||r.kind==='train')r.title=[r.fno||r.provider,r.from&&r.to?`${r.from} \u2192 ${r.to}`:''].filter(Boolean).join(' ')||r.title;
+ return r;
+}
+/* the import sheet */
+let TK=null;
+function tkOpen(){
+ const t=curTrip();if(!t)return;TK={tid:t.id,stage:'pick',msg:'',r:null,txt:''};const d=$('#dlg');d.classList.add('wide');d.setAttribute('aria-label','Import a ticket');tkDraw();d.showModal();
+}
+function tkDraw(){
+ const k=TK,d=$('#dlg');if(!k)return;const t=S.trips.find(x=>x.id===k.tid);if(!t)return;
+ if(k.stage==='pick'){
+  d.innerHTML=`<form class="dlg tk" id="tk-f"><div class="hd"><h2>Import a <em>ticket</em></h2><button type="button" class="ib" data-a="close" aria-label="Close">\u00d7</button></div>
+  <label class="tkdrop tkdz" for="tk-file">${ico('upload-simple',26)}<b>Choose or drop a ticket</b><span class="mut">A Wallet pass (.pkpass), a PDF, or a screenshot of a booking</span><input type="file" id="tk-file" class="sr" accept=".pkpass,application/vnd.apple.pkpass,application/pdf,.pdf,image/*"></label>
+  <label>Or paste the confirmation email<textarea id="tk-txt" rows="5" placeholder="Paste the text of a booking email here">${esc(k.txt)}</textarea></label>
+  <p class="fnt" id="tk-msg" role="status" aria-live="polite">${esc(k.msg||'Your ticket is read here in the browser. It isn\u2019t uploaded anywhere.')}</p>
+  <div class="kpf"><span></span><button type="button" class="btn" data-a="tkread">Read the pasted text</button></div></form>`;
+  return;
+ }
+ const r=k.r,D=planDays(t),di=r.date?D.indexOf(r.date):-1,f=(key,l,ty='text',ex='')=>`<label>${l}<input type="${ty}" data-tk="${key}" value="${esc(r[key]||'')}"${ex}></label>`;
+ d.innerHTML=`<form class="dlg tk" id="tk-f"><div class="hd"><h2>Check the <em>details</em></h2><button type="button" class="ib" data-a="close" aria-label="Close">\u00d7</button></div>
+ <p class="mut">${esc(k.msg)} Fix anything that looks wrong, then add it.</p>
+ <div class="f4"><label>Type<select data-tk="kind">${opts(RK,r.kind)}</select></label>${f('title','Name')}${f('date','Date','date')}${f('time',r.kind==='stay'?'Check-in':'Leaves','time')}</div>
+ ${r.kind==='flight'||r.kind==='train'?`<div class="f4">${f('from','From',  'text',' autocapitalize="characters"')}${f('to','To','text',' autocapitalize="characters"')}${f('fno',r.kind==='flight'?'Flight':'Train or bus')}${f('arr','Arrives','time')}${f('term','Terminal')}${f('gate','Gate')}${f('seat','Seat')}${f('board','Boards','time')}</div>`:''}
+ <div class="f4">${f('provider','Provider')}${f('conf','Confirmation')}</div>${f('notes','Notes')}
+ <p class="fnt">${di>=0?`It goes on ${esc(dayLbl(t,di))}.`:r.date&&D.length&&isD(D[0])?'That date is outside this trip\u2019s days.':''}</p>
+ <div class="kpf"><button type="button" class="btn gh" data-a="tkback">Back</button><button type="submit" class="btn">Add to Tickets</button></div></form>`;
+}
+const tkMsg=m=>{if(!TK)return;TK.msg=m;const e=$('#tk-msg');if(e)e.textContent=m};
+async function tkFile(f){
+ if(!TK||!f)return;const n=(f.name||'').toLowerCase(),ty=f.type||'';
+ if(f.size>25e6){tkMsg('That file is too big. Try one under 25 MB.');return}
+ try{
+  let r=null,how='';
+  if(/\.pkpass$/.test(n)||/apple\.pkpass/.test(ty)){tkMsg('Opening the Wallet pass\u2026');const Z=await loadLib('zip'),z=await Z.loadAsync(f),pf=z.file('pass.json');if(!pf)throw new Error('nopass');r=parsePass(JSON.parse((await pf.async('string')).replace(/^\uFEFF/,'')));how='Read from the Wallet pass.'}
+  else if(/\.pdf$/.test(n)||ty==='application/pdf'){tkMsg('Reading the PDF\u2026');const tx=await pdfText(await f.arrayBuffer());if(!tx.trim())throw new Error('empty');r=parseTicket(tx);how='Read from the PDF.'}
+  else if(/^image\//.test(ty)){tkMsg('Reading the screenshot\u2026 The first one takes a little longer.');const tx=await ocr(await shrink(f,2200));if(!tx.trim())throw new Error('empty');r=parseTicket(tx);how='Read from the screenshot.'}
+  else{tkMsg('That kind of file can\u2019t be read. Try a .pkpass, a PDF or a screenshot.');return}
+  if(!TK)return;TK.r=r;TK.stage='review';TK.msg=how;tkDraw();setTimeout(()=>{const x=$('#tk-f input[data-tk="title"]');x&&x.focus()},40);
+ }catch(e){tkMsg(e&&e.message==='load'?'The reader couldn\u2019t load. Check your connection and try again.':e&&e.message==='nopass'?'That doesn\u2019t look like a Wallet pass.':'Nothing readable was found in that file. You can paste the booking email instead.')}
+}
+function tkSave(){
+ const k=TK;if(!k||!k.r)return;const t=S.trips.find(x=>x.id===k.tid);if(!t)return;const r=k.r,id=uid();
+ const o={id,kind:r.kind,title:str(r.title,80),date:isD(r.date)?r.date:'',time:/^\d\d:\d\d$/.test(r.time)?r.time:'',provider:str(r.provider,40),conf:str(r.conf,20),cost:null,notes:str(r.notes,200)};
+ for(const f of['from','to','fno','arr','term','gate','seat','board'])if(r[f])o[f]=str(r[f],40);
+ t.reservations.push(o);saveTrip(t);const D=planDays(t),di=o.date?D.indexOf(o.date):-1;TK=null;$('#dlg').close();UI.tt='tickets';tabFix();render();toast(`Added ${o.title||'the ticket'}${di>=0?` to ${dayLbl(t,di)}`:''}`,()=>{t.reservations=t.reservations.filter(x=>x.id!==id);saveTrip(t);render()});
+}
+/* a pass-style header for flights and trains */
+function passView(t,r){
+ if(!(r.kind==='flight'||r.kind==='train')||!(r.from&&r.to))return'';const D=planDays(t),di=r.date?D.indexOf(r.date):-1,ic=r.kind==='flight'?'airplane-tilt':'train';
+ const ch=[['Terminal',r.term],['Gate',r.gate],['Seat',r.seat],['Boards',r.board?tfmt(toMin(r.board)):'']].filter(x=>x[1]);
+ return`<div class="tpx"><div class="tp-h">${esc([di>=0?dayLbl(t,di):r.date?fmt(r.date,{weekday:'short',month:'short',day:'numeric'}):'',[r.provider,r.fno].filter(Boolean).join(' ')].filter(Boolean).join(' \u00b7 '))}</div><div class="tp-r"><b class="num">${esc(r.from)}</b><span class="tp-l" aria-hidden="true">${ico(ic,18)}</span><b class="num">${esc(r.to)}</b><span class="sr">from ${esc(r.from)} to ${esc(r.to)}</span></div>${r.time||r.arr?`<div class="tp-t"><span>${r.time?esc(tfmt(toMin(r.time))):''}</span><span>${r.arr?esc(tfmt(toMin(r.arr))):''}</span></div>`:''}${ch.length?`<div class="tp-c">${ch.map(([l,v])=>`<span>${l} <b>${esc(v)}</b></span>`).join('')}</div>`:''}</div>`;
+}
+const rsMore=r=>r.kind==='flight'||r.kind==='train'?`<details class="rsx"${r.from?'':' open'}><summary>${r.kind==='flight'?'Flight':'Trip'} details</summary><div class="f4">${[['from','From'],['to','To'],['fno',r.kind==='flight'?'Flight':'Train or bus'],['arr','Arrives','time'],['term','Terminal'],['gate','Gate'],['seat','Seat'],['board','Boards','time']].map(([k,l,ty])=>`<label>${l}<input type="${ty||'text'}" data-l="reservations" data-i="${r.id}" data-k="${k}" value="${esc(r[k]||'')}" data-r></label>`).join('')}</div></details>`:'';
+const TKA={
+ tkopen:()=>tkOpen(),
+ tkread:()=>{if(!TK)return;const x=$('#tk-txt'),v=x?x.value:'';TK.txt=v;if(!v.trim()){tkMsg('Paste the booking email first.');x&&x.focus();return}TK.r=parseTicket(v);TK.stage='review';TK.msg='Read from the pasted text.';tkDraw();setTimeout(()=>{const y=$('#tk-f input[data-tk="title"]');y&&y.focus()},40)},
+ tkback:()=>{if(!TK)return;TK.stage='pick';TK.msg='';tkDraw()},
+};
+document.addEventListener('change',e=>{const el=e.target;if(!el)return;if(el.id==='tk-file'&&el.files&&el.files[0])tkFile(el.files[0]);else if(el.dataset&&el.dataset.tk&&TK&&TK.r){TK.r[el.dataset.tk]=el.value;if(el.dataset.tk==='kind'||el.dataset.tk==='date')tkDraw()}});
+document.addEventListener('input',e=>{const el=e.target;if(el&&el.dataset&&el.dataset.tk&&TK&&TK.r&&el.tagName==='INPUT')TK.r[el.dataset.tk]=el.value});
+document.addEventListener('submit',e=>{if(e.target&&e.target.id==='tk-f'){e.preventDefault();if(TK&&TK.stage==='review')tkSave()}});
+document.addEventListener('dragover',e=>{const z=e.target&&e.target.closest&&e.target.closest('.tkdz');if(z&&e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){e.preventDefault();z.classList.add('over')}});
+document.addEventListener('dragleave',e=>{const z=e.target&&e.target.closest&&e.target.closest('.tkdz');if(z&&!z.contains(e.relatedTarget))z.classList.remove('over')});
+document.addEventListener('drop',e=>{const z=e.target&&e.target.closest&&e.target.closest('.tkdz');if(!z||!e.dataTransfer||!e.dataTransfer.files.length)return;e.preventDefault();z.classList.remove('over');const f=e.dataTransfer.files[0];if(!TK)tkOpen();tkFile(f)});
+
 /* ---------- legs: drive and walk times (FOSSGIS OSRM) ---------- */
 const ldist=k=>{if(MI){const m=k*.621;return m<10?m.toFixed(1)+' mi':Math.round(m)+' mi'}return k<1?Math.max(10,Math.round(k*100)*10)+' m':(k<10?k.toFixed(1):Math.round(k))+' km'};
 let LEGC=null,LEGT=null;
@@ -2955,6 +3118,7 @@ async function restore(f){
 const recBy=id=>(S.meta.recs?.items||[]).find(x=>x.id===id);
 const A={
  ...KPA,
+ ...TKA,
  newtrip:()=>openTrip(null),
  edit:()=>{const t=curTrip();t&&openTrip(t)},
  close:()=>$('#dlg').close(),
@@ -3115,7 +3279,7 @@ document.addEventListener('keydown',e=>{
  if(el.closest&&el.closest('.psl')&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();const b=e.key==='ArrowDown'?el.nextElementSibling:el.previousElementSibling;(b||el.closest('.ps').querySelector('input')).focus()}
 });
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='tform')saveDraft();else if(e.target.id==='phform'){if(document.activeElement&&document.activeElement.id==='ph-url')useLink();else pkSearch(($('#ph-q')?.value||'').trim())}});
-$('#dlg').addEventListener('close',()=>{$('#dlg').setAttribute('aria-label','Trip details');$('#dlg').classList.remove('wide','sheet');KP=null;PKT++;if(needRender)render()});
+$('#dlg').addEventListener('close',()=>{$('#dlg').setAttribute('aria-label','Trip details');$('#dlg').classList.remove('wide','sheet');KP=null;TK=null;PKT++;if(needRender)render()});
 addEventListener('hashchange',()=>{closePS();render();scrollTo(0,0)});
 document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='eat')UI.eat=e.target.open},true);
 document.addEventListener('focusin',e=>{const el=e.target;if(el&&el.dataset&&el.dataset.pp!=null)ppInput(el)});

@@ -4,6 +4,7 @@ A personal travel tracker: trips, a world and US map, a travel calendar, countri
 
 - **Plan map:** the Plan tab shows a street map beside your days, with a pin for every stay, activity and restaurant (restaurants show B, L or D for the meal). Pick a day, or on a wide screen just scroll, and the map shows that day's stops in order, the route between them, and rough 15-minute walk and drive rings around your hotel. Tap a pin to see which day it's on.
 - **Hearts:** tap the heart on anything in Things to do. Hearted things get planned into your days; things without a heart stay as ideas and are left out. Ideas Claude suggests start without a heart. **Plan these days** plans everything you've hearted.
+- **Import tickets:** on the Tickets tab, drop in a Wallet pass (.pkpass), a PDF or a screenshot, or paste a booking email. The flight or train, times, terminal, gate, seat, boarding time and booking code are filled in for you to check, and flights and trains get a boarding-pass style card. Passenger names and barcodes are never kept.
 - **Trip at a glance:** the Overview opens with four widgets: what's next on the plan (and when to leave for it), days until the trip or which day you're on, the weather where you are, and how much is left to spend. Days within the next 16 days show their forecast on the Plan tab.
 - **Links that find themselves:** landmarks get their official website and Instagram from Wikidata when they have one, plus a Wikipedia link. Guides can have a WhatsApp number, and Instagram handles get a Message button.
 - **Money that fills itself in:** tap any price to open a keypad. Enter it per night, per person or in total, in your currency or the local one, and mark it as an estimate, booked or paid. Taxi rides between your plans and meals at restaurants you've given a $ to $$$$ price level are estimated for you. The Money tab shows paid, booked and estimated amounts, a budget for each stop and each day, and the trip total in the local currency.
@@ -43,7 +44,8 @@ What the app sends to other services:
 - WhatsApp (wa.me) and Instagram message (ig.me) links only open those sites when you tap them.
 - To convert between your currency and the local one, it asks [Exchange Rate API](https://www.exchangerate-api.com)'s free service (open.er-api.com) for today's rates, at most once a day. Only the currency code is sent. Which country uses which currency comes from the [country-to-currency](https://github.com/thiagodp/country-to-currency) list (MIT licence), built into the page.
 - Each page load gets its fonts from Google Fonts and the map drawing code (d3, TopoJSON) from cdnjs. Icons are [Phosphor Icons](https://phosphoricons.com) (MIT licence), built into the page.
-- The first time you scan a receipt, it downloads the Tesseract.js text reader from jsDelivr. The receipt photo itself is not sent anywhere.
+- The first time you scan a receipt or a ticket screenshot, it downloads the Tesseract.js text reader from jsDelivr. The photo itself is not sent anywhere.
+- The first time you import a Wallet pass or a PDF, it downloads [JSZip](https://stuk.github.io/jszip/) (MIT) or Mozilla's [pdf.js](https://mozilla.github.io/pdf.js/) (Apache 2.0) from jsDelivr, checked against a fixed fingerprint. The ticket file itself is read in your browser and never uploaded.
 
 Use **Back up** (in the banner at the top) to download a copy of your trips, guides and friends, and **Restore** to load that file in another browser or after clearing browser data. Restoring adds what's in the file and keeps what's already there.
 
