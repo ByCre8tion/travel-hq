@@ -3,6 +3,7 @@
 A personal travel tracker: trips, a world and US map, a travel calendar, countries and states visited, and per-trip itineraries, budgets, packing lists, clothes lists and reservations.
 
 - **Start a trip in a minute:** **New trip** asks where, when, who and how long in each place, one question at a time, then either plans it for you from popular sights (you approve the list first), sorts a schedule you paste, or leaves it empty.
+- **Trips in your order:** on the Trips page, drag a trip where you want it (on a phone, drag it by its dots), or use its **⋯** button to move it up, down, to the top or to the bottom. **Sort** switches between your own order, coming up first, dates, name and recently added, and your own order is kept while you try the others.
 - **What to do next:** Home and each trip's Overview show the next few jobs (dates, places to stay, bookings, packing), each with one button. During a trip the Overview leads with today's plan, and after it with a look back.
 - **Find or add:** press ⌘K (Ctrl K on Windows) or the search button to jump to any trip, place, day or booking, or to type something new, like "Dinner at 7 PM", and put it on a day.
 - **Tap for details:** plans and things to do are short rows. Tap one to open a panel with everything about it: day, time, cost, notes, links and photo.
