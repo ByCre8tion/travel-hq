@@ -126,6 +126,17 @@ when you switch to your live key.
 Tripsextant checks a flight only while you look at its ticket, from 2 days before it leaves, and at
 most once every 10 minutes. The Worker also keeps each answer for 5 minutes.
 
+## Flight prices (SerpApi, optional)
+
+1. Sign up at [serpapi.com](https://serpapi.com). The free plan was 250 searches a month in December 2026.
+2. Copy the key and add it to the Worker as a **Secret** named `SERPAPI_KEY`.
+3. Deploy the new `worker.js`, then open **Services** in the app and press **Save and check**.
+
+The same key gives flight prices, who sells each flight, and hotel prices per site. One search is used each time you
+tap Search, the day strip or calendar prices, or Anywhere, one more for flights back, one for "Who has it cheapest?",
+one for a hotel search and one for each hotel you open. The price step in New trip uses two. "Check prices again" uses one for each different search on your list, at most 8. The same search
+again within 30 minutes (3 hours for Cheapest days and Anywhere) is free.
+
 ## 6. Plaid (card and bank purchases)
 
 Plaid connects to your bank so each trip's **Money** tab can list what you spent, matched to the day,
@@ -187,6 +198,7 @@ website. It's read in your browser and never uploaded, so it works without the k
   straight from Google, which sees the map area you're looking at.
 - **Viator:** an activity's name and its city.
 - **FlightAware:** a flight number and date.
+- **SerpApi:** airports, dates, cabin, stops, number of travellers and currency. For hotels: the place, dates and number of guests.
 - **Plaid:** your Plaid keys, plus the locked bank connection your browser sends, unlocked here
   with `BANK_KEY`. Plaid answers with your purchases. The Worker passes on only each purchase's date,
   amount, currency, merchant name, category, city, region, country, map location, whether it's
@@ -195,3 +207,11 @@ website. It's read in your browser and never uploaded, so it works without the k
 
 The Worker keeps no log and stores nothing except a short cache: Viator results for 24 hours and
 flight status for 5 minutes, in Cloudflare's cache.
+
+## Hotels without a key
+
+`/h/list` and `/h/rates` need no key. They pass a Tripadvisor place number, a hotel number and dates to Xotelo (free, Tripadvisor data) and send back names, photos, ratings and nightly prices per site. For testing only.
+
+## Shared cost groups
+
+The routes `/g/new`, `/g/get` and `/g/op` keep the shared cost groups from the Friends page. They need a KV namespace bound to the worker under the name `GROUPS`. Without it `/status` says `groups: false` and the app shows that shared groups are off. These routes ask for no passcode: the secret half of the link is the lock, so a group can only be opened by people who got the link.

@@ -65,6 +65,10 @@ What the app sends to other services:
   - The key server address and passcode are kept in this browser only and never go into backups. **Disconnect** under **Services** removes them.
 - For the weather it sends the map coordinates of a stop, rounded to about 1 km, to [Open-Meteo](https://open-meteo.com) (weather data CC BY 4.0), at most once every 3 hours a place.
 - **Popular nearby** and **Plan it for me** send a stop's map coordinates to Wikipedia and show the best-known places around it. This happens only when you open one of them.
+- **Flights:** "Open in Google Flights", Skyscanner, Kayak, Momondo and Expedia open with the airports, dates, cabin and number of travellers you typed, only when you click one. **Cars** and **Trains and buses** open Kayak, Rome2Rio or Google Maps the same way, and **Stays** does the same with the place, dates, guests and rooms for Booking.com, Airbnb, Vrbo, Hotels.com, Expedia and Google Hotels.
+- **Live flight prices** are off until your key server has a SerpApi key. Then the airports, dates, cabin, stops, number of travellers and currency go to your key server, which asks SerpApi (Google Flights and Google Hotels results; for hotels the place, dates and guests). Paying always happens on the seller's own site; card details never touch this app. Flights you keep are saved in this browser and in backups.
+- The globe loads its Earth pictures from jsDelivr (Solar System Scope, CC BY 4.0, from NASA data) and, when you zoom in, a sharper picture of the area you're looking at from NASA GIBS (gibs.earthdata.nasa.gov).
+- Hand-picked photos load from Unsplash (images.unsplash.com). A place page asks Open-Meteo's archive for last year's weather there and Wikipedia for sights close by.
 - For use without a connection, your browser keeps a copy of this site's own files, its fonts (Google Fonts) and two code libraries. Google Maps, Viator, FlightAware, Plaid and key server answers are never kept in that copy.
 - To find a place's official website, it sends the place's map coordinates to Wikipedia's nearby-articles search, and Wikipedia article titles to Wikidata. Each place is looked up once.
 - WhatsApp (wa.me) and Instagram message (ig.me) links only open those sites when you tap them.
@@ -81,3 +85,11 @@ Use **Back up** (in the **⋯** menu at the top of the page) to download a copy 
 Plan item icons are in [assets/plan_icons](assets/plan_icons) (SVG, with PNG backups).
 
 Map data: [world-atlas](https://github.com/topojson/world-atlas) and [us-atlas](https://github.com/topojson/us-atlas) (Natural Earth and US Census Bureau).
+
+## Hotels without a key (testing)
+
+With the key server connected, **Stays** lists real hotels with each one's nightly price on every site. The place name goes to Wikidata (to find the Tripadvisor place number); that number and your dates go through your key server to Xotelo, a free service built on Tripadvisor data. Nothing personal is sent. This source is fine for testing and not meant for a public launch.
+
+## Countries
+
+The site reads the visitor's country from the clock's time zone. Currency, miles or kilometres, the airport to leave from and the country version of each booking site follow. It can be changed under the three dots, **Country and currency**.
