@@ -9,3 +9,10 @@ compatibility_date = "2025-09-01"
 # [vars]
 # ALLOWED_ORIGINS = "https://bycre8tion.github.io"
 # VIATOR_BASE = "https://api.sandbox.viator.com/partner"
+
+# Shared bill splitting and forwarded emails need a D1 database (see README step 7). Put your own
+# database's id here before you deploy with wrangler, or the deploy takes the binding away.
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "tripsextant"
+# database_id = "YOUR-DATABASE-ID"

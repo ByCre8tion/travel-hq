@@ -2,7 +2,8 @@
 
 Tripsextant is a public website, so it can't hold API keys: anyone could copy them. This small
 Cloudflare Worker holds them instead. The app sends it a short request with your passcode, the
-Worker adds the right key, asks Google, Viator, FlightAware or Plaid, and sends back only what the app needs.
+Worker adds the right key, asks the service (Google, Viator, FlightAware, Unsplash and so on), and sends back
+only what the app needs. It also keeps the shared cost groups and the booking emails you forward.
 
 Everything here is optional. With no key server, Tripsextant works as before with the free map and
 free data sources. Each service lights up on its own when you add its key.
@@ -14,6 +15,11 @@ free data sources. Each service lights up on its own when you add its key.
 | Viator | Tours and tickets with "from" prices on activities | Free |
 | FlightAware AeroAPI | Live status, delays, gates and bag belts on flight tickets | First $5 of use a month is free (Personal plan, card needed) |
 | Plaid | Card and bank purchases on each trip's Money tab, matched to the day, the stop and your plan | Trial plan: free for up to 10 bank or card logins |
+| Unsplash | Better photos when you add a place or an activity | Free: 50 searches an hour |
+| Ticketmaster | Concerts, games and shows near each stop while you're there | Free: 5,000 requests a day |
+| Travel Buddy | "Do I need a visa?" under Documents on each trip | Free: 120 checks a month |
+| CloudMailin | An address you forward booking emails to. They wait on the Tickets tab | Free: 10,000 emails a month |
+| Cloudflare D1 | Keeps the shared cost groups and forwarded emails | Free plan: 100,000 writes a day |
 | Cloudflare Workers | Runs this key server | Free plan: 100,000 requests a day |
 
 Google prices are from Google's price list in December 2026. Check
@@ -171,14 +177,66 @@ Connect each bank only once: a second link to the same bank uses another of your
 No Plaid? **Import a statement** on the Money tab reads a CSV file you download from your card's
 website. It's read in your browser and never uploaded, so it works without the key server.
 
+## 7. Shared bill splitting and storage (Cloudflare D1)
+
+Shared cost groups and forwarded emails need a small database.
+
+1. In Cloudflare open **Storage & Databases**, then **D1 SQL Database**, and create one named `tripsextant`.
+2. Open the Worker, then **Settings**, then **Bindings**, click **Add**, choose **D1 database**, set the
+   variable name to `DB` and pick `tripsextant`. Click **Deploy**.
+3. In Tripsextant open **Services** and click **Save and check**. **Shared bill splitting** says **Connected**.
+
+The Worker makes its own tables the first time it needs them. If you deploy with `npx wrangler deploy`, add the
+binding to `wrangler.toml` first, or the deploy takes it away.
+
+## 8. Unsplash (photos)
+
+1. Sign up at [unsplash.com/developers](https://unsplash.com/developers), then make an app at
+   [unsplash.com/oauth/applications](https://unsplash.com/oauth/applications). It's free.
+2. Copy the **Access Key** (not the Secret Key) and add it to the Worker as a **Secret** named `UNSPLASH_KEY`.
+
+Tripsextant follows Unsplash's rules: photos load from Unsplash, each one names its photographer with a link, and
+Unsplash is told when you use one. A photo you already have is never swapped.
+
+## 9. Ticketmaster (events)
+
+1. Sign up at [developer-account.ticketmaster.com](https://developer-account.ticketmaster.com/user/register). It's free.
+2. Copy the **Consumer Key** and add it to the Worker as a **Secret** named `TICKETMASTER_KEY`.
+
+Tap **Events** next to a stop on the Things tab. It covers North America, Europe, Australia and New Zealand well, and
+most other places hardly at all.
+
+## 10. Travel Buddy (visa check)
+
+1. Sign up at [rapidapi.com](https://rapidapi.com/TravelBuddyAI/api/visa-requirement/pricing) and choose the free **Basic** plan.
+2. Copy your **X-RapidAPI-Key** and add it to the Worker as a **Secret** named `TRAVELBUDDY_KEY`.
+
+It's unofficial information. Check with the country's embassy or immigration site before you book or fly.
+
+## 11. Forwarded booking emails (CloudMailin)
+
+This needs the database from step 7.
+
+1. Make a long random token. On a Mac, this puts one on your clipboard: `openssl rand -hex 24 | pbcopy`. Add it to the
+   Worker as a **Secret** named `MAIL_TOKEN` (at least 16 characters), and keep a copy in your password manager.
+2. Sign up at [cloudmailin.com](https://www.cloudmailin.com). It gives you an address that ends in `cloudmailin.net`.
+3. Set the address's target to `https://tripsextant-keys.YOUR-NAME.workers.dev/mail/in` with the format
+   **JSON (Normalized)**.
+4. In the address's authorization settings, add an **Authorization** header with the same token.
+5. Add the CloudMailin address to the Worker as a **Secret** named `MAIL_ADDRESS`, so the app can show it to you.
+
+Forward a booking to that address and it waits on the Tickets tab until you add it to a trip or delete it. The free plan
+takes emails up to 512 KB, so one with a big PDF may not arrive: use **Import a ticket** for those.
+
 ---
 
 ## Keeping it safe
 
 - Keys live only as Worker secrets. Never paste them into Tripsextant, a note, or this repository.
 - The Worker answers only requests from `https://bycre8tion.github.io` that carry your passcode,
-  and allows each visitor 90 requests a minute. Only shared cost groups (`/g/new`, `/g/get` and
-  `/g/op`) work without the passcode. Google Maps requests always need it.
+  and allows each visitor 90 requests a minute. Only opening and adding to a shared cost group
+  (`/g/get` and `/g/op`) works without the passcode, and only with the group's secret link. Making a
+  group needs the passcode. `/mail/in` takes emails only with your `MAIL_TOKEN`.
 - If you think your passcode has leaked, change `APP_TOKEN` in Cloudflare and type the new one into
   Tripsextant. The old one stops working at once.
 - Google's daily limits and budget alert from step 3 are the real cost cap.
@@ -206,8 +264,19 @@ website. It's read in your browser and never uploaded, so it works without the k
   pending, and the account's name and type. Account numbers (including the last 4 digits), balances,
   street addresses and owner names are dropped here and never reach your browser.
 
-The Worker keeps no log and stores nothing except a short cache: Viator results for 24 hours and
-flight status for 5 minutes, in Cloudflare's cache.
+- **Unsplash:** the name of a place or activity, and which photo you used.
+- **Ticketmaster:** a stop's map coordinates and the dates you're there.
+- **Travel Buddy (through RapidAPI):** your passport's country and the country you're going to. Nothing else.
+- **CloudMailin** sends the Worker the emails you forward. CloudMailin sees them too.
+
+What the Worker stores, in your own Cloudflare D1 database:
+
+- **Shared cost groups:** the group's name, the names people type, the costs and who paid.
+- **Forwarded emails:** the sender, subject, text and the names of attached files. Card numbers are blanked out and files
+  are not kept. An email is deleted when you delete it in the app, or after 60 days.
+
+It keeps no log. It also keeps a short cache: Viator, Unsplash and visa answers for 24 hours, events for 1 hour and
+flight status for 5 minutes.
 
 ## Hotels without a key
 
@@ -215,4 +284,4 @@ flight status for 5 minutes, in Cloudflare's cache.
 
 ## Shared cost groups
 
-The routes `/g/new`, `/g/get` and `/g/op` keep the shared cost groups from the Friends page. They need a KV namespace bound to the worker under the name `GROUPS`. Without it `/status` says `groups: false` and the app shows that shared groups are off. These routes ask for no passcode: the secret half of the link is the lock, so a group can only be opened by people who got the link.
+The routes `/g/new`, `/g/get` and `/g/op` keep the shared cost groups from the Friends page in the D1 database bound as `DB` (step 7). Without it `/status` says `groups: false`. Only `/g/new` asks for the passcode. For the other two the secret half of the link is the lock, so a group can only be opened by people who got the link.

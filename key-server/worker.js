@@ -15,6 +15,12 @@
 //   VIATOR_KEY   Viator Partner API key (optional)
 //   AEROAPI_KEY  FlightAware AeroAPI key (optional)
 //   SERPAPI_KEY  SerpApi key for flight prices from Google Flights (optional)
+//   UNSPLASH_KEY    Unsplash Access Key, for better photos (optional)
+//   TICKETMASTER_KEY  Ticketmaster Consumer Key, for events during a trip (optional)
+//   TRAVELBUDDY_KEY RapidAPI key with the Travel Buddy "Visa Requirement" plan (optional)
+//   MAIL_TOKEN      a long random text that your email service (CloudMailin) sends along, so only
+//                   it can drop off forwarded booking emails here (optional)
+//   MAIL_ADDRESS    the address you forward bookings to, so the app can show it (optional)
 //   PLAID_CLIENT_ID, PLAID_SECRET  Plaid keys for bank and card transactions (optional)
 //   BANK_KEY     a long random passphrase that locks each bank connection before it is
 //                sent to your browser. Needed with the Plaid keys. If it changes, connect
@@ -26,6 +32,8 @@
 //   PLAID_ENV        production to use your real banks. Anything else uses Plaid's sandbox.
 //   PLAID_REDIRECT_URI  only for banks that sign in on their own site from a phone:
 //                    https://bycre8tion.github.io/travel-hq/ (add it in Plaid's dashboard too)
+// Storage (Settings > Bindings):
+//   DB           a D1 database, for shared bill splitting and forwarded emails (optional)
 
 const DEFAULT_ORIGINS = 'https://bycre8tion.github.io';
 const GOOGLE = 'https://places.googleapis.com/v1';
@@ -34,13 +42,19 @@ const XOTELO = 'https://data.xotelo.com/api';
 const AERO = 'https://aeroapi.flightaware.com/aeroapi';
 const VIATOR = 'https://api.viator.com/partner';
 const SERP = 'https://serpapi.com/search.json';
-// The only requests that need no passcode: shared cost groups, where the secret in the link is the lock.
-// The other /g/ requests are Google Maps, which is paid for, so they always need it.
-const OPEN = new Set(['/g/new', '/g/get', '/g/op']);
+const UNSPLASH = 'https://api.unsplash.com';
+const TICKETS = 'https://app.ticketmaster.com/discovery/v2/events.json';
+const VISA_HOST = 'visa-requirement.p.rapidapi.com';
+// The only requests that need no passcode: opening a shared cost group and changing it, where the
+// secret in the link is the lock. Making a new group needs the passcode, so strangers can't fill the
+// storage. The other /g/ requests are Google Maps, which is paid for, so they always need it.
+const OPEN = new Set(['/g/get', '/g/op']);
 const VIATOR_CUR = 'AED ARS AUD BRL CAD CHF CLP CNY COP DKK EUR FJD GBP HKD IDR ILS INR ISK JPY KRW MXN MYR NOK NZD PEN PHP PLN SEK SGD THB TRY TWD USD VND ZAR'.split(' ');
 
 export default {
   async fetch(req, env, ctx) {
+    // Forwarded emails come from the email service, not from the app, so they have their own lock.
+    if (new URL(req.url).pathname.replace(/\/+$/, '') === '/mail/in') return mailIn(req, env);
     const origin = req.headers.get('Origin') || '';
     const allowed = String(env.ALLOWED_ORIGINS || DEFAULT_ORIGINS).split(',').map(s => s.trim()).filter(Boolean);
     const okOrigin = allowed.includes(origin);
@@ -88,7 +102,9 @@ const ROUTES = {
   '/status': async (b, env) => ({
     app: 'tripsextant-keys', v: 1,
     google: !!env.GOOGLE_KEY, viator: !!env.VIATOR_KEY, flights: !!env.AEROAPI_KEY,
-    fares: !!env.SERPAPI_KEY, faresDemo: env.SERPAPI_KEY === 'sample', stays: true, groups: !!(env.GROUPS && env.GROUPS.get),
+    fares: !!env.SERPAPI_KEY, faresDemo: env.SERPAPI_KEY === 'sample', stays: true, groups: hasDb(env),
+    photos: !!env.UNSPLASH_KEY, events: !!env.TICKETMASTER_KEY, visa: !!env.TRAVELBUDDY_KEY,
+    mail: !!env.MAIL_TOKEN && hasDb(env), mailTo: env.MAIL_TOKEN ? text(env.MAIL_ADDRESS, 120) : '',
     maps: !!(env.MAPS_BROWSER_KEY && env.GOOGLE_KEY),
     bank: !!(env.PLAID_CLIENT_ID && env.PLAID_SECRET && env.BANK_KEY), bankLive: env.PLAID_ENV === 'production',
   }),
@@ -352,39 +368,98 @@ const ROUTES = {
   '/p/hotels': async (b, env, ctx) => serp(hotelQuery(b, need(env.SERPAPI_KEY, 'Hotel prices')), ctx, 3600, r => ({
     list: (Array.isArray(r.properties) ? r.properties : []).map(hotel).filter(Boolean).slice(0, 40),
   })),
-  // Shared cost groups. No passcode: whoever has the link (the group's id and its secret) can read the group and add to it.
-  // The groups are kept in a KV namespace bound as GROUPS.
+  // Shared cost groups. Whoever has the link (the group's id and its secret) can read the group and add to it.
+  // Kept in the D1 database. Every change checks that nobody else changed the group in between,
+  // so two friends adding a cost at the same moment never wipe each other out.
   '/g/new': async (b, env) => {
-    const KV = grp(env), id = rid(10), sec = rid(22), m = { id: rid(6), name: text(b.me, 40) || 'Me' };
+    const D = await db(env), id = rid(10), sec = rid(22), m = { id: rid(6), name: text(b.me, 40) || 'Me' };
     const g = { id, name: text(b.name, 60) || 'Our group', cur: /^[A-Z]{3}$/.test(String(b.cur || '')) ? b.cur : 'USD', h: await sha(sec), members: [m], expenses: [], pays: [], v: 1, upd: Date.now() };
-    await KV.put('g:' + id, JSON.stringify(g));
+    await D.prepare('INSERT INTO grp (id, v, upd, j) VALUES (?, ?, ?, ?)').bind(id, g.v, g.upd, JSON.stringify(g)).run();
     return { id, sec, me: m.id, g: pub(g) };
   },
   '/g/get': async (b, env) => ({ g: pub(await gload(b, env)) }),
   '/g/op': async (b, env) => {
-    const g = await gload(b, env), o = (b.op && typeof b.op === 'object') ? b.op : {}, has = id => g.members.some(m => m.id === id), amt = v => { const a = Math.round((num(v, 0.01, 1e7) || 0) * 100) / 100; if (!(a > 0)) throw fail(400, 'Type the amount first.'); return a; };
-    let me = '';
-    if (o.t === 'join') {
-      const name = text(o.name, 40); if (!name) throw fail(400, 'Type your name.');
-      const f = g.members.find(m => m.name.toLowerCase() === name.toLowerCase());
-      if (f) me = f.id; else { if (g.members.length >= 30) throw fail(400, 'This group is full.'); const m = { id: rid(6), name }; g.members.push(m); me = m.id; }
-    } else if (o.t === 'addx') {
-      const x = o.x || {}, split = (Array.isArray(x.split) ? x.split : []).filter(has).slice(0, 30);
-      if (!has(x.by) || !split.length) throw fail(400, 'Pick who paid and who shares it.');
-      if (g.expenses.length >= 500) throw fail(400, 'This group has too many costs. Start a new one.');
-      g.expenses.push({ id: rid(8), label: text(x.label, 120) || 'Shared cost', amount: amt(x.amount), by: x.by, split: [...new Set(split)], date: new Date().toISOString().slice(0, 10) });
-    } else if (o.t === 'delx') g.expenses = g.expenses.filter(x => x.id !== o.id);
-    else if (o.t === 'pay') {
-      if (!has(o.from) || !has(o.to) || o.from === o.to) throw fail(400, 'Pick two people.');
-      if (g.pays.length >= 500) throw fail(400, 'This group has too many payments. Start a new one.');
-      g.pays.push({ id: rid(8), from: o.from, to: o.to, amount: amt(o.amount), date: new Date().toISOString().slice(0, 10) });
-    } else if (o.t === 'delpay') g.pays = g.pays.filter(x => x.id !== o.id);
-    else if (o.t === 'name') g.name = text(o.name, 60) || g.name;
-    else throw fail(400, 'Unknown change.');
-    g.v = (g.v || 1) + 1; g.upd = Date.now();
-    await grp(env).put('g:' + g.id, JSON.stringify(g));
-    return { g: pub(g), me };
+    const o = (b.op && typeof b.op === 'object') ? b.op : {}, D = await db(env);
+    for (let i = 0; i < 6; i++) {
+      const g = await gload(b, env), was = g.v || 1, me = change(g, o);
+      g.v = was + 1; g.upd = Date.now();
+      const r = await D.prepare('UPDATE grp SET v = ?, upd = ?, j = ? WHERE id = ? AND v = ?').bind(g.v, g.upd, JSON.stringify(g), g.id, was).run();
+      if (r && r.meta && r.meta.changes) return { g: pub(g), me };
+    }
+    throw fail(409, 'Someone else changed the group at the same time. Try again.');
   },
+
+  // Booking emails you forwarded, newest first. They wait here until you add or delete them.
+  '/m/list': async (b, env) => {
+    const r = await (await db(env)).prepare('SELECT id, at, j FROM mail ORDER BY at DESC LIMIT 30').all();
+    return { list: (r.results || []).map(x => { let j = {}; try { j = JSON.parse(x.j); } catch (e) { /* skip */ } return { id: x.id, at: x.at, ...j }; }) };
+  },
+  '/m/del': async (b, env) => {
+    const id = String(b.id || '');
+    if (!/^[a-f0-9]{24}$/.test(id)) throw fail(400, 'Pick the email again.');
+    await (await db(env)).prepare('DELETE FROM mail WHERE id = ?').bind(id).run();
+    return { ok: true };
+  },
+
+  // Photos from Unsplash. Their rules: show the photo from their address, name the photographer with a
+  // link, and tell them when a photo is used (/i/used only counts it, nothing is downloaded).
+  '/i/search': async (b, env, ctx) => {
+    const key = need(env.UNSPLASH_KEY, 'Unsplash'), q = text(b.q, 100);
+    if (q.length < 2) throw fail(400, 'Type what to look for.');
+    const cacheKey = 'https://cache.tripsextant.invalid/i?' + new URLSearchParams({ q: q.toLowerCase() }), hit = await cacheGet(cacheKey);
+    if (hit) return hit;
+    const r = await unsplash(key, '/search/photos?' + new URLSearchParams({ query: q, per_page: '15', orientation: 'landscape', content_filter: 'high' }));
+    const out = { list: (Array.isArray(r.results) ? r.results : []).map(unPhoto).filter(Boolean) };
+    ctx.waitUntil(cachePut(cacheKey, out, 86400));
+    return out;
+  },
+  '/i/used': async (b, env) => {
+    const key = need(env.UNSPLASH_KEY, 'Unsplash'), dl = unDl(b.dl);
+    if (!dl) throw fail(400, 'Pick the photo again.');
+    await unsplash(key, dl.slice(UNSPLASH.length));
+    return { ok: true };
+  },
+
+  // Events near a stop while you are there.
+  '/t/events': async (b, env, ctx) => {
+    const key = need(env.TICKETMASTER_KEY, 'Ticketmaster'), lat = num(b.lat, -90, 90), lng = num(b.lng, -180, 180), a = isoDay(b.a), z = isoDay(b.b);
+    if (lat == null || lng == null || !a || !z || z < a) throw fail(400, 'Add the dates for this stop first.');
+    const km = Math.round(num(b.km, 5, 150) ?? 40), day = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+    const q = new URLSearchParams({ geoPoint: geohash(lat, lng), radius: String(km), unit: 'km', startDateTime: day(a, -1) + 'T10:00:00Z', endDateTime: day(z, 1) + 'T14:00:00Z', size: '100', sort: 'relevance,desc', locale: '*' });
+    const cacheKey = 'https://cache.tripsextant.invalid/t?' + q, hit = await cacheGet(cacheKey);
+    if (hit) return hit;
+    q.set('apikey', key);
+    const r = await call('Ticketmaster', TICKETS + '?' + q), seen = new Set();
+    const list = (r._embedded && Array.isArray(r._embedded.events) ? r._embedded.events : []).map(tmEvent).filter(x => {
+      if (!x || x.d < a || x.d > z) return false;
+      const k = [x.n.toLowerCase(), x.d, x.v.toLowerCase()].join('|');
+      if (seen.has(k)) return false;
+      seen.add(k); return true;
+    }).slice(0, 60).sort((p, n) => (p.d + p.t).localeCompare(n.d + n.t));
+    const out = { list };
+    ctx.waitUntil(cachePut(cacheKey, out, 3600));
+    return out;
+  },
+
+  // Do I need a visa? One passport country and one destination. The free plan has 120 checks a month.
+  '/x/visa': async (b, env, ctx) => {
+    const key = need(env.TRAVELBUDDY_KEY, 'Travel Buddy'), p = String(b.p || ''), d = String(b.d || '');
+    if (!/^[A-Z]{2}$/.test(p) || !/^[A-Z]{2}$/.test(d) || p === d) throw fail(400, 'Pick your passport country first.');
+    const cacheKey = 'https://cache.tripsextant.invalid/x?' + new URLSearchParams({ p, d }), hit = await cacheGet(cacheKey);
+    if (hit) return hit;
+    const r = await fetch(`https://${VISA_HOST}/v2/visa/check`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-RapidAPI-Key': key, 'X-RapidAPI-Host': VISA_HOST }, body: JSON.stringify({ passport: p, destination: d }) });
+    let j = null;
+    try { j = await r.json(); } catch (e) { /* not JSON */ }
+    if (r.status === 401) throw fail(502, 'Travel Buddy turned down the key. Check TRAVELBUDDY_KEY.');
+    if (r.status === 403) throw fail(502, 'Your RapidAPI account isn\u2019t subscribed to Travel Buddy yet. Open its Pricing page and choose the free plan.');
+    if (r.status === 429) throw fail(429, 'This month\u2019s free visa checks are used up.');
+    if (j && j.error) throw fail(404, 'Travel Buddy has nothing for that pair of countries.');
+    const o = visaRule(j);
+    if (!r.ok || !o) throw fail(502, 'Travel Buddy did not answer. Try again later.');
+    ctx.waitUntil(cachePut(cacheKey, o, 86400));
+    return o;
+  },
+
   // Hotels in a place without any key: Xotelo's free list (Tripadvisor data). gid is the Tripadvisor place number.
   '/h/list': async (b, env, ctx) => {
     const gid = String(b.gid || '');
@@ -579,14 +654,54 @@ function hotelInfo(r) {
     near: (Array.isArray(r.nearby_places) ? r.nearby_places : []).slice(0, 6).map(x => ({ n: text(x && x.name, 60), t: text(t(x).duration, 20), k: text(t(x).type, 20) })).filter(x => x.n),
   };
 }
-function grp(env) { if (!env.GROUPS || typeof env.GROUPS.get !== 'function') throw fail(501, 'Shared groups are not set up on this server yet.'); return env.GROUPS; }
+// The D1 database: shared cost groups and forwarded emails. The tables are made the first time they are needed.
+const hasDb = env => !!(env.DB && typeof env.DB.prepare === 'function');
+let TABLES = false;
+async function db(env) {
+  if (!hasDb(env)) throw fail(501, 'Storage is not set up on this server yet.');
+  if (!TABLES) {
+    await env.DB.batch([
+      env.DB.prepare('CREATE TABLE IF NOT EXISTS grp (id TEXT PRIMARY KEY, v INTEGER NOT NULL, upd INTEGER NOT NULL, j TEXT NOT NULL)'),
+      env.DB.prepare('CREATE TABLE IF NOT EXISTS mail (id TEXT PRIMARY KEY, at INTEGER NOT NULL, j TEXT NOT NULL)'),
+    ]);
+    TABLES = true;
+  }
+  return env.DB;
+}
+// One change to a group. Returns the member id when someone joined.
+function change(g, o) {
+  const has = id => g.members.some(m => m.id === id), today = new Date().toISOString().slice(0, 10);
+  const amt = v => { const a = Math.round((num(v, 0.01, 1e7) || 0) * 100) / 100; if (!(a > 0)) throw fail(400, 'Type the amount first.'); return a; };
+  if (o.t === 'join') {
+    const name = text(o.name, 40); if (!name) throw fail(400, 'Type your name.');
+    const f = g.members.find(m => m.name.toLowerCase() === name.toLowerCase());
+    if (f) return f.id;
+    if (g.members.length >= 30) throw fail(400, 'This group is full.');
+    const m = { id: rid(6), name }; g.members.push(m); return m.id;
+  }
+  if (o.t === 'addx') {
+    const x = o.x || {}, split = (Array.isArray(x.split) ? x.split : []).filter(has).slice(0, 30);
+    if (!has(x.by) || !split.length) throw fail(400, 'Pick who paid and who shares it.');
+    if (g.expenses.length >= 500) throw fail(400, 'This group has too many costs. Start a new one.');
+    g.expenses.push({ id: rid(8), label: text(x.label, 120) || 'Shared cost', amount: amt(x.amount), by: x.by, split: [...new Set(split)], date: today });
+  } else if (o.t === 'delx') g.expenses = g.expenses.filter(x => x.id !== o.id);
+  else if (o.t === 'pay') {
+    if (!has(o.from) || !has(o.to) || o.from === o.to) throw fail(400, 'Pick two people.');
+    if (g.pays.length >= 500) throw fail(400, 'This group has too many payments. Start a new one.');
+    g.pays.push({ id: rid(8), from: o.from, to: o.to, amount: amt(o.amount), date: today });
+  } else if (o.t === 'delpay') g.pays = g.pays.filter(x => x.id !== o.id);
+  else if (o.t === 'name') g.name = text(o.name, 60) || g.name;
+  else throw fail(400, 'Unknown change.');
+  return '';
+}
 const rid = n => { const a = new Uint8Array(n); crypto.getRandomValues(a); return [...a].map(x => 'abcdefghijklmnopqrstuvwxyz0123456789'[x % 36]).join(''); };
 const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join('');
 const pub = g => { const { h, ...o } = g; return o; };
 async function gload(b, env) {
   const id = String(b.id || ''), sec = String(b.sec || '');
   if (!/^[a-z0-9]{10}$/.test(id) || !/^[a-z0-9]{22}$/.test(sec)) throw fail(404, 'This group link does not work.');
-  let g = null; try { g = JSON.parse(await grp(env).get('g:' + id) || 'null'); } catch (e) { if (e.show) throw e; }
+  const row = await (await db(env)).prepare('SELECT j FROM grp WHERE id = ?').bind(id).first();
+  let g = null; try { g = JSON.parse((row && row.j) || 'null'); } catch (e) { /* damaged row */ }
   if (!g || !sameText(g.h || '', await sha(sec))) throw fail(404, 'This group link does not work.');
   return g;
 }
@@ -633,6 +748,104 @@ function fare(x, best) {
     bt: typeof x.booking_token === 'string' && x.booking_token.length <= 3000 ? x.booking_token : '',
     tok: typeof x.departure_token === 'string' && x.departure_token.length <= 3000 ? x.departure_token : '',
   };
+}
+
+// A forwarded email, dropped off by CloudMailin (JSON, "normalized"). Only its text is kept: no files,
+// no pictures, and card numbers are blanked out. It is deleted when you add or
+// delete it in the app, or after 60 days.
+async function mailIn(req, env) {
+  const say = (status, t) => new Response(t, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
+  if (req.method !== 'POST') return say(405, 'Use POST.');
+  const want = String(env.MAIL_TOKEN || '');
+  if (want.length < 16 || !hasDb(env)) return say(503, 'Forwarded emails are not set up on this server yet.');
+  if (!sameText(mailKey(req.headers.get('Authorization') || ''), want)) return say(401, 'Wrong or missing Authorization header.');
+  if (+(req.headers.get('Content-Length') || 0) > 3e6) return say(413, 'This email is too large.');
+  let b = null;
+  try { const t = await req.text(); if (t.length > 3e6) return say(413, 'This email is too large.'); b = JSON.parse(t); } catch (e) { /* below */ }
+  if (!b || typeof b !== 'object' || !b.envelope) return say(400, 'Send the email as normalized JSON.');
+  const H = {};
+  for (const [k, v] of Object.entries(b.headers && typeof b.headers === 'object' ? b.headers : {})) H[k.toLowerCase().replace(/-/g, '_')] = Array.isArray(v) ? v[0] : v;
+  const plain = typeof b.plain === 'string' ? tidy(b.plain.slice(0, 100000)) : '', html = plain.length < 200 && typeof b.html === 'string' ? htmlText(b.html.slice(0, 300000)) : '';
+  const body = hideCards((html.length > plain.length ? html : plain).slice(0, 20000));
+  const j = { s: hideCards(text(H.subject, 200)), f: text(H.from || b.envelope.from, 160), t: body, n: (Array.isArray(b.attachments) ? b.attachments : []).filter(a => a && a.disposition !== 'inline').map(a => text(a.file_name, 80)).filter(Boolean).slice(0, 5) };
+  if (!j.s && !j.t) return say(200, 'Empty email, nothing kept.');
+  const D = await db(env), id = (await sha([text(H.message_id, 300), j.f, j.s, j.t].join('\n'))).slice(0, 24), now = Date.now();
+  const c = await D.prepare('SELECT COUNT(*) AS n FROM mail').first();
+  if (c && c.n >= 200) return say(507, 'Too many emails are waiting. Add or delete some in the app first.');
+  await D.batch([
+    D.prepare('DELETE FROM mail WHERE at < ?').bind(now - 60 * 864e5),
+    D.prepare('INSERT OR IGNORE INTO mail (id, at, j) VALUES (?, ?, ?)').bind(id, now, JSON.stringify(j)),
+  ]);
+  return say(200, 'Kept.');
+}
+// The secret from the Authorization header: on its own, after "Bearer", or as the password of "Basic".
+function mailKey(h) {
+  const m = /^(bearer|basic)\s+(.+)$/i.exec(h.trim());
+  if (!m) return h.trim();
+  if (/bearer/i.test(m[1])) return m[2].trim();
+  try { const t = atob(m[2].trim()); return t.slice(t.indexOf(':') + 1); } catch (e) { return ''; }
+}
+// Blanks out numbers that pass the card number check. Dates in a row are left alone.
+const hideCards = s => s.replace(/(?<![\w+])(?:\d[ -]?){12,18}\d(?!\w)/g, m => {
+  if (/\d{4}-\d\d-\d\d/.test(m)) return m;
+  let n = 0;
+  [...m.replace(/\D/g, '')].reverse().forEach((c, i) => { const d = +c * (i % 2 ? 2 : 1); n += d > 9 ? d - 9 : d; });
+  return n % 10 ? m : '[card number hidden]';
+});
+const tidy = s => s.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b-\u001f\u200b-\u200f\u2060\ufeff\u00ad\u034f]/g, '').replace(/[ \t\u00a0]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '\u2013', mdash: '\u2014', rarr: '\u2192', euro: '\u20ac', pound: '\u00a3', copy: '\u00a9', rsquo: '\u2019', lsquo: '\u2018', eacute: '\u00e9' };
+const unent = s => s.replace(/&(?:#(\d{1,7})|#x([\da-f]{1,6})|([a-z]{2,8}));/gi, (m, d, x, n) => { if (n) return ENT[n.toLowerCase()] ?? m; const c = d ? +d : parseInt(x, 16); return c > 31 && c < 0x110000 ? String.fromCodePoint(c) : ' '; });
+const htmlText = h => tidy(unent(h.replace(/\s+/g, ' ').replace(/<!--.*?-->/g, '').replace(/<(style|script|head|title)\b.*?<\/\1\s*>/gi, '').replace(/<(?:br|\/p|\/div|\/tr|\/li|\/h[1-6]|\/table)\b[^>]*>/gi, '\n').replace(/<\/t[dh]\s*>/gi, ' ').replace(/<[^>]*>/g, '')));
+const plainText = (v, n) => typeof v === 'string' ? text(unent(v.replace(/<[^>]*>/g, ' ')).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' '), n) : '';
+
+async function unsplash(key, path) {
+  const r = await fetch(UNSPLASH + path, { headers: { 'Authorization': 'Client-ID ' + key, 'Accept-Version': 'v1' } });
+  let j = null;
+  try { j = await r.json(); } catch (e) { /* not JSON */ }
+  if (r.ok && j) return j;
+  // Unsplash answers 403 both for a bad key and when the hour's requests are used up.
+  if (r.status === 429 || (r.status === 403 && r.headers.get('X-Ratelimit-Remaining') === '0')) throw fail(429, 'This hour\u2019s Unsplash searches are used up. Try again in an hour.');
+  if (r.status === 401 || r.status === 403) throw fail(502, 'Unsplash turned down the key. Check UNSPLASH_KEY.');
+  throw fail(502, 'Unsplash did not answer. Try again later.');
+}
+const unDl = v => { const u = httpsUrl(v); return /^https:\/\/api\.unsplash\.com\/photos\/[\w-]{5,40}\/download(\?[\w%=&.~-]{0,400})?$/.test(u) ? u : ''; };
+function unPhoto(x) {
+  const u = (x && x.urls) || {}, l = (x && x.links) || {}, w = (x && x.user) || {}, reg = httpsUrl(u.regular), raw = httpsUrl(u.raw), ref = v => { const h = httpsUrl(v); return /^https:\/\/unsplash\.com\//.test(h) ? h.split('?')[0] + '?utm_source=tripsextant&utm_medium=referral' : ''; };
+  if (!/^https:\/\/images\.unsplash\.com\//.test(reg) || x.premium || x.plus) return null;
+  return {
+    url: reg, big: /^https:\/\/images\.unsplash\.com\//.test(raw) ? raw + '&w=2000&q=80&fm=jpg&fit=max' : '', by: text(w.name || w.username, 60) || 'Photographer', to: ref(w.links && w.links.html) || ref(l.html), dl: unDl(l.download_location),
+    k: text([x.description, x.alt_description, ...(Array.isArray(x.tags) ? x.tags : []).map(t => t && t.title), String(x.slug || '').replace(/-/g, ' ')].filter(v => typeof v === 'string' && v).join(' '), 400),
+  };
+}
+
+// Ticketmaster looks around a point given as a geohash.
+function geohash(lat, lng) {
+  const A = '0123456789bcdefghjkmnpqrstuvwxyz'; let a = [-90, 90], o = [-180, 180], out = '', bit = 0, n = 0, even = true;
+  while (out.length < 8) {
+    const r = even ? o : a, v = even ? lng : lat, m = (r[0] + r[1]) / 2;
+    n = n * 2 + (v >= m ? 1 : 0); if (v >= m) r[0] = m; else r[1] = m;
+    even = !even; if (++bit === 5) { out += A[n]; bit = 0; n = 0; }
+  }
+  return out;
+}
+function tmEvent(x) {
+  const st = (x && x.dates && x.dates.start) || {}, v = (x && x._embedded && Array.isArray(x._embedded.venues) && x._embedded.venues[0]) || {}, c = (Array.isArray(x && x.classifications) ? x.classifications : []).find(k => k && k.primary) || {}, p = (Array.isArray(x && x.priceRanges) ? x.priceRanges : [])[0] || {}, n = text(x && x.name, 140), d = isoDay(st.localDate), code = text(x && x.dates && x.dates.status && x.dates.status.code, 20), g = v.location || {};
+  if (!n || !d || x.test || /^cancell?ed$/i.test(code) || /\b(parking|vip package|hotel package|premium seating|suite deposit)\b/i.test(n)) return null;
+  const im = (Array.isArray(x.images) ? x.images : []).filter(i => i && i.ratio === '16_9' && i.width >= 300 && /^https:\/\/[\w.-]+\.(ticketm\.net|ticketmaster\.[a-z.]{2,6})\//.test(httpsUrl(i.url))).sort((q, w) => q.width - w.width)[0];
+  const nm = k => { const t = text(k && k.name, 40); return /^(undefined|other)$/i.test(t) ? '' : t; };
+  return {
+    id: text(x.id, 40), n, u: httpsUrl(String(x.url || '').replace(/^http:/, 'https:')), d, t: /^\d\d:\d\d/.test(st.localTime || '') && !st.timeTBA && !st.noSpecificTime ? st.localTime.slice(0, 5) : '',
+    v: text(v.name, 80), c: text(v.city && v.city.name, 60), lat: num(g.latitude, -90, 90), lng: num(g.longitude, -180, 180), s: nm(c.segment), g: nm(c.genre),
+    lo: num(p.min, 1, 1e6), cur: /^[A-Z]{3}$/.test(p.currency || '') ? p.currency : '', st: /^(postponed|rescheduled|offsale)$/i.test(code) ? code.toLowerCase() : '', img: im ? httpsUrl(im.url) : '',
+  };
+}
+
+function visaRule(j) {
+  const D = (j && j.data) || {}, V = D.visa_rules || {}, to = D.destination || {}, col = c => /^(green|yellow|blue|red)$/.test(c || '') ? c : '';
+  const rule = r => r && typeof r === 'object' && plainText(r.name, 60) ? { n: plainText(r.name, 60), d: plainText(r.duration, 40), c: col(r.color), u: httpsUrl(r.link), x: plainText(r.note || r.comment, 400) } : null, a = rule(V.primary_rule);
+  if (!a) return null;
+  const R = Array.isArray(D.mandatory_registrations) ? D.mandatory_registrations : D.mandatory_registration ? [D.mandatory_registration] : [];
+  return { a, b: rule(V.secondary_rule), reg: R.map(rule).filter(Boolean).slice(0, 4), ex: (Array.isArray(V.exception_rules) ? V.exception_rules : []).length, val: plainText(to.passport_validity, 160), gov: httpsUrl(to.government_website), emb: httpsUrl(to.embassy_url), at: Date.now() };
 }
 
 function fail(status, message) { const e = new Error(message); e.status = status; e.show = true; return e; }
