@@ -177,7 +177,8 @@ website. It's read in your browser and never uploaded, so it works without the k
 
 - Keys live only as Worker secrets. Never paste them into Tripsextant, a note, or this repository.
 - The Worker answers only requests from `https://bycre8tion.github.io` that carry your passcode,
-  and allows each visitor 90 requests a minute.
+  and allows each visitor 90 requests a minute. Only shared cost groups (`/g/new`, `/g/get` and
+  `/g/op`) work without the passcode. Google Maps requests always need it.
 - If you think your passcode has leaked, change `APP_TOKEN` in Cloudflare and type the new one into
   Tripsextant. The old one stops working at once.
 - Google's daily limits and budget alert from step 3 are the real cost cap.

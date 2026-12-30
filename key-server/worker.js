@@ -34,6 +34,9 @@ const XOTELO = 'https://data.xotelo.com/api';
 const AERO = 'https://aeroapi.flightaware.com/aeroapi';
 const VIATOR = 'https://api.viator.com/partner';
 const SERP = 'https://serpapi.com/search.json';
+// The only requests that need no passcode: shared cost groups, where the secret in the link is the lock.
+// The other /g/ requests are Google Maps, which is paid for, so they always need it.
+const OPEN = new Set(['/g/new', '/g/get', '/g/op']);
 const VIATOR_CUR = 'AED ARS AUD BRL CAD CHF CLP CNY COP DKK EUR FJD GBP HKD IDR ILS INR ISK JPY KRW MXN MYR NOK NZD PEN PHP PLN SEK SGD THB TRY TWD USD VND ZAR'.split(' ');
 
 export default {
@@ -56,7 +59,7 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: okOrigin ? 204 : 403, headers: cors });
     if (!okOrigin) return reply(403, { error: 'This site is not allowed to use this key server.' });
     if (req.method !== 'POST') return reply(405, { error: 'Use POST.' });
-    const open = new URL(req.url).pathname.startsWith('/g/');
+    const open = OPEN.has(new URL(req.url).pathname.replace(/\/+$/, ''));
     if (!open && !env.APP_TOKEN) return reply(503, { error: 'Add an APP_TOKEN secret to this Worker first.' });
     if (!open && !sameText(req.headers.get('X-App-Token') || '', String(env.APP_TOKEN))) return reply(401, { error: 'Wrong passcode.' });
     if (!rateOk(req)) return reply(429, { error: 'Too many requests. Try again in a minute.' });
